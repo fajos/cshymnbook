@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Hymn } from '../types/hymn';
@@ -12,7 +12,7 @@ interface HymnCardProps {
   onToggleFavorite: () => void;
 }
 
-export const HymnCard: React.FC<HymnCardProps> = ({
+export const HymnCard: React.FC<HymnCardProps> = React.memo(({
   hymn,
   theme,
   isFavorite,
@@ -90,7 +90,44 @@ export const HymnCard: React.FC<HymnCardProps> = ({
       </View>
     </TouchableOpacity>
   );
-};
+});
+
+interface HymnCardRowProps {
+  hymn: Hymn;
+  theme: ThemeColors;
+  isFavorite: boolean;
+  onSelectHymn: (hymnId: number) => void;
+  onToggleFavorite: (hymnId: number) => void;
+}
+
+/**
+ * Memoized list row wrapper that avoids per-item inline callback allocations.
+ */
+export const HymnCardRow: React.FC<HymnCardRowProps> = React.memo(({
+  hymn,
+  theme,
+  isFavorite,
+  onSelectHymn,
+  onToggleFavorite,
+}) => {
+  const handlePress = useCallback(() => {
+    onSelectHymn(hymn.id);
+  }, [onSelectHymn, hymn.id]);
+
+  const handleToggle = useCallback(() => {
+    onToggleFavorite(hymn.id);
+  }, [onToggleFavorite, hymn.id]);
+
+  return (
+    <HymnCard
+      hymn={hymn}
+      theme={theme}
+      isFavorite={isFavorite}
+      onPress={handlePress}
+      onToggleFavorite={handleToggle}
+    />
+  );
+});
 
 const styles = StyleSheet.create({
   card: {

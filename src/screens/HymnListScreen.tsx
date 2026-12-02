@@ -6,20 +6,20 @@ import {
   FlatList,
   TextInput,
   TouchableOpacity,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Hymn, Category } from '../types/hymn';
 import { ThemeColors } from '../constants/theme';
 import { hymns, categories, searchHymns } from '../services/hymnService';
-import { HymnCard } from '../components/HymnCard';
+import { HymnCardRow } from '../components/HymnCard';
 import { QuickNumberPad } from '../components/QuickNumberPad';
 import { DailyHymnCard } from '../components/DailyHymnCard';
+import { usePreservedScroll } from '../hooks/usePreservedScroll';
 
 interface HymnListScreenProps {
   theme: ThemeColors;
   favorites: number[];
+  isActive?: boolean;
   onSelectHymn: (hymnId: number) => void;
   onToggleFavorite: (hymnId: number) => void;
 }
@@ -27,15 +27,23 @@ interface HymnListScreenProps {
 export const HymnListScreen: React.FC<HymnListScreenProps> = React.memo(({
   theme,
   favorites,
+  isActive = true,
   onSelectHymn,
   onToggleFavorite,
 }) => {
-  const flatListRef = useRef<FlatList<Hymn>>(null);
-  const scrollOffsetRef = useRef<number>(0);
+  const {
+    flatListRef,
+    showScrollTop,
+    handleScroll,
+    handleScrollBeginDrag,
+    scrollToTop,
+    resetToTop,
+  } = usePreservedScroll<Hymn>({ isActive, scrollTopThreshold: 350 });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCatId, setSelectedCatId] = useState<number | null>(null);
   const [keypadVisible, setKeypadVisible] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  const favoritesSet = useMemo(() => new Set(favorites), [favorites]);
 
   // Filtered hymns
   const filteredHymns = useMemo(() => {
@@ -55,26 +63,24 @@ export const HymnListScreen: React.FC<HymnListScreenProps> = React.memo(({
       prevFilterRef.current.selectedCatId !== selectedCatId
     ) {
       prevFilterRef.current = { searchQuery, selectedCatId };
-      scrollOffsetRef.current = 0;
-      flatListRef.current?.scrollToOffset({ offset: 0, animated: false });
-      setShowScrollTop(false);
+      resetToTop(false);
     }
-  }, [searchQuery, selectedCatId]);
+  }, [searchQuery, selectedCatId, resetToTop]);
 
-  const handleScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    if (offsetY >= 0) {
-      scrollOffsetRef.current = offsetY;
-    }
-    const shouldShow = offsetY > 350;
-    setShowScrollTop((prev) => (prev !== shouldShow ? shouldShow : prev));
-  }, []);
+  const keyExtractor = useCallback((item: Hymn) => item.id.toString(), []);
 
-  const scrollToTop = useCallback(() => {
-    scrollOffsetRef.current = 0;
-    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
-    setShowScrollTop(false);
-  }, []);
+  const renderHymnItem = useCallback(
+    ({ item }: { item: Hymn }) => (
+      <HymnCardRow
+        hymn={item}
+        theme={theme}
+        isFavorite={favoritesSet.has(item.id)}
+        onSelectHymn={onSelectHymn}
+        onToggleFavorite={onToggleFavorite}
+      />
+    ),
+    [theme, favoritesSet, onSelectHymn, onToggleFavorite]
+  );
 
   // Hymn of the day banner shown when browsing all hymns
   const listHeader = useMemo(() => {
@@ -176,25 +182,18 @@ export const HymnListScreen: React.FC<HymnListScreenProps> = React.memo(({
       <FlatList
         ref={flatListRef}
         data={filteredHymns}
-        keyExtractor={(item) => item.id.toString()}
+        extraData={favoritesSet}
+        keyExtractor={keyExtractor}
         ListHeaderComponent={listHeader}
-        renderItem={({ item }) => (
-          <HymnCard
-            hymn={item}
-            theme={theme}
-            isFavorite={favorites.includes(item.id)}
-            onPress={() => onSelectHymn(item.id)}
-            onToggleFavorite={() => onToggleFavorite(item.id)}
-          />
-        )}
+        renderItem={renderHymnItem}
         onScroll={handleScroll}
-        scrollEventThrottle={32}
+        onScrollBeginDrag={handleScrollBeginDrag}
+        scrollEventThrottle={16}
         contentContainerStyle={styles.listContent}
         initialNumToRender={15}
         maxToRenderPerBatch={20}
         windowSize={11}
         removeClippedSubviews={false}
-        maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Ionicons name="musical-notes-outline" size={48} color={theme.textMuted} />

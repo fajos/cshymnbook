@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Platform,
   BackHandler,
+  Keyboard,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
@@ -136,6 +137,7 @@ export default function App() {
   };
 
   const handleSelectHymn = useCallback(async (hymnId: number) => {
+    Keyboard.dismiss();
     setSelectedHymnId(hymnId);
     await storageService.addRecent(hymnId);
   }, []);
@@ -259,6 +261,7 @@ export default function App() {
             <HymnListScreen
               theme={theme}
               favorites={favorites}
+              isActive={activeTab === 'hymns' && selectedHymnId === null && selectedCategory === null}
               onSelectHymn={handleSelectHymn}
               onToggleFavorite={handleToggleFavorite}
             />
@@ -453,6 +456,7 @@ export default function App() {
               category={selectedCategory}
               theme={theme}
               favorites={favorites}
+              isActive={selectedHymnId === null}
               onBack={() => setSelectedCategory(null)}
               onSelectHymn={handleSelectHymn}
               onToggleFavorite={handleToggleFavorite}

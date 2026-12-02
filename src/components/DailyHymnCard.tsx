@@ -9,7 +9,7 @@ interface DailyHymnCardProps {
   onPressHymn: (hymnId: number) => void;
 }
 
-export const DailyHymnCard: React.FC<DailyHymnCardProps> = ({ theme, onPressHymn }) => {
+export const DailyHymnCard: React.FC<DailyHymnCardProps> = React.memo(({ theme, onPressHymn }) => {
   const [collapsed, setCollapsed] = useState(false);
   const daily = getHymnOfTheDay();
 
@@ -88,7 +88,7 @@ export const DailyHymnCard: React.FC<DailyHymnCardProps> = ({ theme, onPressHymn
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   card: {

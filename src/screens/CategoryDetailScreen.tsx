@@ -1,49 +1,63 @@
-import React, { useState, useRef } from 'react';
+import React, { useMemo, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Category, Hymn } from '../types/hymn';
 import { ThemeColors } from '../constants/theme';
 import { getHymnsByCategory } from '../services/hymnService';
-import { HymnCard } from '../components/HymnCard';
+import { HymnCardRow } from '../components/HymnCard';
 import { Header } from '../components/Header';
+import { usePreservedScroll } from '../hooks/usePreservedScroll';
 
 interface CategoryDetailScreenProps {
   category: Category;
   theme: ThemeColors;
   favorites: number[];
+  isActive?: boolean;
   onBack: () => void;
   onSelectHymn: (hymnId: number) => void;
   onToggleFavorite: (hymnId: number) => void;
 }
 
-export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
+export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = React.memo(({
   category,
   theme,
   favorites,
+  isActive = true,
   onBack,
   onSelectHymn,
   onToggleFavorite,
 }) => {
-  const flatListRef = useRef<FlatList<Hymn>>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const categoryHymns = getHymnsByCategory(category.id);
+  const {
+    flatListRef,
+    showScrollTop,
+    handleScroll,
+    handleScrollBeginDrag,
+    scrollToTop,
+  } = usePreservedScroll<Hymn>({ isActive, scrollTopThreshold: 300 });
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    setShowScrollTop(offsetY > 300);
-  };
+  const categoryHymns = useMemo(() => getHymnsByCategory(category.id), [category.id]);
+  const favoritesSet = useMemo(() => new Set(favorites), [favorites]);
 
-  const scrollToTop = () => {
-    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
-  };
+  const keyExtractor = useCallback((item: Hymn) => item.id.toString(), []);
+
+  const renderHymnItem = useCallback(
+    ({ item }: { item: Hymn }) => (
+      <HymnCardRow
+        hymn={item}
+        theme={theme}
+        isFavorite={favoritesSet.has(item.id)}
+        onSelectHymn={onSelectHymn}
+        onToggleFavorite={onToggleFavorite}
+      />
+    ),
+    [theme, favoritesSet, onSelectHymn, onToggleFavorite]
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
@@ -77,21 +91,15 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
       <FlatList
         ref={flatListRef}
         data={categoryHymns}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <HymnCard
-            hymn={item}
-            theme={theme}
-            isFavorite={favorites.includes(item.id)}
-            onPress={() => onSelectHymn(item.id)}
-            onToggleFavorite={() => onToggleFavorite(item.id)}
-          />
-        )}
+        extraData={favoritesSet}
+        keyExtractor={keyExtractor}
+        renderItem={renderHymnItem}
         onScroll={handleScroll}
-        scrollEventThrottle={32}
+        onScrollBeginDrag={handleScrollBeginDrag}
+        scrollEventThrottle={16}
         contentContainerStyle={styles.listContent}
         initialNumToRender={15}
-        maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+        removeClippedSubviews={false}
       />
 
       {/* Floating Back to Top Button */}
@@ -111,7 +119,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
