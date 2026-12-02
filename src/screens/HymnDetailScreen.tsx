@@ -113,6 +113,9 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
   const [isAutoScrollActive, setIsAutoScrollActive] = useState(false);
   const [isAutoScrollPlaying, setIsAutoScrollPlaying] = useState(false);
   const [scrollSpeed, setScrollSpeed] = useState<number>(1.0);
+  const [bottomBarHeight, setBottomBarHeight] = useState(0);
+  const autoScrollBottomOffset =
+    bottomBarHeight > 0 ? bottomBarHeight + 12 : Math.max(insets.bottom, 10) + 74;
 
   const scrollYRef = useRef<number>(0);
   const contentHeightRef = useRef<number>(0);
@@ -1525,6 +1528,10 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
 
       {/* Bottom Prev / Next Bar */}
       <View
+        onLayout={(e) => {
+          const nextHeight = e.nativeEvent.layout.height;
+          setBottomBarHeight((prev) => (prev !== nextHeight ? nextHeight : prev));
+        }}
         style={[
           styles.bottomBar,
           {
@@ -1578,7 +1585,14 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
       {/* Floating Auto-Scroll Launch Pill (when toolbar is closed) */}
       {!isAutoScrollActive && (
         <TouchableOpacity
-          style={[styles.floatingAutoScrollBtn, { backgroundColor: theme.primary, borderColor: theme.accentGold }]}
+          style={[
+            styles.floatingAutoScrollBtn,
+            {
+              backgroundColor: theme.primary,
+              borderColor: theme.accentGold,
+              bottom: autoScrollBottomOffset,
+            },
+          ]}
           onPress={() => {
             setIsAutoScrollActive(true);
             setIsAutoScrollPlaying(true);
@@ -1592,7 +1606,16 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
 
       {/* Floating Auto-Scroll Active Toolbar */}
       {isAutoScrollActive && (
-        <View style={[styles.autoScrollPill, { backgroundColor: theme.surfaceCard, borderColor: theme.border }]}>
+        <View
+          style={[
+            styles.autoScrollPill,
+            {
+              backgroundColor: theme.surfaceCard,
+              borderColor: theme.border,
+              bottom: autoScrollBottomOffset,
+            },
+          ]}
+        >
           <TouchableOpacity
             style={[
               styles.autoScrollPlayBtn,
@@ -1958,7 +1981,7 @@ const styles = StyleSheet.create({
   },
   floatingAutoScrollBtn: {
     position: 'absolute',
-    bottom: 74,
+    bottom: 84,
     right: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -1982,7 +2005,7 @@ const styles = StyleSheet.create({
   },
   autoScrollPill: {
     position: 'absolute',
-    bottom: 72,
+    bottom: 84,
     left: 16,
     right: 16,
     flexDirection: 'row',
