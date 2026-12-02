@@ -1145,7 +1145,7 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
                   <Text style={{ fontSize: 16 }}>📜</Text>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <Text style={[styles.hymnStoryHeaderTitle, { color: theme.text }]}>
                       History & Origin of this Hymn
                     </Text>
@@ -1171,7 +1171,7 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
                       </Text>
                     </View>
                   </View>
-                  <Text style={[styles.hymnStoryAuthor, { color: theme.textSecondary }]} numberOfLines={1}>
+                  <Text style={[styles.hymnStoryAuthor, { color: theme.textSecondary }]}>
                     By {hymnStory.author} {hymnStory.year ? `(${hymnStory.year})` : ''}
                   </Text>
                 </View>
@@ -2395,7 +2395,8 @@ const styles = StyleSheet.create({
   hymnStoryAuthor: {
     fontSize: 12,
     fontWeight: '500',
-    flex: 1,
+    lineHeight: 17,
+    marginTop: 2,
   },
   hymnStoryBody: {
     paddingHorizontal: 14,

@@ -279,8 +279,8 @@ ${story.spiritualTakeaway || 'To God be the glory.'}
         {/* Author & Scripture Row */}
         <View style={styles.metaRow}>
           <View style={styles.metaItem}>
-            <Ionicons name="person-outline" size={13} color={theme.textMuted} />
-            <Text style={[styles.metaText, { color: theme.textSecondary }]} numberOfLines={1}>
+            <Ionicons name="person-outline" size={13} color={theme.textMuted} style={{ marginTop: 2 }} />
+            <Text style={[styles.metaText, { color: theme.textSecondary }]}>
               {item.author}
             </Text>
           </View>
@@ -548,13 +548,15 @@ const styles = StyleSheet.create({
   },
   metaItem: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 4,
     flex: 1,
   },
   metaText: {
     fontSize: 12.5,
     fontWeight: '500',
+    lineHeight: 17,
+    flex: 1,
   },
   scriptureRow: {
     flexDirection: 'row',
