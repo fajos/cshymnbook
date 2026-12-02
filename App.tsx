@@ -9,6 +9,7 @@ import {
   Keyboard,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,6 +29,10 @@ import { AboutModal } from './src/components/AboutModal';
 import { OnboardingModal } from './src/components/OnboardingModal';
 import { ForceUpdateModal } from './src/components/ForceUpdateModal';
 import { versionService, VersionCheckResult } from './src/services/versionService';
+import { updateService } from './src/services/updateService';
+
+// Keep native splash screen visible until preferences load and any ready OTA update applies
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 type Tab = 'hymns' | 'categories' | 'histories' | 'liturgy' | 'favorites';
 
@@ -61,26 +66,51 @@ export default function App() {
     })();
   }, []);
 
-  // Load saved preferences
+  // Load saved preferences and apply any ready OTA update before dismissing splash
   useEffect(() => {
-    (async () => {
-      const [savedTheme, savedSize, savedFavs, savedSets, onboardingDone] =
-        await Promise.all([
-          storageService.getTheme(),
-          storageService.getFontSize(),
-          storageService.getFavorites(),
-          storageService.getSetlists(),
-          storageService.hasCompletedOnboarding(),
-        ]);
+    let splashHidden = false;
+    const hideSplashOnce = () => {
+      if (splashHidden) return;
+      splashHidden = true;
+      SplashScreen.hideAsync().catch(() => {});
+    };
 
-      setThemeMode(savedTheme);
-      setFontSize(savedSize);
-      setFavorites(savedFavs);
-      setSetlists(savedSets);
-      if (!onboardingDone) {
-        setShowOnboarding(true);
+    const maxSplashTimer = setTimeout(hideSplashOnce, 11000);
+
+    (async () => {
+      try {
+        const prefsPromise = (async () => {
+          const [savedTheme, savedSize, savedFavs, savedSets, onboardingDone] =
+            await Promise.all([
+              storageService.getTheme(),
+              storageService.getFontSize(),
+              storageService.getFavorites(),
+              storageService.getSetlists(),
+              storageService.hasCompletedOnboarding(),
+            ]);
+
+          setThemeMode(savedTheme);
+          setFontSize(savedSize);
+          setFavorites(savedFavs);
+          setSetlists(savedSets);
+          if (!onboardingDone) {
+            setShowOnboarding(true);
+          }
+        })();
+
+        await Promise.allSettled([
+          prefsPromise,
+          updateService.applyUpdateOnLaunch(),
+        ]);
+      } finally {
+        clearTimeout(maxSplashTimer);
+        hideSplashOnce();
       }
     })();
+
+    return () => {
+      clearTimeout(maxSplashTimer);
+    };
   }, []);
 
   const handleCompleteOnboarding = useCallback(async () => {

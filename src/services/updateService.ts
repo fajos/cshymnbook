@@ -9,6 +9,27 @@ export interface UpdateInfo {
   isEmergencyLaunch: boolean;
 }
 
+const STARTUP_CHECK_TIMEOUT_MS = 3500;
+const STARTUP_FETCH_TIMEOUT_MS = 6500;
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error('Update operation timed out'));
+    }, timeoutMs);
+
+    promise
+      .then((value) => {
+        clearTimeout(timer);
+        resolve(value);
+      })
+      .catch((error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+  });
+}
+
 export const updateService = {
   getUpdateInfo: (): UpdateInfo => {
     return {
@@ -18,6 +39,43 @@ export const updateService = {
       runtimeVersion: Updates.runtimeVersion,
       isEmergencyLaunch: Updates.isEmergencyLaunch,
     };
+  },
+
+  /**
+   * Checks for and applies an OTA update before hiding the splash screen on launch.
+   * Bounded by short timeouts so offline or slow connections never hang startup.
+   */
+  applyUpdateOnLaunch: async (): Promise<boolean> => {
+    if (
+      Platform.OS === 'web' ||
+      !Updates.isEnabled ||
+      __DEV__ ||
+      Updates.isEmergencyLaunch
+    ) {
+      return false;
+    }
+
+    try {
+      const update = await withTimeout(
+        Updates.checkForUpdateAsync(),
+        STARTUP_CHECK_TIMEOUT_MS
+      );
+      if (!update.isAvailable) {
+        return false;
+      }
+
+      const fetchResult = await withTimeout(
+        Updates.fetchUpdateAsync(),
+        STARTUP_FETCH_TIMEOUT_MS
+      );
+      if (fetchResult.isNew) {
+        await Updates.reloadAsync();
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
   },
 
   checkAndApplyUpdate: async (notifyIfLatest: boolean = false): Promise<boolean> => {
