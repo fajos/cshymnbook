@@ -3,7 +3,7 @@ import { HymnStory } from '../types/hymn';
 /**
  * Curated repository of historical origin stories and spiritual backgrounds
  * for classic pillars of the Christian faith and Cherubim & Seraphim heritage.
- * Total stories: 350
+ * Total stories: 531
  */
 export const HYMN_STORIES: Record<number, HymnStory> = {
   // K&S i (id: 1): Ẹmi l'Ọlọrun awọn to ba n sin (Foundational Kneeling Invocation)
@@ -921,7 +921,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Earth's joys grow dim and human helpers fail, but Christ abides faithfully with the believer through every shadow into the eternal dawn.",
   },
 
-  // K&S 19 Part 2 (id: 65): Wa ba mi gbe alẹ fẹrẹ lẹ tan (Abide with Me Part 2: Hold Thou Thy Cross Before My Closing Eyes)
+  // K&S 19 (id: 65): Wa ba mi gbe alẹ fẹrẹ lẹ tan (Abide with Me Part 2: Hold Thou Thy Cross Before My Closing Eyes)
   65: {
     hymnId: 65,
     hymnNumber: "K&S 19",
@@ -935,6 +935,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "In our final earthly hour, the Cross of Christ illuminates the shadows of death and escorts us safely into eternal day.",
   },
+
   // K&S 20 (id: 66): Ọse ọsẹ rere (Hallowed Day and Holy)
   66: {
     hymnId: 66,
@@ -1053,6 +1054,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Sung at dawn during Sabbath assemblies, this poignant Yoruba hymn expresses the intense spiritual thirst of the Seraphic flock for an authentic visitation of God's power. It pleads that worshippers may not merely gather in form, but behold the manifest presence and glory of the Living Christ.",
     spiritualTakeaway:
       "Spiritual hunger and genuine longing for God's presence are the fertile soil where revival and miracles take root.",
+  },
+
+  // K&S 35 (id: 81): Oluwa ọjọ isinmi (Lord of the Sabbath, Hear Our Vows)
+  81: {
+    hymnId: 81,
+    hymnNumber: "K&S 35",
+    category: "general_classic",
+    title: "Oluwa ọjọ isinmi (Lord of the Sabbath, Hear Our Vows)",
+    author: "Philip Doddridge (1702–1751)",
+    year: "1737",
+    scriptureReference: "Hebrews 4:9 — \"There remaineth therefore a rest to the people of God.\"",
+    originStory:
+      "Written around 1737 by English Nonconformist minister and hymnwriter Dr. Philip Doddridge under the title 'Anticipating the Heavenly Sabbath'. Translated into Yoruba (CMS 28), it teaches congregants on Sunday morning that earthly Sabbath rest is merely a foretaste of eternal worship in the sanctuary above.",
+    spiritualTakeaway:
+      "Each Sunday service is a sacred rehearsal for eternity; let worldly exhaustion fall away as you anticipate eternal rest with God.",
+  },
+
+  // K&S 37 (id: 83): Ọjọ mẹfa t'isẹ kọja (Six Days of Labour Now Are Past)
+  83: {
+    hymnId: 83,
+    hymnNumber: "K&S 37",
+    category: "general_classic",
+    title: "Ọjọ mẹfa t'isẹ kọja (Six Days of Labour Now Are Past)",
+    author: "Charles Coffin (1676–1749) / Trans. John Chandler (1837)",
+    year: "1736 / 1837",
+    scriptureReference: "Job 3:17 / Psalm 141:2 — \"Let my prayer be set forth before thee as incense.\"",
+    originStory:
+      "Originally a Latin breviary hymn ('Tandem peractis O Deus') written by French educator Charles Coffin for the 1736 Paris Breviary and translated into English by John Chandler in 1837. In the Yoruba hymnal (CMS 32), it joyfully marks the close of six days of toil, praying that Sabbath contemplation and thanksgiving may rise to heaven like fragrant incense.",
+    spiritualTakeaway:
+      "Transition consciously from the workweek into Sabbath praise, offering Sunday worship as fragrant incense to God.",
   },
 
   // K&S 38 (id: 84): Didun ni isẹ na Ọba mi (Sweet Is the Work, My God, My King)
@@ -1204,6 +1235,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "True spiritual victory begins in deepest humility; bowing before the Almighty prepares our hearts to receive His heavenly power.",
   },
+
   // K&S 64 (id: 110): A de o, Baba Mimọ (Trinitarian Mercy Invocation)
   110: {
     hymnId: 110,
@@ -1503,6 +1535,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Praise clears the spiritual atmosphere; when believers lift their voices together, divine joy displaces sorrow.",
   },
+
   // K&S 100 (id: 146): Ni toto, ara ni tootọ o (Ayisa-Osu: Royal Adoration Anthem)
   146: {
     hymnId: 146,
@@ -1546,6 +1579,51 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Composed by John Milton, the celebrated author of 'Paradise Lost', when he was just fifteen years old at St. Paul's School in London. Paraphrasing Psalm 136, the youthful Milton wove the recurring refrain 'For his mercy shall endure, Ever faithful, ever sure', producing one of the oldest hymns in the English language still sung today.",
     spiritualTakeaway:
       "God's mercy is an inexhaustible, eternal fountain; it never runs dry, changes with the seasons, or fails in times of need.",
+  },
+
+  // K&S 114 (id: 160): N'nu gbogbo ayida ayé (Through All the Changing Scenes of Life)
+  160: {
+    hymnId: 160,
+    hymnNumber: "K&S 114",
+    category: "general_classic",
+    title: "N'nu gbogbo ayida ayé (Through All the Changing Scenes of Life)",
+    author: "Nahum Tate (1652–1715) & Nicholas Brady (1659–1726)",
+    year: "1696",
+    scriptureReference: "Psalm 34:1 — \"I will bless the LORD at all times: his praise shall continually be in my mouth.\"",
+    originStory:
+      "One of the finest metrical psalms from the 1696 'New Version of the Psalms of David' by Nahum Tate and Nicholas Brady, paraphrasing Psalm 34. Translated faithfully into Yoruba (CMS 550), it resolves that whether earthly circumstances bring joy or severe trouble, the praise of God shall continually remain upon the believer's tongue.",
+    spiritualTakeaway:
+      "Let praise become your constant habit in both prosperity and adversity, for the angel of the Lord encamps around those who fear Him.",
+  },
+
+  // K&S 115 (id: 161): Fun anu to pọ b'iyanrin (For Mercies Countless as the Sands)
+  161: {
+    hymnId: 161,
+    hymnNumber: "K&S 115",
+    category: "general_classic",
+    title: "Fun anu to pọ b'iyanrin (For Mercies Countless as the Sands)",
+    author: "John Newton (1725–1807)",
+    year: "1779",
+    scriptureReference: "Psalm 116:12 — \"What shall I render unto the LORD for all his benefits toward me?\"",
+    originStory:
+      "Written by former slave-ship captain turned Anglican rector John Newton for his landmark 'Olney Hymns' (1779). In simple, searching quatrains (CMS 555), Newton asks what a sinful mortal can possibly return to Christ for daily mercies as countless as grains of sand—concluding that the only worthy gift is a thankful, surrendered heart.",
+    spiritualTakeaway:
+      "God's daily mercies outnumber the grains of sand; respond not with proud self-effort, but with humble thankfulness.",
+  },
+
+  // K&S 116 (id: 162): Emi ba n'ẹgbẹrun ahọn (O for a Thousand Tongues to Sing)
+  162: {
+    hymnId: 162,
+    hymnNumber: "K&S 116",
+    category: "general_classic",
+    title: "Emi ba n'ẹgbẹrun ahọn (O for a Thousand Tongues to Sing)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1739",
+    scriptureReference: "Isaiah 35:6 — \"Then shall the lame man leap as an hart, and the tongue of the dumb sing.\"",
+    originStory:
+      "Written in May 1739 on the first anniversary of Charles Wesley's evangelical conversion, inspired by Peter Bohler's remark: 'Had I a thousand tongues, I would praise Him with them all!' Opening the Methodist hymnals for centuries and treasured in CMS 556 and C&S worship, it celebrates how the name of Jesus breaks the power of cancelled sin and charms our fears.",
+    spiritualTakeaway:
+      "No single human voice can exhaust the wonders of redeeming grace; let every faculty of your life proclaim Jesus Christ.",
   },
 
   // K&S 117 (id: 163): Ẹ wole fun Ọba Ologo julọ (O Worship the King, All Glorious Above)
@@ -1623,6 +1701,66 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "God made us, and not we ourselves; we are His people and the sheep of His pasture. Approach Him with joyful praise!",
   },
 
+  // K&S 124 (id: 170): Niwaju itẹ Jehovah (Before Jehovah's Awful Throne)
+  170: {
+    hymnId: 170,
+    hymnNumber: "K&S 124",
+    category: "general_classic",
+    title: "Niwaju itẹ Jehovah (Before Jehovah's Awful Throne)",
+    author: "Isaac Watts (1674–1748) / Rev. John Wesley (1737)",
+    year: "1719 / 1737",
+    scriptureReference: "Psalm 100:1–2 — \"Make a joyful noise unto the LORD, all ye lands. Serve the LORD with gladness.\"",
+    originStory:
+      "Originally Isaac Watts's paraphrase of Psalm 100 published in 1719 ('Sing to the Lord with joyful voice'), famously reshaped by John Wesley in 1737 during his Georgia mission to begin with the majestic opening: 'Before Jehovah's awful throne, Ye nations, bow with sacred joy.' Sung widely across Nigeria via CMS 528.",
+    spiritualTakeaway:
+      "Because the Sovereign Creator made us and reclaimed us when we wandered like sheep, every nation owes Him joyful reverence.",
+  },
+
+  // K&S 129 (id: 175): Yin Ọlọrun Abram (The God of Abraham Praise)
+  175: {
+    hymnId: 175,
+    hymnNumber: "K&S 129",
+    category: "general_classic",
+    title: "Yin Ọlọrun Abram (The God of Abraham Praise)",
+    author: "Thomas Olivers (1725–1799)",
+    year: "c. 1770",
+    scriptureReference: "Exodus 3:14–15 — \"I AM THAT I AM... The LORD God of your fathers, the God of Abraham.\"",
+    originStory:
+      "After hearing the traditional Hebrew 'Yigdal' (thirteen articles of Jewish faith) chanted at the Great Synagogue in London by cantor Meyer Lyon, Methodist preacher Thomas Olivers wrote this soaring Christian paraphrase in 1770. Celebrated for uniting Old Covenant promises with New Covenant redemption through Jesus Christ.",
+    spiritualTakeaway:
+      "The God who covenanted with Abraham is the Eternal 'I AM', faithfully guiding every pilgrim toward the promised heavenly Canaan.",
+  },
+
+  // K&S 130 (id: 176): Alleluyah! orin t'o dun (Alleluia, Song of Sweetness)
+  176: {
+    hymnId: 176,
+    hymnNumber: "K&S 130",
+    category: "general_classic",
+    title: "Alleluyah! orin t'o dun (Alleluia, Song of Sweetness)",
+    author: "11th-Century Latin ('Alleluia dulce carmen') / Trans. John Mason Neale (1851)",
+    year: "c. 1050 / 1851",
+    scriptureReference: "Psalm 137:4 / Revelation 19:6 — \"Alleluia: for the Lord God omnipotent reigneth.\"",
+    originStory:
+      "An 11th-century Latin hymn sung historically just before Lent when 'Alleluia' was paused in liturgy, wonderfully translated by Anglican scholar John Mason Neale in 1851. It contrasts the unbroken Alleluias of the Church Triumphant in heaven with earthly pilgrims longing amidst exile for spotless purity.",
+    spiritualTakeaway:
+      "Even when tears accompany earthly pilgrimage, lift up songs of expectant Alleluia for the home Christ is preparing.",
+  },
+
+  // K&S 137 (id: 183): L'oko Jesu, gbogbo ekun yoo wolẹ (At the Name of Jesus)
+  183: {
+    hymnId: 183,
+    hymnNumber: "K&S 137",
+    category: "general_classic",
+    title: "L'oko Jesu, gbogbo ekun yoo wolẹ (At the Name of Jesus)",
+    author: "Caroline Maria Noel (1817–1877)",
+    year: "1870",
+    scriptureReference: "Philippians 2:9–11 — \"That at the name of Jesus every knee should bow... and that every tongue should confess.\"",
+    originStory:
+      "Written by English poetess Caroline Maria Noel while confined by chronic illness and published in 1870 in 'The Name of Jesus and Other Verses for the Sick and Lonely'. Expanding Philippians 2 into a cosmic hymn of Christ's pre-existence, humble incarnation, victory over death, and coming kingdom, it demands that Christ be enthroned in every heart.",
+    spiritualTakeaway:
+      "Every knee will one day bow before Jesus; enthrone Him voluntarily as King of Glory in your heart today.",
+  },
+
   // K&S 141 (id: 187): Mo fi ọpẹ fun Oluwa (Thanks Given to the Lord for the Living Word)
   187: {
     hymnId: 187,
@@ -1652,6 +1790,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Music in the church is not a performance for applause; it is an angelic offering consecrated for the throne of God.",
   },
+
   // K&S 143 (id: 189): Gbogbo Ijọ Onigbagbọ (Procession of the Heavenly Host)
   189: {
     hymnId: 189,
@@ -1741,6 +1880,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "The heavenly Father delights to bestow the Holy Spirit upon all who ask Him with sincere, thirsty hearts.",
   },
+
   // K&S 159 (id: 205): Alejo kan ń kan lẹkun (There's a Stranger at the Door)
   205: {
     hymnId: 205,
@@ -1816,6 +1956,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "In every harvest and provision, God's enduring mercy shines forth, faithful and sure across all generations.",
   },
 
+  // K&S 171 (id: 217): Oluwa 'kore, 'Wọ l'a ń yin (Lord of the Harvest, Thee We Hail)
+  217: {
+    hymnId: 217,
+    hymnNumber: "K&S 171",
+    category: "general_classic",
+    title: "Oluwa 'kore, 'Wọ l'a ń yin (Lord of the Harvest, Thee We Hail)",
+    author: "John Hampden Gurney (1802–1862)",
+    year: "1851",
+    scriptureReference: "Genesis 8:22 — \"Seedtime and harvest, and cold and heat, and summer and winter... shall not cease.\"",
+    originStory:
+      "Composed by London rector John Hampden Gurney and published in his 1851 'Marylebone' hymnal. Translated into Yoruba (CMS 41), this harvest thanksgiving hymn traces God's ancient covenant faithfulness through every agricultural season—sun, rain, seedtime, and ripened sheaves—acknowledging Him as Lord of every good gift.",
+    spiritualTakeaway:
+      "Every harvest on earth is proof that God's covenant promises remain unbroken across every season of life.",
+  },
+
   // K&S 173 (id: 219): Wa ẹyin ọlọpẹ wa (Come, Ye Thankful People, Come)
   219: {
     hymnId: 219,
@@ -1830,6 +1985,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Life is a sowing season; let us bear fruit of righteousness for God's eternal harvest.",
   },
+
   // K&S 174 (id: 220): Ojo ibukun y'o si rọ! (There Shall Be Showers of Blessing)
   220: {
     hymnId: 220,
@@ -1858,6 +2014,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "An exuberant African harvest anthem sung during annual harvest thanksgiving processions. Congregants carry produce, fruits, and thank-offerings on their heads, dancing toward the altar while shouting thunderous Hallelujahs to the Almighty who preserved them through planting and harvesting seasons.",
     spiritualTakeaway:
       "Shouting Hallelujah in gratitude is the natural language of redeemed people celebrating God's bountiful faithfulness.",
+  },
+
+  // K&S 178 (id: 224): Iwọ mbọ wa, Oluwa (Thou Art Coming, O My Saviour)
+  224: {
+    hymnId: 224,
+    hymnNumber: "K&S 178",
+    category: "general_classic",
+    title: "Iwọ mbọ wa, Oluwa (Thou Art Coming, O My Saviour)",
+    author: "Frances Ridley Havergal (1836–1879)",
+    year: "1873",
+    scriptureReference: "Revelation 22:20 — \"Surely I come quickly. Amen. Even so, come, Lord Jesus.\"",
+    originStory:
+      "Written on Advent Sunday 1873 by English hymnwriter Frances Ridley Havergal after reading an essay on the Second Coming. Featured in CMS 43, its radiant stanzas capture the expectant joy of wise virgins trimming their lamps, eager to behold their King not veiled in humiliation, but shining in glory.",
+    spiritualTakeaway:
+      "Watch faithfully with oil in your lamp; the Lord's return turns every earthly night of sorrow into morning.",
   },
 
   // K&S 179 (id: 225): Leba odo Jọdani ni (On Jordan's Bank the Baptist's Cry)
@@ -1890,6 +2061,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Living with eternity in view inspires holy sobriety today and confident peace when standing before Christ tomorrow.",
   },
 
+  // K&S 182 (id: 228): Gbọ ohun alore (Hark! 'Tis the Watchman's Cry)
+  228: {
+    hymnId: 228,
+    hymnNumber: "K&S 182",
+    category: "general_classic",
+    title: "Gbọ ohun alore (Hark! 'Tis the Watchman's Cry)",
+    author: "Anonymous / Attributed to Horatius Bonar ('The Revival')",
+    year: "1859",
+    scriptureReference: "Romans 13:11 — \"Now it is high time to awake out of sleep.\"",
+    originStory:
+      "First popularized in the British revival periodical 'The Revival' in 1859 during the great evangelical awakening and widely attributed to Dr. Horatius Bonar. Translated into Yoruba (CMS 56), it sounds the watchman's urgent midnight call: 'Wake, brethren, wake! Watch and pray, for the Master stands at the door!'",
+    spiritualTakeaway:
+      "Spiritually alert believers refuse to slumber like the world, keeping their lamps burning in expectation of Christ.",
+  },
+
   // K&S 184 (id: 230): Sunmo odo wa Emmanuel (O Come, O Come, Emmanuel)
   230: {
     hymnId: 230,
@@ -1918,6 +2104,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Philip Doddridge composed this vibrant Advent hymn on December 28, 1735, as a companion to his sermon on Luke 4:18-19 in Northampton, England. It celebrates the cosmic mission of Jesus to break the iron chains of sin, open the eyes of the spiritually blind, bind up broken hearts, and proclaim the year of God's favor.",
     spiritualTakeaway:
       "Jesus came not to condemn the broken, but to liberate captives, heal bleeding wounds, and restore joy to the despairing.",
+  },
+
+  // K&S 188 (id: 234): Yọ ẹyin onigbagbọ (Rejoice, All Ye Believers)
+  234: {
+    hymnId: 234,
+    hymnNumber: "K&S 188",
+    category: "general_classic",
+    title: "Yọ ẹyin onigbagbọ (Rejoice, All Ye Believers)",
+    author: "Laurentius Laurenti (1660–1722) / Trans. Sarah B. Findlater (1854)",
+    year: "1700 / 1854",
+    scriptureReference: "Matthew 25:6 — \"And at midnight there was a cry made, Behold, the bridegroom cometh.\"",
+    originStory:
+      "Originally written in German ('Ermuntert euch, ihr Frommen') in 1700 by Bremen cathedral cantor Laurentius Laurenti, inspired by the Parable of the Ten Virgins, and translated into English by Scottish hymn translator Sarah Borthwick Findlater in 1854. Rendered into Yoruba as CMS 48 for Advent vigils.",
+    spiritualTakeaway:
+      "Keep your heart filled with the oil of the Holy Spirit so you can welcome the heavenly Bridegroom with joy.",
   },
 
   // K&S 190 (id: 236): Ọjo binu ọjọ eru (That Day of Wrath, That Dreadful Day - Dies Irae)
@@ -1994,6 +2195,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "In the gift of Jesus, God gave everything heaven had; our only worthy response is overflowing praise and lifelong devotion.",
   },
+
   // K&S 199 (id: 245): Ji, 'wọ Kristian, k'o ki orọ ayọ (Christians, Awake! Salute the Happy Morn)
   245: {
     hymnId: 245,
@@ -2007,6 +2209,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Penned as a Christmas gift for his daughter Dorothy in 1749 by English poet and shorthand inventor John Byrom, and set to music ('Yorkshire') by John Wainwright. Translated into Yoruba as CMS 59, it became the traditional dawn awakening hymn sung by church choirs and Seraphic carol bands on Christmas morning to celebrate the Saviour's birth.",
     spiritualTakeaway:
       "Awaken your spirit with joyful gratitude; the incarnation of Jesus Christ has dispelled the darkness of the world forever.",
+  },
+
+  // K&S 200 (id: 246): Ẹyin Angẹl' l'ọrun ogo (Angels from the Realms of Glory)
+  246: {
+    hymnId: 246,
+    hymnNumber: "K&S 200",
+    category: "general_classic",
+    title: "Ẹyin Angẹl' l'ọrun ogo (Angels from the Realms of Glory)",
+    author: "James Montgomery (1771–1854)",
+    year: "1816",
+    scriptureReference: "Luke 2:10–14 — \"Behold, I bring you good tidings of great joy.\"",
+    originStory:
+      "Composed by Moravian journalist and poet James Montgomery and first printed on Christmas Eve 1816 in his newspaper, 'The Sheffield Iris'. Structured in soaring stanzas addressing angels, shepherds, wise men, and waiting saints, it culminates in the universal summons: 'Come and worship Christ the newborn King!'",
+    spiritualTakeaway:
+      "Join angels, shepherds, and sages in bowing humbly before Christ the newborn King of all nations.",
   },
 
   // K&S 201 (id: 247): Wa ẹyin olotọ (O Come, All Ye Faithful / Adeste Fideles)
@@ -2099,6 +2316,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "In a shifting world of change and decay, the eternal unchangeableness of God is our immovable foundation.",
   },
 
+  // K&S 212 (id: 258): Ọjọ ati akoko ń lọ (Days and Moments Quickly Flying)
+  258: {
+    hymnId: 258,
+    hymnNumber: "K&S 212",
+    category: "general_classic",
+    title: "Ọjọ ati akoko ń lọ (Days and Moments Quickly Flying)",
+    author: "Edward Caswall (1814–1878)",
+    year: "1858",
+    scriptureReference: "Psalm 90:12 — \"So teach us to number our days, that we may apply our hearts unto wisdom.\"",
+    originStory:
+      "Written in 1858 by English clergyman and hymnwriter Edward Caswall for Watchnight and year-end contemplation. Adopted into CMS 88 and Seraphic New Year Eve services, its solemn cadence reminds mortals how swiftly fleeting hours carry every soul toward eternity, pleading with Jesus to awaken spiritual sleepers.",
+    spiritualTakeaway:
+      "Each passing day brings eternity closer; live with eternal wisdom and walk daily in the path of life.",
+  },
+
+  // K&S 213 (id: 259): Igba mi mbẹ ni ọwọ Rẹ (My Times Are in Thy Hand)
+  259: {
+    hymnId: 259,
+    hymnNumber: "K&S 213",
+    category: "general_classic",
+    title: "Igba mi mbẹ ni ọwọ Rẹ (My Times Are in Thy Hand)",
+    author: "William Freeman Lloyd (1791–1853)",
+    year: "1835",
+    scriptureReference: "Psalm 31:15 — \"My times are in thy hand.\"",
+    originStory:
+      "Composed by Welsh Sunday school pioneer William Freeman Lloyd and published in 1835 ('Thoughts in Rhyme'). Translated into Yoruba (CMS 91), this serene New Year hymn echoes David's confession in Psalm 31:15, leaving life, friends, health, and unknown future entirely in the Father's loving hand.",
+    spiritualTakeaway:
+      "You do not need to fear what the new year holds when you know whose hands hold every season of your life.",
+  },
+
   // K&S 214 (id: 260): Ẹ funpe naa kikan (Blow Ye the Trumpet, Blow!)
   260: {
     hymnId: 260,
@@ -2144,6 +2391,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The name of Jesus is not an empty charm but the supreme authority in heaven and earth before which every knee must bow.",
   },
 
+  // K&S 219 (id: 265): Awa yin Ọ, Ọlọrun wa (Te Deum Laudamus)
+  265: {
+    hymnId: 265,
+    hymnNumber: "K&S 219",
+    category: "general_classic",
+    title: "Awa yin Ọ, Ọlọrun wa (Te Deum Laudamus)",
+    author: "Ancient Christian Church (Latin Liturgy, c. 4th Century)",
+    year: "c. 387",
+    scriptureReference: "Isaiah 6:3 / Psalm 104:31 — \"The glory of the LORD shall endure for ever.\"",
+    originStory:
+      "The historic Yoruba liturgical translation of the 'Te Deum Laudamus' ('We praise Thee, O God'), one of the oldest and greatest prose hymns of the universal Christian Church dating back to the fourth century (traditionally associated with St. Ambrose, St. Augustine, or Nicetas of Remesiana). Sung at New Year vigils and solemn thanksgivings, it unites earth with heaven, cherubim with seraphim, apostles with prophets, in eternal adoration of the Trinity.",
+    spiritualTakeaway:
+      "Christian praise joins an unbroken chorus spanning all centuries, uniting believers on earth with the cherubim and seraphim around God's throne.",
+  },
+
   // K&S 223 (id: 269): Ọlorun t'ọdun t'o kọja (O God, Our Help in Ages Past)
   269: {
     hymnId: 269,
@@ -2157,6 +2419,96 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Penned in England in 1714 during a severe national political crisis following the death of Queen Anne when Protestant liberties were endangered. Watts turned to Moses' Psalm 90, writing this majestic hymn anchoring believers not in mortal kings or fleeting empires, but in the eternal God who is our eternal home.",
     spiritualTakeaway:
       "Human generations pass like flowers of the field, but God remains our eternal refuge and our hope for years to come.",
+  },
+
+  // K&S 224 (id: 270): Baba ki m' ya ọdun yi (Another Year Is Dawning)
+  270: {
+    hymnId: 270,
+    hymnNumber: "K&S 224",
+    category: "general_classic",
+    title: "Baba ki m' ya ọdun yi (Another Year Is Dawning)",
+    author: "Frances Ridley Havergal (1836–1879)",
+    year: "1874",
+    scriptureReference: "Deuteronomy 11:12 — \"The eyes of the LORD thy God are always upon it, from the beginning of the year.\"",
+    originStory:
+      "Written in 1874 by Frances Ridley Havergal as a New Year motto card for friends ('Another year is dawning! Dear Father, let it be...'). Widely sung on January 1st across CMS (CMS 92) and Cherubim & Seraphim churches, consecrating every upcoming day of service, waiting, progress, or trial exclusively to God.",
+    spiritualTakeaway:
+      "Begin every new year by dedicating it entirely to God—seeking His presence whether the year brings joy or quiet waiting.",
+  },
+
+  // K&S 232 (id: 278): Ọlọrun Betel, ẹni ti (O God of Bethel, by Whose Hand)
+  278: {
+    hymnId: 278,
+    hymnNumber: "K&S 232",
+    category: "general_classic",
+    title: "Ọlọrun Betel, ẹni ti (O God of Bethel, by Whose Hand)",
+    author: "Philip Doddridge (1737) / John Logan (1781)",
+    year: "1737 / 1781",
+    scriptureReference: "Genesis 28:20–21 — \"If God will be with me, and will keep me in this way that I go... then shall the LORD be my God.\"",
+    originStory:
+      "Composed in January 1737 by Philip Doddridge under the title 'Jacob's Vow' after Genesis 28, and later polished by Scottish minister John Logan for the 1781 'Scottish Translations and Paraphrases'. Cherished by Christian explorers, missionaries, and families—including David Livingstone—and sung in Yoruba as CMS 107.",
+    spiritualTakeaway:
+      "The same covenant God who guided Jacob and our ancestors through life's wilderness will faithfully guide us today.",
+  },
+
+  // K&S 236 (id: 282): Mọkandilọgọrun dubule jẹ (There Were Ninety and Nine)
+  282: {
+    hymnId: 282,
+    hymnNumber: "K&S 236",
+    category: "general_classic",
+    title: "Mọkandilọgọrun dubule jẹ (There Were Ninety and Nine)",
+    author: "Elizabeth Cecilia Clephane (1830–1869) & Ira D. Sankey (1874)",
+    year: "1868 / 1874",
+    scriptureReference: "Luke 15:4–6 — \"Rejoice with me; for I have found my sheep which was lost.\"",
+    originStory:
+      "Written in 1868 by Scottish invalid poet Elizabeth Clephane and discovered in a newspaper six years later by gospel singer Ira D. Sankey on a train in Scotland. Asked by D. L. Moody to sing an appropriate solo on the Good Shepherd, Sankey improvised the immortal melody on the spot—bringing thousands to Christ worldwide, including through SS&S 886 and Yoruba churches.",
+    spiritualTakeaway:
+      "The Good Shepherd leaves the ninety-nine and braves dark mountains to rescue even one lost sheep.",
+  },
+
+  // K&S 237 (id: 283): Jesu, l'ọjọ anu yi (Lord, in This Thy Mercy's Day)
+  283: {
+    hymnId: 283,
+    hymnNumber: "K&S 237",
+    category: "general_classic",
+    title: "Jesu, l'ọjọ anu yi (Lord, in This Thy Mercy's Day)",
+    author: "Isaac Williams (1802–1865)",
+    year: "1842",
+    scriptureReference: "Luke 19:41–42 — \"If thou hadst known, even thou, at least in this thy day, the things which belong unto thy peace!\"",
+    originStory:
+      "Extracted from a dramatic Lenten poem in Tractarian clergyman Isaac Williams's 1842 work 'The Baptistery'. Arranged in stark three-line triplets (CMS 187) set to mournful minor harmonies, it urges the penitent to fall on their knees and weep for pardon before the day of grace closes.",
+    spiritualTakeaway:
+      "Today is the accepted day of mercy; humble yourself while the door of divine grace stands wide open.",
+  },
+
+  // K&S 238 (id: 284): Alaimo ni emi (Unclean and Full of Sin Am I)
+  284: {
+    hymnId: 284,
+    hymnNumber: "K&S 238",
+    category: "general_classic",
+    title: "Alaimo ni emi (Unclean and Full of Sin Am I)",
+    author: "John Wesley (1703–1791)",
+    year: "1789",
+    scriptureReference: "Luke 5:8 — \"Depart from me; for I am a sinful man, O Lord.\"",
+    originStory:
+      "Composed by Methodism's founder John Wesley late in his ministry and published in 1789 ('Unclean, of life and heart unclean'). Rendered into Yoruba (CMS 141) as a searching Lenten confession, it strips away every excuse of human self-righteousness to cast the trembling sinner solely upon Christ's cleansing mercy.",
+    spiritualTakeaway:
+      "Genuine repentance confesses spiritual poverty honestly, trusting Christ alone to cleanse what human effort cannot mend.",
+  },
+
+  // K&S 239 (id: 285): Jesu, agbara mi (Jesus, My Strength, My Hope)
+  285: {
+    hymnId: 285,
+    hymnNumber: "K&S 239",
+    category: "general_classic",
+    title: "Jesu, agbara mi (Jesus, My Strength, My Hope)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1742",
+    scriptureReference: "Psalm 62:5 — \"My soul, wait thou only upon God; for my expectation is from him.\"",
+    originStory:
+      "First published by Charles Wesley in 'Hymns and Sacred Poems' (1742) under the title 'A Poor Sinner'. Preserved in Yoruba via CMS 152, its deeply practical petitions ask not for earthly comfort, but for a humble, patient, watchful spirit capable of bearing the cross and resisting Satan's snares.",
+    spiritualTakeaway:
+      "Endurance in spiritual warfare comes from waiting quietly on Jesus for an unshakeable, humble heart.",
   },
 
   // K&S 240 (id: 286): Ji sẹ Rẹ nde Jesu! (Revive Thy Work, O Lord)
@@ -2174,6 +2526,96 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "When spiritual lethargy threatens the Church, pray not for novelty, but for God to revive His work in the midst of the years.",
   },
 
+  // K&S 241 (id: 287): Arẹ mu o ayé su ọ (Art Thou Weary, Art Thou Languid?)
+  287: {
+    hymnId: 287,
+    hymnNumber: "K&S 241",
+    category: "general_classic",
+    title: "Arẹ mu o ayé su ọ (Art Thou Weary, Art Thou Languid?)",
+    author: "John Mason Neale (1818–1866) / Inspired by St. Stephen the Sabaite",
+    year: "1862",
+    scriptureReference: "Matthew 11:28 — \"Come unto me, all ye that labour and are heavy laden, and I will give you rest.\"",
+    originStory:
+      "Written in 1862 by Anglican scholar John Mason Neale in 'Hymns of the Eastern Church', drawing inspiration from the Greek monastery tradition of 8th-century monk St. Stephen the Sabaite at Mar Saba near Bethlehem. Using call-and-response dialogue (CMS 186), each stanza asks how to recognize Jesus—pointing to the nail-prints in His hands and feet.",
+    spiritualTakeaway:
+      "To every weary pilgrim, Christ's scarred hands and pierced feet offer undeniable proof of love and promised rest.",
+  },
+
+  // K&S 244 (id: 290): Ọkan mi sunmọ ‘tẹ anu (Approach, My Soul, the Mercy-Seat)
+  290: {
+    hymnId: 290,
+    hymnNumber: "K&S 244",
+    category: "general_classic",
+    title: "Ọkan mi sunmọ ‘tẹ anu (Approach, My Soul, the Mercy-Seat)",
+    author: "John Newton (1725–1807)",
+    year: "1779",
+    scriptureReference: "Hebrews 4:16 — \"Let us therefore come boldly unto the throne of grace, that we may obtain mercy.\"",
+    originStory:
+      "Published in the 1779 'Olney Hymns' under the title 'The Effort' (Book III, Hymn 12). Translated faithfully into Yoruba (CMS 143), John Newton encourages trembling penitents burdened by guilt to approach the throne where Jesus answers prayer—declaring with bold faith that 'none can perish there!'",
+    spiritualTakeaway:
+      "However heavy your guilt feels, Christ's promises are your warrant to approach the mercy seat with confidence.",
+  },
+
+  // K&S 245 (id: 291): Ẹlẹsẹ; mo n fẹ ‘bukun (Sinful, Sighing to Be Blest)
+  291: {
+    hymnId: 291,
+    hymnNumber: "K&S 245",
+    category: "general_classic",
+    title: "Ẹlẹsẹ; mo n fẹ ‘bukun (Sinful, Sighing to Be Blest)",
+    author: "John Samuel Bewley Monsell (1811–1875)",
+    year: "1857",
+    scriptureReference: "Luke 18:13 — \"God be merciful to me a sinner.\"",
+    originStory:
+      "Written in 1857 by Irish Anglican priest John Samuel Bewley Monsell ('Spiritual Songs'). Echoing the tax collector's simple prayer in Luke 18:13 (CMS 144), every stanza culminates in the same humble plea—'Ọlọrun, saanu fun mi' ('God be merciful to me')—renouncing personal merit completely.",
+    spiritualTakeaway:
+      "No human goodness opens heaven's gate; the shortest, most powerful prayer in Scripture is simply 'God be merciful to me.'",
+  },
+
+  // K&S 246 (id: 292): Jina s'ile ọrun (Far from My Heavenly Home)
+  292: {
+    hymnId: 292,
+    hymnNumber: "K&S 246",
+    category: "general_classic",
+    title: "Jina s'ile ọrun (Far from My Heavenly Home)",
+    author: "Henry Francis Lyte (1793–1847)",
+    year: "1834",
+    scriptureReference: "Psalm 137:1–4 — \"How shall we sing the LORD's song in a strange land?\"",
+    originStory:
+      "Published in 1834 in 'The Spirit of the Psalms' by Henry Francis Lyte (author of 'Abide with Me'), adapting Psalm 137's lament of exiled captives hanging their harps on the willows. Translated into Yoruba (CMS 145), it voices the soul's homesickness for God's city amidst earthly weariness.",
+    spiritualTakeaway:
+      "Whenever earthly trials weigh upon your spirit, let homesickness for heaven draw you closer to the Father's breast.",
+  },
+
+  // K&S 250 (id: 296): Jesu jọ ranti mi (Lord Jesus, Think on Me)
+  296: {
+    hymnId: 296,
+    hymnNumber: "K&S 250",
+    category: "general_classic",
+    title: "Jesu jọ ranti mi (Lord Jesus, Think on Me)",
+    author: "Synesius of Cyrene (c. 375–414) / Trans. Allen W. Chatfield (1876)",
+    year: "c. 410 / 1876",
+    scriptureReference: "Luke 23:42 — \"Lord, remember me when thou comest into thy kingdom.\"",
+    originStory:
+      "Based on the tenth Greek ode of Synesius of Cyrene—philosopher and early bishop in North Africa (modern Libya)—and translated into English in 1876 by Anglican vicar Allen William Chatfield. Preserved in CMS 154 and C&S Lenten liturgy, this ancient African Christian prayer cries out amid earthly tempests: 'Lord Jesus, think on me!'",
+    spiritualTakeaway:
+      "Rooted in ancient North African Christian devotion, this timeless prayer reminds us that Christ never forgets the tempted soul.",
+  },
+
+  // K&S 251 (id: 297): Bi mo ti kunlẹ, Oluwa (When at Thy Footstool, Lord, I Bend)
+  297: {
+    hymnId: 297,
+    hymnNumber: "K&S 251",
+    category: "general_classic",
+    title: "Bi mo ti kunlẹ, Oluwa (When at Thy Footstool, Lord, I Bend)",
+    author: "Henry Francis Lyte (1793–1847)",
+    year: "1833",
+    scriptureReference: "Psalm 106:4 — \"Remember me, O LORD, with the favour that thou bearest unto thy people.\"",
+    originStory:
+      "Composed by Henry Francis Lyte and published in his 1833 'Poems, Chiefly Religious'. Featured in the CMS Yoruba Hymnal (CMS 155) for Lent and kneeling devotion, it encourages the weeping penitent to turn away from shame toward the Saviour's shed blood on Calvary.",
+    spiritualTakeaway:
+      "At the footstool of prayer, our hope lies not in hiding our sins, but in pleading the merit of Christ's shed blood.",
+  },
+
   // K&S 256 (id: 302): Bi mo ti ri laisawawi (Just As I Am, Without One Plea)
   302: {
     hymnId: 302,
@@ -2189,6 +2631,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "We cannot clean ourselves before coming to the Cross; Christ receives us in our brokenness and cleanses us by His blood.",
   },
 
+  // K&S 257 (id: 303): Jesu, nigba 'danwo (In the Hour of Trial)
+  303: {
+    hymnId: 303,
+    hymnNumber: "K&S 257",
+    category: "general_classic",
+    title: "Jesu, nigba 'danwo (In the Hour of Trial)",
+    author: "James Montgomery (1771–1854)",
+    year: "1834",
+    scriptureReference: "Luke 22:32 — \"But I have prayed for thee, that thy faith fail not.\"",
+    originStory:
+      "Composed by James Montgomery in October 1834 based on Jesus' words to Simon Peter before Gethsemane ('I have prayed for thee, that thy faith fail not'). Sung worldwide (CMS 172) to the haunting tune 'Penitence', it asks Christ to look upon us with a recalling glance just as He looked upon Peter.",
+    spiritualTakeaway:
+      "When worldly allurements or fear threaten to make us deny our Lord, Christ Himself intercedes that our faith will not fail.",
+  },
+
+  // K&S 258 (id: 304): Mo kẹsẹ mi le, Jesu (I Lay My Sins on Jesus)
+  304: {
+    hymnId: 304,
+    hymnNumber: "K&S 258",
+    category: "general_classic",
+    title: "Mo kẹsẹ mi le, Jesu (I Lay My Sins on Jesus)",
+    author: "Horatius Bonar (1808–1889)",
+    year: "1843",
+    scriptureReference: "Isaiah 53:6 — \"The LORD hath laid on him the iniquity of us all.\"",
+    originStory:
+      "Reputedly the very first hymn written by the renowned Scottish minister Horatius Bonar while teaching Sunday school in Leith, first published in 1843 ('Songs for the Wilderness'). Its simple, joyful gospel message (CMS 173) transfers sin, guilt, want, and grief squarely onto Jesus, the spotless Lamb of God.",
+    spiritualTakeaway:
+      "You were never meant to carry your own guilt or sorrow; lay every burden upon the spotless Lamb of God.",
+  },
+
   // K&S 259 (id: 305): Otosi ẹlẹsẹ ẹ wa (Come, Ye Sinners, Poor and Wretched)
   305: {
     hymnId: 305,
@@ -2202,6 +2674,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Joseph Hart lived a wildly dissolute and skeptical life until his dramatic conversion on Pentecost Sunday 1757 at a Moravian chapel in London. Having experienced the depths of self-loathing, he wrote this passionate gospel invitation urging sinners not to wait until they feel better, declaring: 'If you tarry till you're better, you will never come at all.'",
     spiritualTakeaway:
       "Delaying repentance until we feel worthy is a trap; our need is our only qualification for Christ's healing touch.",
+  },
+
+  // K&S 260 (id: 306): Ẹlẹsẹ, ẹ yi pada (Sinners, Turn; Why Will Ye Die?)
+  306: {
+    hymnId: 306,
+    hymnNumber: "K&S 260",
+    category: "general_classic",
+    title: "Ẹlẹsẹ, ẹ yi pada (Sinners, Turn; Why Will Ye Die?)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1741",
+    scriptureReference: "Ezekiel 33:11 — \"Turn ye, turn ye from your evil ways; for why will ye die, O house of Israel?\"",
+    originStory:
+      "Written by Charles Wesley and published in 1741 ('Hymns on God's Everlasting Love'), amplifying the pleading tenderness of Ezekiel 33:11 across each Person of the Trinity: the Creator asks why His handiwork chooses death, the Saviour points to His cross, and the Spirit begs the soul to live.",
+    spiritualTakeaway:
+      "God takes no pleasure in the death of any sinner; His Fatherly heart, His Son's sacrifice, and His Spirit all plead: 'Turn and live!'",
+  },
+
+  // K&S 263 (id: 309): Pada asako, s'ile rẹ (Return, O Wanderer, to Thy Home)
+  309: {
+    hymnId: 309,
+    hymnNumber: "K&S 263",
+    category: "general_classic",
+    title: "Pada asako, s'ile rẹ (Return, O Wanderer, to Thy Home)",
+    author: "Thomas Hastings (1784–1872)",
+    year: "1832",
+    scriptureReference: "Isaiah 55:3 — \"Incline your ear, and come unto me: hear, and your soul shall live.\"",
+    originStory:
+      "Written in 1832 by American sacred music pioneer Dr. Thomas Hastings (composer of the tune 'Toplady' for 'Rock of Ages'). Adapted into CMS 188 ('Pada, pada!'), it echoes the Father's open arms calling the prodigal son home out of spiritual exile and misery.",
+    spiritualTakeaway:
+      "No matter how far a soul has wandered into guilt, the Father's voice still calls warmly: 'Return to your home!'",
   },
 
   // K&S 264 (id: 310): Ibu anu O le jẹ (Depth of Mercy! Can There Be)
@@ -2279,6 +2781,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Naked, come to Thee for dress; helpless, look to Thee for grace. In Christ alone is complete salvation from sin's penalty and power.",
   },
 
+  // K&S 273 (id: 319): Bi agbọnrin ti n mi hẹlẹ (As Pants the Hart for Cooling Streams)
+  319: {
+    hymnId: 319,
+    hymnNumber: "K&S 273",
+    category: "general_classic",
+    title: "Bi agbọnrin ti n mi hẹlẹ (As Pants the Hart for Cooling Streams)",
+    author: "Nahum Tate (1652–1715) & Nicholas Brady (1659–1726)",
+    year: "1696",
+    scriptureReference: "Psalm 42:1–2 — \"As the hart panteth after the water brooks, so panteth my soul after thee, O God.\"",
+    originStory:
+      "Tate and Brady's beloved 1696 metrical rendering of Psalm 42 from the 'New Version of the Psalms of David'. Rendered into CMS 170 ('Bi agbọnrin ti n mi hẹlẹ'), it turns the thirsty deer's desperate search for forest streams into a prayer for God's refreshing presence.",
+    spiritualTakeaway:
+      "Spiritual thirst is a sign of life; let your longing for God outpace every lesser desire until you are refreshed in His presence.",
+  },
+
+  // K&S 274 (id: 320): B'ẹru ẹsẹ rẹ ba n wọ ọ lọrun (Let Jesus Come into Your Heart)
+  320: {
+    hymnId: 320,
+    hymnNumber: "K&S 274",
+    category: "general_classic",
+    title: "B'ẹru ẹsẹ rẹ ba n wọ ọ lọrun (Let Jesus Come into Your Heart)",
+    author: "Lelia Naylor Morris (Mrs. C. H. Morris, 1862–1929)",
+    year: "1898",
+    scriptureReference: "Revelation 3:20 — \"If any man hear my voice, and open the door, I will come in to him.\"",
+    originStory:
+      "Composed in 1898 at a camp meeting in Mountain Lake Park, Maryland by blind gospel hymnwriter Lelia Naylor Morris. Known across West Africa via CMS 171 ('Pe Jesu wọle ọkan rẹ'), its insistent refrain reassures sinners that Jesus never turns away a sincere heart that welcomes Him.",
+    spiritualTakeaway:
+      "Do not delay renewal waiting to fix yourself first—invite Jesus into your heart right now.",
+  },
+
   // K&S 276 (id: 322): Jesu yoo jọba ni gbogbo (Jesus Shall Reign Where'er the Sun)
   322: {
     hymnId: 322,
@@ -2309,6 +2841,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The call to global evangelism is urgent; carry the lamp of the gospel into the dark corners of the world.",
   },
 
+  // K&S 283 (id: 329): Iwọ lọw'ẹni t'ire ń san (O Thou from Whom All Goodness Flows)
+  329: {
+    hymnId: 329,
+    hymnNumber: "K&S 283",
+    category: "general_classic",
+    title: "Iwọ lọw'ẹni t'ire ń san (O Thou from Whom All Goodness Flows)",
+    author: "Thomas Haweis (1734–1820)",
+    year: "1791",
+    scriptureReference: "Nehemiah 13:31 — \"Remember me, O my God, for good.\"",
+    originStory:
+      "Written by Anglican evangelical clergyman and London Missionary Society co-founder Dr. Thomas Haweis in 1791 ('Carmina Christo'). Recalling the dying thief's plea and Nehemiah's prayer, every verse resolves into the tender refrain: 'Oluwa, ranti mi!' ('Dear Lord, remember me!').",
+    spiritualTakeaway:
+      "In sorrow, temptation, or the hour of death, one simple plea suffices: 'Lord Jesus, in Your mercy, remember me.'",
+  },
+
   // K&S 286 (id: 332): Ma gẹsin lọ ni ọla nla Rẹ (Ride On! Ride On in Majesty!)
   332: {
     hymnId: 332,
@@ -2322,6 +2869,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Composed by Dean Henry Milman for Palm Sunday, this hymn presents the paradox of Christ's triumphal entry into Jerusalem. While crowds shout joyous hosannas, Jesus rides onward not toward an earthly coronation, but toward betrayal, the crown of thorns, and the agonizing altar of the Cross.",
     spiritualTakeaway:
       "Christ's true majesty was displayed not in grasping worldly power, but in humbly surrendering His life for our redemption.",
+  },
+
+  // K&S 287 (id: 333): Gbogb' ogo, iyin, ọla (All Glory, Laud, and Honour)
+  333: {
+    hymnId: 333,
+    hymnNumber: "K&S 287",
+    category: "general_classic",
+    title: "Gbogb' ogo, iyin, ọla (All Glory, Laud, and Honour)",
+    author: "Theodulph of Orleans (c. 760–821) / Trans. John Mason Neale (1854)",
+    year: "c. 820 / 1854",
+    scriptureReference: "Matthew 21:9 — \"Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.\"",
+    originStory:
+      "Composed around 820 AD by Bishop Theodulph of Orleans—traditionally recounted while imprisoned in Angers, France—and translated into English by John Mason Neale in 1854. Preserved in CMS 164 and sung universally during Palm Sunday processions (*Ọjọ Ìsinmi Ọ̀pẹ*), uniting children and elders in shouting Hosanna.",
+    spiritualTakeaway:
+      "Christ rides not as a conqueror with earthly weapons, but as the humble King of Peace worthy of every Hosanna.",
   },
 
   // K&S 289 (id: 335): Iwo to ku ni Kalfari (Thou Who Didst on Calvary Bleed)
@@ -2339,6 +2901,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Gazing upon Calvary shatters our pride and kindles an unquenchable flame of grateful love toward our Redeemer.",
   },
 
+  // K&S 293 (id: 339): Gbogbo ẹjẹ ẹran (Not All the Blood of Beasts)
+  339: {
+    hymnId: 339,
+    hymnNumber: "K&S 293",
+    category: "general_classic",
+    title: "Gbogbo ẹjẹ ẹran (Not All the Blood of Beasts)",
+    author: "Isaac Watts (1674–1748)",
+    year: "1709",
+    scriptureReference: "Hebrews 10:4, 12 — \"For it is not possible that the blood of bulls and of goats should take away sins.\"",
+    originStory:
+      "Published in 1709 ('Hymns and Spiritual Songs', Book II, Hymn 142), Isaac Watts summarizes the entire message of the Epistle to the Hebrews in five brief, piercing stanzas (CMS 199). Old Testament animal sacrifices merely pointed forward; only Christ the divine Lamb removes sin's guilt and speaks peace to the conscience.",
+    spiritualTakeaway:
+      "Human rituals and external offerings cannot wash the conscience; faith rests solely on the finished sacrifice of Jesus, the Lamb of God.",
+  },
+
+  // K&S 294 (id: 340): W'Olori Alufa Giga (Great High Priest, We See Thee Stooping)
+  340: {
+    hymnId: 340,
+    hymnNumber: "K&S 294",
+    category: "general_classic",
+    title: "W'Olori Alufa Giga (Great High Priest, We See Thee Stooping)",
+    author: "Joseph Hart (1712–1768)",
+    year: "1759",
+    scriptureReference: "Hebrews 4:14 / Luke 22:44 — \"Being in an agony he prayed more earnestly.\"",
+    originStory:
+      "Written in 1759 by London Independent minister Joseph Hart ('Hymns Composed on Various Subjects') for Passion Week and Communion meditation. Rendered into Yoruba (CMS 203), it bids believers gaze upon our Great High Priest groaning prostrate in Gethsemane with our names inscribed upon His breast.",
+    spiritualTakeaway:
+      "Beholding Christ's agony in Gethsemane melts hard hearts—showing the terrifying cost of sin and the depth of His redeeming love.",
+  },
+
   // K&S 295 (id: 341): Eniyan ti ibanujẹ (Man of Sorrows, What a Name)
   341: {
     hymnId: 341,
@@ -2352,6 +2944,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Written by Philip Bliss shortly before his tragic death in an Ohio train disaster. Bliss was overwhelmed by the phrase \"Man of Sorrows\" from Isaiah 53, crafting five poignant verses each concluding with the triumphant exclamation: \"Hallelujah! What a Saviour!\"",
     spiritualTakeaway:
       "He bore our shame, endured the cross, and sealed our pardon with His blood: Hallelujah! What a Saviour!",
+  },
+
+  // K&S 296 (id: 342): Ẹ gb'ohun ifẹ at'anu (Hark! The Voice of Love and Mercy)
+  342: {
+    hymnId: 342,
+    hymnNumber: "K&S 296",
+    category: "general_classic",
+    title: "Ẹ gb'ohun ifẹ at'anu (Hark! The Voice of Love and Mercy)",
+    author: "Jonathan Evans (1748–1809)",
+    year: "1784",
+    scriptureReference: "John 19:30 — \"When Jesus therefore had received the vinegar, he said, It is finished.\"",
+    originStory:
+      "Written by Congregationalist layman Jonathan Evans in 1784 (sometimes revised in evangelical collections and published in 1787). Centered on Christ's triumphant sixth word from the cross (CMS 206), it celebrates 'O ti pari!' ('It is finished!')—proclaiming that every Old Testament type is fulfilled and redemption's price is paid in full.",
+    spiritualTakeaway:
+      "Salvation is not a task left half-done for human works to complete; Christ's triumphant cry 'It is finished' secures our redemption.",
   },
 
   // K&S 297 (id: 343): Wo Ọdaguntan ti o ru (Behold the Lamb of God! O Thou for Sinners Slain)
@@ -2398,6 +3005,22 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Love so amazing, so divine, demands my soul, my life, my all; the cross dismantles every shred of human pride.",
   },
+
+  // K&S 301 (id: 347): Ifẹ lo to bayi! (O Perfect Life of Love!)
+  347: {
+    hymnId: 347,
+    hymnNumber: "K&S 301",
+    category: "general_classic",
+    title: "Ifẹ lo to bayi! (O Perfect Life of Love!)",
+    author: "Sir Henry Williams Baker (1821–1877)",
+    year: "1875",
+    scriptureReference: "John 19:30 — \"It is finished: and he bowed his head, and gave up the ghost.\"",
+    originStory:
+      "Written in 1875 for the revised edition of 'Hymns Ancient and Modern' by its chief editor, Sir Henry Williams Baker, as a quiet Good Friday meditation on John 19:30. Rendered faithfully in CMS 211 ('Ifẹ lo to bayi! Ohun gbogbo pari'), it traces how Christ fulfilled every prophecy and commended His spirit in peace.",
+    spiritualTakeaway:
+      "In Christ's obedience even unto death, we witness the perfection of divine love and find our sure pattern for trusting the Father.",
+  },
+
   // K&S 302 (id: 348): Ẹyin ti n kọja, ya sọdọ Jesu (All Ye That Pass By, To Jesus Draw Nigh)
   348: {
     hymnId: 348,
@@ -2428,6 +3051,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "When we realize Christ bled for our guilt, drops of grief can never repay the debt of love we owe.",
   },
 
+  // K&S 305 (id: 351): Ogo ni fun Jesu (Glory Be to Jesus)
+  351: {
+    hymnId: 351,
+    hymnNumber: "K&S 305",
+    category: "general_classic",
+    title: "Ogo ni fun Jesu (Glory Be to Jesus)",
+    author: "18th-Century Italian Hymn ('Viva! Viva! Gesù') / Trans. Edward Caswall (1857)",
+    year: "c. 18th c. / 1857",
+    scriptureReference: "Hebrews 12:24 — \"To Jesus the mediator of the new covenant, and to the blood of sprinkling.\"",
+    originStory:
+      "Translated in 1857 by Edward Caswall from the fervent 18th-century Italian Passion hymn 'Viva! viva! Gesù, che per mio bene'. Known in Nigeria through CMS 212 ('Ogo ni fun Jesu'), its short, urgent stanzas contrast the silent mercy of Christ's sprinkled blood with Abel's blood crying for vengeance.",
+    spiritualTakeaway:
+      "Whereas human guilt cries for judgment, the shed blood of Jesus speaks only mercy, cleansing, and eternal life.",
+  },
+
   // K&S 306 (id: 352): Oke kan mbẹ jina rere (There Is a Green Hill Far Away)
   352: {
     hymnId: 352,
@@ -2441,6 +3079,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Composed while Alexander was nursing her sick daughter beside the historic city walls of Derry in Ireland. She wanted to convey to children why Calvary was outside the city gate (\"without a city wall\"), teaching that only Jesus was good enough to pay the price of sin and open the gates of heaven.",
     spiritualTakeaway:
       "We may not know, we cannot tell what pains He had to bear; but we believe it was for us He hung and suffered there.",
+  },
+
+  // K&S 307 (id: 353): Ọrọ Meje Kristi lori Agbelebu (Jesus, in Thy Dying Woes)
+  353: {
+    hymnId: 353,
+    hymnNumber: "K&S 307",
+    category: "general_classic",
+    title: "Ọrọ Meje Kristi lori Agbelebu (Jesus, in Thy Dying Woes)",
+    author: "Thomas Benson Pollock (1836–1896)",
+    year: "1870",
+    scriptureReference: "Luke 23:34 — \"Father, forgive them; for they know not what they do.\"",
+    originStory:
+      "Composed in 1870 by Anglican priest Thomas Benson Pollock as a devotional litany structured systematically around the Seven Last Words spoken by Jesus on the Cross (CMS 202). Every stanza closes with the solemn penitential prayer: 'Jesu, saanu fun wa' ('Hear us, Holy Jesus').",
+    spiritualTakeaway:
+      "Walking meditatively through Christ's seven words from the cross unveils forgiveness, assurance, tenderness, and complete surrender.",
+  },
+
+  // K&S 308 (id: 354): Ẹkun ko le gba mi (Weeping Will Not Save Me)
+  354: {
+    hymnId: 354,
+    hymnNumber: "K&S 308",
+    category: "general_classic",
+    title: "Ẹkun ko le gba mi (Weeping Will Not Save Me)",
+    author: "Robert Lowry (1826–1899)",
+    year: "1867",
+    scriptureReference: "Ephesians 2:8 — \"For by grace are ye saved through faith; and that not of yourselves.\"",
+    originStory:
+      "Written in 1867 by Baptist pastor and hymn composer Dr. Robert Lowry, inspired by the stark contrast between human merit and divine grace in Acts 16:31. Preserved in CMS 213 and Seraphic Lenten services, each verse rules out tears, good works, and waiting—pointing exclusively to faith in Christ crucified.",
+    spiritualTakeaway:
+      "Neither tears of remorse nor pious efforts can erase sin; faith in Jesus Christ alone brings free and full salvation.",
   },
 
   // K&S 309 (id: 355): Okun lale tutu nile (Were You There When They Crucified My Lord?)
@@ -2563,6 +3231,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The battle is won! The powers of death have done their worst, but Christ has risen triumphant.",
   },
 
+  // K&S 323 (id: 369): “Kabọ, ọjọ rere” (“Welcome, Happy Morning!”)
+  369: {
+    hymnId: 369,
+    hymnNumber: "K&S 323",
+    category: "general_classic",
+    title: "“Kabọ, ọjọ rere” (“Welcome, Happy Morning!”)",
+    author: "Venantius Fortunatus (c. 530–609) / Trans. John Ellerton (1868)",
+    year: "c. 580 / 1868",
+    scriptureReference: "Revelation 1:18 — \"I am he that liveth, and was dead; and, behold, I am alive for evermore.\"",
+    originStory:
+      "Adapted from 'Salve festa dies', the joyous 6th-century Latin Easter processional poem by Venantius Fortunatus, Bishop of Poitiers, and famously translated into English in 1868 by Rev. John Ellerton. Sung exultantly across CMS 226 and Easter morning services, greeting the dawn when hell was vanquished and heaven won.",
+    spiritualTakeaway:
+      "Easter morning welcomes all creation into Christ's victory; darkness and death are defeated by the living Lord.",
+  },
+
   // K&S 324 (id: 370): Ji ji ọkan ayọ (Awake, Glad Soul, Awake! Awake!)
   370: {
     hymnId: 370,
@@ -2593,19 +3276,19 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The grave could not keep the King of Glory; His victory over death guarantees our own eternal resurrection.",
   },
 
-  // K&S 326 (id: 372): Ninu sare lo wa (Low in the Grave He Lay / Up from the Grave He Arose)
+  // K&S 326 (id: 372): “Oluwa ji l'otọ” (The Lord Is Risen Indeed!)
   372: {
     hymnId: 372,
     hymnNumber: "K&S 326",
     category: "general_classic",
-    title: "Ninu sare lo wa (Low in the Grave He Lay / Up from the Grave He Arose)",
-    author: "Robert Lowry",
-    year: "1874",
-    scriptureReference: "Luke 24:6–7 — \"He is not here, but is risen.\"",
+    title: "“Oluwa ji l'otọ” (The Lord Is Risen Indeed!)",
+    author: "Thomas Kelly (1769–1855)",
+    year: "1802",
+    scriptureReference: "Luke 24:34 — \"Saying, The Lord is risen indeed, and hath appeared to Simon.\"",
     originStory:
-      "Written in 1874 by Baptist pastor Robert Lowry during his Easter devotions. The slow, somber minor cadence of the verses reflects the sealed stone and sleeping Saviour, before exploding into the thunderous, jubilant chorus: \"Up from the grave He arose, with a mighty triumph o'er His foes!\"",
+      "Written in 1802 by the Irish evangelical pastor and hymnwriter Thomas Kelly, inspired by the breathless exclamation of the disciples on Easter Sunday ('The Lord is risen indeed!'). Translated into Yoruba for the CMS hymnal (CMS 229), each stanza opens by echoing that joyful apostolic testimony—proclaiming that divine mercy and justice have met in harmony, the captives are freed, and the stone of the tomb can never shut out eternal life.",
     spiritualTakeaway:
-      "Darkness and death have no final word over God's anointed; joy and resurrection always triumph in Christ.",
+      "Because Christ truly rose from the grave in history, the power of sin and death over every believing heart has been broken forever.",
   },
 
   // K&S 327 (id: 373): Halleluyah Halleluyah (Hallelujah! Hallelujah! Hearts to Heaven and Voices Raise)
@@ -2668,6 +3351,66 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Our faith is anchored not in abstract philosophy or a dead founder, but in a living, reigning, and ever-interceding Redeemer.",
   },
 
+  // K&S 338 (id: 384): 'Bugbe Rẹ ti l'ẹwa to! (Pleasant Are Thy Courts Above)
+  384: {
+    hymnId: 384,
+    hymnNumber: "K&S 338",
+    category: "general_classic",
+    title: "'Bugbe Rẹ ti l'ẹwa to! (Pleasant Are Thy Courts Above)",
+    author: "Henry Francis Lyte (1793–1847)",
+    year: "1834",
+    scriptureReference: "Psalm 84:1–4 — \"How amiable are thy tabernacles, O LORD of hosts!\"",
+    originStory:
+      "A luminous metrical paraphrase of Psalm 84 published by Henry Francis Lyte in 'The Spirit of the Psalms' (1834). Widely loved in Nigeria through SS&S 152, it borrows Psalm 84's imagery of birds nesting beside the altar and Noah's dove returning to the ark to describe the soul finding home in God's sanctuary.",
+    spiritualTakeaway:
+      "Like Noah's weary dove finding safety inside the ark, our restless hearts discover true beauty and peace in God's house.",
+  },
+
+  // K&S 339 (id: 385): Mo gbọ Jesu wi pé (Jesus Paid It All / I Hear the Saviour Say)
+  385: {
+    hymnId: 385,
+    hymnNumber: "K&S 339",
+    category: "general_classic",
+    title: "Mo gbọ Jesu wi pé (Jesus Paid It All / I Hear the Saviour Say)",
+    author: "Elvina Mabel Hall (1820–1889) & John T. Grape (1865)",
+    year: "1865",
+    scriptureReference: "Isaiah 1:18 — \"Though your sins be as scarlet, they shall be as white as snow.\"",
+    originStory:
+      "Composed in spring 1865 in Baltimore, Maryland by Elvina M. Hall while sitting in the choir loft of Monument Street Methodist Church—jotted onto the flyleaf of her hymnal as the pastor prayed—and set to a tune by choir organist John T. Grape. Known globally through SS&S 178 ('Jesus paid it all, All to Him I owe!').",
+    spiritualTakeaway:
+      "Strength in Christian living does not begin with human willpower; it begins by confessing weakness and trusting that Jesus paid it all.",
+  },
+
+  // K&S 340 (id: 386): O sun ninu 'boji (Low in the Grave He Lay / Christ Arose)
+  386: {
+    hymnId: 386,
+    hymnNumber: "K&S 340",
+    category: "general_classic",
+    title: "O sun ninu 'boji (Low in the Grave He Lay / Christ Arose)",
+    author: "Robert Lowry (1826–1899)",
+    year: "1874",
+    scriptureReference: "Luke 24:6–7 — \"He is not here, but is risen.\"",
+    originStory:
+      "Written—both words and music—in 1874 by Baptist pastor Robert Lowry during Easter devotions on the Resurrection story. Its quiet, somber minor verses depict the sealed stone and watchful guards around Jesus' tomb before exploding into the thunderous, triumphant refrain: 'Up from the grave He arose, with a mighty triumph o'er His foes!'",
+    spiritualTakeaway:
+      "Human seals, guards, and tombstones are powerless against the Son of God; death itself bowed when Christ arose.",
+  },
+
+  // K&S 342 (id: 388): Wo Asẹgun b'o ti goke (See, the Conqueror Mounts in Triumph)
+  388: {
+    hymnId: 388,
+    hymnNumber: "K&S 342",
+    category: "general_classic",
+    title: "Wo Asẹgun b'o ti goke (See, the Conqueror Mounts in Triumph)",
+    author: "Bishop Christopher Wordsworth (1807–1885)",
+    year: "1862",
+    scriptureReference: "Psalm 24:7 / Acts 1:9 — \"Lift up your heads, O ye gates... and the King of glory shall come in.\"",
+    originStory:
+      "Composed in 1862 by Bishop Christopher Wordsworth (nephew of poet William Wordsworth) for his 'Holy Year' hymnal on Ascension Day. Translated into CMS 243, its triumphant imagery depicts Christ riding the clouds as His royal chariot while angel choirs throw open heaven's gates to welcome the risen Conqueror.",
+    spiritualTakeaway:
+      "Christ did not vanish into defeat after Calvary; He ascended in royal victory as our glorified Intercessor and King.",
+  },
+
   // K&S 343 (id: 389): Alafia fun ọjọ naa Alleluya! (Hail the Day That Sees Him Rise)
   389: {
     hymnId: 389,
@@ -2681,6 +3424,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Written for Ascension Day in 1739, painting the dramatic cosmic return of Jesus into the celestial city where heavenly gates lift up their heads to welcome the victorious King.",
     spiritualTakeaway:
       "Christ has ascended in triumph to intercede for His Church at the right hand of the Father.",
+  },
+
+  // K&S 345 (id: 391): Ọlọrun goke lọ (God Is Gone Up on High)
+  391: {
+    hymnId: 391,
+    hymnNumber: "K&S 345",
+    category: "general_classic",
+    title: "Ọlọrun goke lọ (God Is Gone Up on High)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1746",
+    scriptureReference: "Psalm 47:5 — \"God is gone up with a shout, the LORD with the sound of a trumpet.\"",
+    originStory:
+      "Published in 1746 in Charles Wesley's 'Hymns for Ascension-Day' paraphrasing Psalm 47. Preserved in CMS 246, it celebrates how the exalted Christ who took human flesh on earth now reigns upon heaven's throne, leading captivity captive and pouring down gifts upon humanity.",
+    spiritualTakeaway:
+      "Our ascended Lord still wears our humanity in heaven—remembering our struggles and pouring spiritual gifts down to His church.",
+  },
+
+  // K&S 348 (id: 394): Iwọ ti goke lọ (Thou Art Gone Up on High)
+  394: {
+    hymnId: 394,
+    hymnNumber: "K&S 348",
+    category: "general_classic",
+    title: "Iwọ ti goke lọ (Thou Art Gone Up on High)",
+    author: "Emma Toke (1812–1878)",
+    year: "1851",
+    scriptureReference: "Psalm 68:18 / John 14:2 — \"Thou hast ascended on high, thou hast led captivity captive.\"",
+    originStory:
+      "Written in 1851 by English poetess Emma Toke for the 'Society for Promoting Christian Knowledge' (SPCK) hymnal when asked for an Ascension hymn. Sung via CMS 577, it balances joy over Christ's heavenly enthronement with a heartfelt prayer for the promised Comforter to guide us through earthly sorrow.",
+    spiritualTakeaway:
+      "Because Christ endured earthly pain before entering His glory, He faithfully sends the Comforter to walk with us home.",
   },
 
   // K&S 353 (id: 399): Ẹ wa ka da orin wa pọ (Come, Let Us Join Our Cheerful Songs)
@@ -2758,6 +3531,51 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Our earthly citizenship is fleeting; our eternal home is the heavenly Jerusalem built by God.",
   },
 
+  // K&S 366 (id: 412): Ile 'bukun kan wa (There Is a Blessed Home)
+  412: {
+    hymnId: 412,
+    hymnNumber: "K&S 366",
+    category: "general_classic",
+    title: "Ile 'bukun kan wa (There Is a Blessed Home)",
+    author: "Sir Henry Williams Baker (1821–1877)",
+    year: "1861",
+    scriptureReference: "Revelation 21:4 — \"And God shall wipe away all tears from their eyes.\"",
+    originStory:
+      "Composed by Sir Henry Williams Baker for the landmark 1861 edition of 'Hymns Ancient and Modern'. Rendered in CMS 253, it contrasts earthly sorrow with the luminous haven 'where faith is lost in sight, and patient hope is crowned', picturing redeemed saints and angels prostrate before the Triune God.",
+    spiritualTakeaway:
+      "Keep your eyes fixed beyond this vale of tears; a blessed home awaits where faith becomes sight and sorrow ends forever.",
+  },
+
+  // K&S 367 (id: 413): Wa k'a da m'awọn ọrẹ wa (Come, Let Us Join Our Friends Above)
+  413: {
+    hymnId: 413,
+    hymnNumber: "K&S 367",
+    category: "general_classic",
+    title: "Wa k'a da m'awọn ọrẹ wa (Come, Let Us Join Our Friends Above)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1759",
+    scriptureReference: "Ephesians 3:15 — \"Of whom the whole family in heaven and earth is named.\"",
+    originStory:
+      "Published in 1759 in Charles Wesley's 'Funeral Hymns'. Expressing the historic Christian doctrine of the Communion of Saints (CMS 251), it declares that believers on earth and the redeemed in paradise constitute 'one army of the living God'—separated only by the narrow stream of death.",
+    spiritualTakeaway:
+      "Death does not break the fellowship of Christ's church; the saints in glory and believers on earth belong to one family.",
+  },
+
+  // K&S 368 (id: 414): Jerusalem ibi ayọ (Jerusalem, My Happy Home)
+  414: {
+    hymnId: 414,
+    hymnNumber: "K&S 368",
+    category: "general_classic",
+    title: "Jerusalem ibi ayọ (Jerusalem, My Happy Home)",
+    author: "Traditional 16th-Century ('F. B. P.') / Joseph Bromehead (1795)",
+    year: "c. 1601 / 1795",
+    scriptureReference: "Hebrews 11:16 — \"But now they desire a better country, that is, an heavenly.\"",
+    originStory:
+      "Originating in an anonymous Catholic Elizabethan manuscript signed 'F. B. P.' around 1601 (inspired by St. Augustine's meditations on the Heavenly City) and popularized in Protestant hymnals by Rev. Joseph Bromehead in 1795 (CMS 254). Its longing for pearly gates and golden streets has comforted Christians across four centuries.",
+    spiritualTakeaway:
+      "The splendor of heavenly Jerusalem puts all present struggles in perspective, reminding pilgrims where their true citizenship lies.",
+  },
+
   // K&S 369 (id: 415): Je ki n nipo mi lọdọ Rẹ (Let Me Be with Thee Where Thou Art)
   415: {
     hymnId: 415,
@@ -2773,6 +3591,51 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The greatest reward of heaven is not the streets of gold, but the uninterrupted presence of Christ Himself.",
   },
 
+  // K&S 373 (id: 419): Paradise! Paradise! (O Paradise! O Paradise!)
+  419: {
+    hymnId: 419,
+    hymnNumber: "K&S 373",
+    category: "general_classic",
+    title: "Paradise! Paradise! (O Paradise! O Paradise!)",
+    author: "Frederick William Faber (1814–1863)",
+    year: "1862",
+    scriptureReference: "Luke 23:43 — \"To day shalt thou be with me in paradise.\"",
+    originStory:
+      "Written in 1862 near the end of his life by English hymnwriter Frederick William Faber (founder of the Brompton Oratory). Sung tenderly via CMS 268, each stanza captures the weary believer's yearning for an eternal rest where loyalty is unstained and love never grows cold.",
+    spiritualTakeaway:
+      "As earthly life grows old and restless, let longing for Paradise anchor your heart in what cannot fade.",
+  },
+
+  // K&S 374 (id: 420): Sọ itan kan naa fun mi (Tell Me the Old, Old Story)
+  420: {
+    hymnId: 420,
+    hymnNumber: "K&S 374",
+    category: "general_classic",
+    title: "Sọ itan kan naa fun mi (Tell Me the Old, Old Story)",
+    author: "Arabella Katherine Hankey (1834–1911)",
+    year: "1866",
+    scriptureReference: "1 Corinthians 15:3 — \"For I delivered unto you first of all that which I also received, how that Christ died for our sins.\"",
+    originStory:
+      "Composed in 1866 while 32-year-old English missionary supporter Katherine Hankey was recovering from a severe illness in London. Divided into Part I ('The Story Wanted') and Part II ('The Story Told'), it became one of the most beloved evangelical hymns of the 19th century (CMS 423), reminding mature believers that the simple gospel never grows old.",
+    spiritualTakeaway:
+      "No matter how long you have walked with Christ, your soul always needs to hear the simple, tender story of Jesus and His love.",
+  },
+
+  // K&S 375 (id: 421): Ẹmi Mimọ, 'daba ọrun (Come, Holy Spirit, Heavenly Dove)
+  421: {
+    hymnId: 421,
+    hymnNumber: "K&S 375",
+    category: "general_classic",
+    title: "Ẹmi Mimọ, 'daba ọrun (Come, Holy Spirit, Heavenly Dove)",
+    author: "Isaac Watts (1674–1748)",
+    year: "1707",
+    scriptureReference: "Luke 3:22 — \"And the Holy Ghost descended in a bodily shape like a dove upon him.\"",
+    originStory:
+      "Published in 1707 in Isaac Watts's 'Hymns and Spiritual Songs' (Book II, Hymn 34), later slightly adapted by John Wesley. Preserved in CMS 423, this beloved Pentecostal and devotional invocation confesses honestly how cold and earthbound human hearts remain without the quickening fire of the Holy Spirit.",
+    spiritualTakeaway:
+      "Do not settle for lukewarm religion; ask the Heavenly Dove to kindle warm, living love inside a cold heart.",
+  },
+
   // K&S 379 (id: 425): Wa mi si wa Ẹmi Mimọ (Come, Holy Ghost, Our Souls Inspire / Veni Creator)
   425: {
     hymnId: 425,
@@ -2786,6 +3649,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "One of the oldest surviving hymns in Christian history, originating in the 9th century and incorporated into church ordinations and Pentecost liturgies for over a millennium. Bishop John Cosin translated it into English for the 1626 coronation of King Charles I.",
     spiritualTakeaway:
       "The Holy Spirit is the heavenly anointing and life-giving fire that empowers the servants of God for holy ministry.",
+  },
+
+  // K&S 382 (id: 428): Ẹmi anu, otọ, ifẹ (Spirit of Mercy, Truth, and Love)
+  428: {
+    hymnId: 428,
+    hymnNumber: "K&S 382",
+    category: "general_classic",
+    title: "Ẹmi anu, otọ, ifẹ (Spirit of Mercy, Truth, and Love)",
+    author: "Anonymous (Foundling Hospital Collection)",
+    year: "1774",
+    scriptureReference: "Acts 2:17 — \"I will pour out of my Spirit upon all flesh.\"",
+    originStory:
+      "First published anonymously in the 1774 'Psalms, Hymns, and Anthems Used in the Chapel of the Hospital for the Maintenance and Education of Exposed and Deserted Young Children' (Foundling Hospital, London). Featured in CMS 279 for Whitsunday, it prays that the wonders of Pentecost may reach every nation and tongue.",
+    spiritualTakeaway:
+      "The Pentecostal Spirit of mercy, truth, and love is not confined to ancient Jerusalem—He still awakens every nation today.",
   },
 
   // K&S 383 (id: 429): Emi Ẹlẹda nipa Rẹ (Creator Spirit, by Whose Aid)
@@ -2833,6 +3711,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The Holy Spirit leads not by violent compulsion, but by gentle divine illumination and whisperings of truth in the consecrated heart.",
   },
 
+  // K&S 386 (id: 432): 'Gbani t'Ọlọrun sọkalẹ (When God of Old Came Down from Heaven)
+  432: {
+    hymnId: 432,
+    hymnNumber: "K&S 386",
+    category: "general_classic",
+    title: "'Gbani t'Ọlọrun sọkalẹ (When God of Old Came Down from Heaven)",
+    author: "John Keble (1792–1866)",
+    year: "1827",
+    scriptureReference: "Acts 2:2–3 — \"Suddenly there came a sound from heaven as of a rushing mighty wind.\"",
+    originStory:
+      "Written by Oxford poet-clergyman John Keble for Whitsunday in his famous 1827 collection 'The Christian Year'. Translated into CMS 282, Keble masterfully contrasts God's awe-inspiring descent upon Mount Sinai amidst thunder and lightning with the Holy Spirit's gentle arrival at Pentecost—soft as morning air yet mighty as fire.",
+    spiritualTakeaway:
+      "At Pentecost, the Holy Spirit transforms the terrifying Law of Sinai into a gentle, empowering presence within receptive hearts.",
+  },
+
   // K&S 387 (id: 433): Olurapada ikẹhin (Our Blest Redeemer, Ere He Breathed)
   433: {
     hymnId: 433,
@@ -2876,6 +3769,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Published in Watts's 'Hymns and Spiritual Songs', this grand doxological anthem assigns distinct praise to each Person of the Trinity: to the Father for creation, to the Son for redemption by His blood, and to the Holy Spirit for regeneration and sanctification, concluding in a soaring chorus of celestial adoration.",
     spiritualTakeaway:
       "Every act of redemption reveals the coordinated love and wisdom of the Father, Son, and Holy Spirit working for our good.",
+  },
+
+  // K&S 395 (id: 441): Baba ọrun 'jinlẹ 'fẹ Rẹ (Father of Heaven, Whose Love Profound)
+  441: {
+    hymnId: 441,
+    hymnNumber: "K&S 395",
+    category: "general_classic",
+    title: "Baba ọrun 'jinlẹ 'fẹ Rẹ (Father of Heaven, Whose Love Profound)",
+    author: "Edward Cooper (1770–1833)",
+    year: "1805",
+    scriptureReference: "2 Corinthians 13:14 — \"The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost.\"",
+    originStory:
+      "Published in 1805 in Staffordshire rector Edward Cooper's 'Selection of Psalms and Hymns for the Use of Country Congregations'. Structured systematically across Father, Son, Holy Spirit, and Eternal Three-in-One (CMS 290), it remains one of the clearest, most majestic Trinity Sunday hymns in Anglican and Seraphic worship.",
+    spiritualTakeaway:
+      "Salvation is anchored in the love of the Father, the redemption of the Son, and the indwelling breath of the Holy Spirit.",
   },
 
   // K&S 396 (id: 442): Bibeli mimọ ti ọrun (Holy Bible, Book Divine)
@@ -2966,6 +3874,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Published in 'The Christian Year' for Septuagesima Sunday, Keble reflects on creation as God's second book of revelation. The radiant sun, the starry skies, the quiet dew, and the blooming flowers are all sacramental signs revealing the wisdom, majesty, and tender care of the Almighty Creator.",
     spiritualTakeaway:
       "To the spiritually awakened eye, all of creation is an open Bible testifying to the beauty and glory of God.",
+  },
+
+  // K&S 408 (id: 454): Baba ọrun, nin' ọrọ Rẹ (Father of Mercies, in Thy Word)
+  454: {
+    hymnId: 454,
+    hymnNumber: "K&S 408",
+    category: "general_classic",
+    title: "Baba ọrun, nin' ọrọ Rẹ (Father of Mercies, in Thy Word)",
+    author: "Anne Steele (1717–1778)",
+    year: "1760",
+    scriptureReference: "Psalm 119:105 — \"Thy word is a lamp unto my feet, and a light unto my path.\"",
+    originStory:
+      "Published in 1760 under the pen name 'Theodosia' by English Baptist hymnwriter Anne Steele—remembered as the 'first major English female hymnwriter'—whose lifelong frail health found deep solace in Scripture. Rendered in CMS 301, it celebrates the Bible as a living fountain and heavenly lamp guiding sinners home.",
+    spiritualTakeaway:
+      "Scripture is not a dead ancient textbook; it is a wellspring of comfort and divine light for every thirsty heart.",
   },
 
   // K&S 409 (id: 455): Ninu gbogbo iji ti ń ja (From Every Stormy Wind That Blows)
@@ -3101,6 +4024,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Published in the 'Olney Hymns', John Newton wrote this hymn based on God's invitation to King Solomon in 1 Kings 3:5: 'Ask what I shall give thee.' Newton challenges believers to abandon petty, timid prayers and bring bold, expansive petitions before God, declaring: 'Thou art coming to a King, Large petitions with thee bring!'",
     spiritualTakeaway:
       "We honor our heavenly King when we ask for great things in faith, for His generosity far exceeds our boldest requests.",
+  },
+
+  // K&S 432 (id: 478): Ma gbadura; Ẹmi mbẹbẹ n'nu rẹ (Pray, Always Pray)
+  478: {
+    hymnId: 478,
+    hymnNumber: "K&S 432",
+    category: "general_classic",
+    title: "Ma gbadura; Ẹmi mbẹbẹ n'nu rẹ (Pray, Always Pray)",
+    author: "Bishop Edward Henry Bickersteth (1825–1906)",
+    year: "1872",
+    scriptureReference: "Romans 8:26 — \"The Spirit itself maketh intercession for us with groanings which cannot be uttered.\"",
+    originStory:
+      "Written in 1872 by Edward Henry Bickersteth (compiler of 'The Hymnal Companion' heavily referenced in the C&S hymnal) for his congregation at Christ Church, Hampstead. Preserved via SS&S 901, each stanza repeats the charge 'Ma gbadura' ('Pray, always pray') across toil, joy, temptation, and eternity.",
+    spiritualTakeaway:
+      "Prayer is not merely speaking into the void; the Holy Spirit Himself intercedes within the believer in every season.",
   },
 
   // K&S 434 (id: 480): Gba alafia mba mi lọ bi isan odo (It Is Well with My Soul / When Peace Like a River)
@@ -3283,6 +4221,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Even when we foolishly wander, the Good Shepherd never abandons us; in tender love He seeks us and brings us safely home.",
   },
 
+  // K&S 454 (id: 500): Ko tọ k'awọn mimọ bẹru (The Saints Should Never Be Dismayed)
+  500: {
+    hymnId: 500,
+    hymnNumber: "K&S 454",
+    category: "general_classic",
+    title: "Ko tọ k'awọn mimọ bẹru (The Saints Should Never Be Dismayed)",
+    author: "William Cowper (1731–1800)",
+    year: "1779",
+    scriptureReference: "Genesis 22:14 — \"Abraham called the name of that place Jehovah-jireh: as it is said to this day, In the mount of the LORD it shall be seen.\"",
+    originStory:
+      "Published in the 1779 'Olney Hymns' under the title 'Jehovah-Jireh, The Lord Will Provide' (Book I, Hymn 7). Tracing Abraham raising the knife on Mount Moriah until God revealed the substitute ram caught in the thicket (CMS 308), Cowper assures saints that help arrives precisely at the moment of greatest extremity.",
+    spiritualTakeaway:
+      "When human solutions vanish completely, trust that Jehovah Jireh has already prepared provision in the thicket.",
+  },
+
   // K&S 456 (id: 502): Laifoya la apa Jesu (Safe in the Arms of Jesus)
   502: {
     hymnId: 502,
@@ -3358,6 +4311,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Finding peace in Christ does not require complicated religious striving; it requires simply coming, resting, and drinking.",
   },
 
+  // K&S 464 (id: 510): N'irumi at'iji ayé (Tossed with Rough Winds, and Faint with Fear)
+  510: {
+    hymnId: 510,
+    hymnNumber: "K&S 464",
+    category: "general_classic",
+    title: "N'irumi at'iji ayé (Tossed with Rough Winds, and Faint with Fear)",
+    author: "Elizabeth Rundle Charles (1828–1896)",
+    year: "1859",
+    scriptureReference: "Matthew 14:27 — \"Be of good cheer; it is I; be not afraid.\"",
+    originStory:
+      "Published in 1859 in 'The Three Wakings and Other Poems' by English author Elizabeth Rundle Charles (later popularized in Bickersteth's 'Hymnal Companion', CMS 321). Echoing Jesus walking upon the stormy Sea of Galilee, each tempest-tossed stanza finds instant calm in the Saviour's voice: 'Emi ni, mase bẹru' ('It is I; be not afraid').",
+    spiritualTakeaway:
+      "Even in life's fiercest storms, Christ is already walking across the waves toward you—listen for His calming voice.",
+  },
+
   // K&S 466 (id: 512): Nipa ifẹ Olugbala (Through the Love of God Our Saviour - All Will Be Well)
   512: {
     hymnId: 512,
@@ -3386,6 +4354,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Written by former slave-ship captain John Newton in Olney, England, in 1779. It celebrates Mount Zion—the eternal City of God—which rests upon the Solid Rock and can never be shaken by the floods of history.",
     spiritualTakeaway:
       "The Church of God is founded upon the immovable rock of Christ, supplied with living water that never runs dry.",
+  },
+
+  // K&S 470 (id: 516): Ọm'Ọlọrun a ko ri Ọ (We Saw Thee Not When Thou Didst Come)
+  516: {
+    hymnId: 516,
+    hymnNumber: "K&S 470",
+    category: "general_classic",
+    title: "Ọm'Ọlọrun a ko ri Ọ (We Saw Thee Not When Thou Didst Come)",
+    author: "Rev. John Hampden Gurney (1802–1862) / Anne Richter (1834)",
+    year: "1838 / 1851",
+    scriptureReference: "John 20:29 — \"Blessed are they that have not seen, and yet have believed.\"",
+    originStory:
+      "Rewritten in 1838 and perfected in 1851 by John Hampden Gurney from an 1834 poem by Anne Richter, celebrating the faith of believers in later centuries. Each stanza in CMS 324 honestly confesses that we never walked Galilee or witnessed Calvary with physical eyes—yet affirms in triumph: 'But we believe!'",
+    spiritualTakeaway:
+      "Blessed are those who have never seen Jesus in the flesh yet walk daily in living, unshakeable faith in His risen presence.",
+  },
+
+  // K&S 471 (id: 517): Ọna ara l'Ọlọrun wa (God Moves in a Mysterious Way)
+  517: {
+    hymnId: 517,
+    hymnNumber: "K&S 471",
+    category: "general_classic",
+    title: "Ọna ara l'Ọlọrun wa (God Moves in a Mysterious Way)",
+    author: "William Cowper (1731–1800)",
+    year: "1774",
+    scriptureReference: "Psalm 77:19 — \"Thy way is in the sea, and thy path in the great waters, and thy footsteps are not known.\"",
+    originStory:
+      "Written in early 1773 by English poet William Cowper shortly before a severe bout of mental anguish, and published by John Newton in 1774 ('Light Shining out of Darkness'). Beloved worldwide as one of the greatest poems on divine providence (SS&S 692), it urges fearful saints not to judge God by feeble sense, because 'behind a frowning providence He hides a smiling face.'",
+    spiritualTakeaway:
+      "The clouds you dread so deeply are swollen with mercy; trust God's wise, hidden providence to unfold in His time.",
   },
 
   // K&S 474 (id: 520): Labe oji Ọga Ogo (In the Shadow of the Highest)
@@ -3417,6 +4415,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "When the fiercest storms of life rage around us, God Himself is our impenetrable hiding place and peace.",
   },
+
   // K&S 481 (id: 527): Kerubu pẹlu Séráfù (O God Who Answered Moses on Sinai)
   527: {
     hymnId: 527,
@@ -3446,6 +4445,22 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Salvation is a free gift of God's boundless grace; boast not in human merit, but in Christ alone.",
   },
+
+  // K&S 486 (id: 532): Ohun t'a fi fun Ọ (We Give Thee But Thine Own)
+  532: {
+    hymnId: 532,
+    hymnNumber: "K&S 486",
+    category: "general_classic",
+    title: "Ohun t'a fi fun Ọ (We Give Thee But Thine Own)",
+    author: "Bishop William Walsham How (1823–1897)",
+    year: "1858",
+    scriptureReference: "1 Chronicles 29:14 — \"For all things come of thee, and of thine own have we given thee.\"",
+    originStory:
+      "Written in 1858 by Bishop William Walsham How (the 'poor man's bishop' of East London and author of 'For All the Saints') to accompany charitable offerings. Sung at C&S and CMS (CMS 428) offertories and almsgiving, it teaches that stewardship simply returns to God a portion of what His own hand first entrusted to us.",
+    spiritualTakeaway:
+      "Generosity is not losing what belongs to us; it is faithfully managing what belongs to the Lord for the blessing of others.",
+  },
+
   // K&S 487 (id: 533): O ti wu mi pupọ (Seraphic Mercy and Perseverance Chant)
   533: {
     hymnId: 533,
@@ -3459,6 +4474,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "An intimate spiritual dialogue chant composed in early Seraphic assemblies. In the opening verses, God addresses the believer tenderly ('O ti wu mi pupọ, Ọmọ mi wa'), while the chorus breaks into an earnest, continuous plea for mercy ('Ọlọrun saanu mi, Jọwọ saanu mi'). Stanza 3 specifically encourages Baba Aladura and church leaders to persevere in spiritual work to win the crown of life.",
     spiritualTakeaway:
       "Earthly spiritual ministry requires unwavering perseverance; cast yourself daily upon divine mercy to endure to the end.",
+  },
+
+  // K&S 492 (id: 538): Jesu, 'Wọ n'ibi sadi mi (Thou Art My Hiding Place, O Lord)
+  538: {
+    hymnId: 538,
+    hymnNumber: "K&S 492",
+    category: "general_classic",
+    title: "Jesu, 'Wọ n'ibi sadi mi (Thou Art My Hiding Place, O Lord)",
+    author: "Thomas Raffles (1788–1863)",
+    year: "1833",
+    scriptureReference: "Psalm 32:7 — \"Thou art my hiding place; thou shalt preserve me from trouble.\"",
+    originStory:
+      "Written in 1833 by Congregationalist minister Dr. Thomas Raffles of Liverpool and featured in Sacred Songs & Solos (SS&S 89). Stripping away complex theological defenses, the soul faces temptation, fear, and accusation with one simple, unanswerable plea: 'Jesu mi ku fun mi' ('My Saviour died for me!').",
+    spiritualTakeaway:
+      "When accusers or fears surround you, shelter inside your only true Hiding Place: the finished death of Christ for you.",
+  },
+
+  // K&S 494 (id: 540): Onisegun nla wa nihin (The Great Physician Now Is Near)
+  540: {
+    hymnId: 540,
+    hymnNumber: "K&S 494",
+    category: "general_classic",
+    title: "Onisegun nla wa nihin (The Great Physician Now Is Near)",
+    author: "William Hunter (1811–1877) & John H. Stockton (1859)",
+    year: "1859",
+    scriptureReference: "Matthew 9:12 — \"They that be whole need not a physician, but they that are sick.\"",
+    originStory:
+      "Written in 1859 by Methodist minister Rev. William Hunter ('Select Melodies') and set to an iconic melody by John H. Stockton. Deeply cherished in Cherubim & Seraphim healing worship (CMS 584) not only for its testimony to Christ the compassionate Healer, but also because its chorus translates literally: 'Sweetest note in seraph song' ('Iro didun l'orin Séráfù'), naming Jesus as the sweetest song on mortal and angelic tongues.",
+    spiritualTakeaway:
+      "The Great Physician does not turn away the brokenhearted or sick; listen to His gentle voice speaking peace and healing.",
   },
 
   // K&S 497 (id: 543): Ẹgbẹ Aladura mura (Praying Band, Gird Up for Spiritual Battle)
@@ -3505,6 +4550,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "When the Church unites in desperate prayer, God's right hand breaks the chains of darkness.",
   },
+
   // K&S 502 (id: 548): Ẹyin ara wa, ẹ ku ijoko (Michael Has Prevailed: The Seraphic Victory Anthem)
   548: {
     hymnId: 548,
@@ -3519,6 +4565,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "No matter how fierce earthly trials or spiritual battles appear, trust steadfastly in Jesus; divine victory is guaranteed to the faithful.",
   },
+
   // K&S 503 (id: 549): Isẹ wa gbogbo ti awa n se (Arise and Gird Your Armor: Seraphic Warfare)
   549: {
     hymnId: 549,
@@ -3639,6 +4686,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The name of Jesus is heaven's sovereign balm; when spoken in faith, it silences anxiety and infuses peace into the troubled heart.",
   },
 
+  // K&S 516 (id: 562): Olugbala mi, ifẹ Rẹ (My Blessed Saviour, Is Thy Love)
+  562: {
+    hymnId: 562,
+    hymnNumber: "K&S 516",
+    category: "general_classic",
+    title: "Olugbala mi, ifẹ Rẹ (My Blessed Saviour, Is Thy Love)",
+    author: "Joseph Stennett (1663–1713)",
+    year: "1697",
+    scriptureReference: "Song of Solomon 1:3 / 2 Corinthians 5:14 — \"For the love of Christ constraineth us.\"",
+    originStory:
+      "Composed by English Seventh-Day Baptist minister and poet Joseph Stennett in his 1697 collection 'Hymns for the Celebration of the Lord's Supper'. Preserved in CMS 334, it contemplates the unmatched tenderness of Christ's suffering love until the believer cries: 'Behold, I give my heart, my life, my all to Thee!'",
+    spiritualTakeaway:
+      "Gazing upon the measureless, sacrificial love of Christ awakens wholehearted devotion in return.",
+  },
+
   // K&S 517 (id: 563): Ife ọrun alailẹgbẹ (Love Divine, All Loves Excelling)
   563: {
     hymnId: 563,
@@ -3669,6 +4731,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The name of Jesus is our refuge, sweetness, and strength; meditating on His love ignites reciprocal devotion.",
   },
 
+  // K&S 521 (id: 567): Ọkan mi, Oluwa ni (Hark, My Soul! It Is the Lord)
+  567: {
+    hymnId: 567,
+    hymnNumber: "K&S 521",
+    category: "general_classic",
+    title: "Ọkan mi, Oluwa ni (Hark, My Soul! It Is the Lord)",
+    author: "William Cowper (1731–1800)",
+    year: "1768",
+    scriptureReference: "John 21:15 — \"Simon, son of Jonas, lovest thou me more than these?\"",
+    originStory:
+      "Written in 1768 (11 years before 'Olney Hymns') by William Cowper as a tender dialogue between Jesus and the believer inspired by Christ's thrice-repeated question to Peter in John 21. Memorably reminding the soul that a mother may forget her nursing child yet Christ will never forget (CMS 341), it draws out love in return.",
+    spiritualTakeaway:
+      "Christ asks only for your sincere love—remembering how He bound your wounds, rescued your wandering soul, and brought you home.",
+  },
+
   // K&S 523 (id: 569): Ki n fẹ Ọ si Kristi ki n fẹ Ọ si (More Love to Thee, O Christ)
   569: {
     hymnId: 569,
@@ -3683,6 +4760,37 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "The supreme victory of Christian sorrow is when grief is transformed into an overwhelming, passionate love for the Saviour.",
   },
+
+  // K&S 525 (id: 571): 'Gbat' ayé yi ba kọja (When This Passing World Is Done)
+  571: {
+    hymnId: 571,
+    hymnNumber: "K&S 525",
+    category: "general_classic",
+    title: "'Gbat' ayé yi ba kọja (When This Passing World Is Done)",
+    author: "Robert Murray M'Cheyne (1813–1843)",
+    year: "1837",
+    scriptureReference: "Luke 7:42 / 1 Corinthians 13:12 — \"Then shall I know even as also I am known.\"",
+    originStory:
+      "Composed in May 1837 by saintly Scottish minister Robert Murray M'Cheyne (who died at just 29 years old), originally titled 'Jehovah Tsidkenu' / 'I Am Debtor'. Repeating the haunting refrain 'Then, Lord, shall I fully know, Not till then, how much I owe' (CMS 345), it looks forward to seeing Christ face to face in glory.",
+    spiritualTakeaway:
+      "Only in heaven's full light will we grasp the true measure of the debt of grace we owe to Christ's cross.",
+  },
+
+  // K&S 528 (id: 574): Alabukun ni fun ifẹ (Blest Be the Dear Uniting Love)
+  574: {
+    hymnId: 574,
+    hymnNumber: "K&S 528",
+    category: "general_classic",
+    title: "Alabukun ni fun ifẹ (Blest Be the Dear Uniting Love)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1742",
+    scriptureReference: "1 John 4:21 / Colossians 2:5 — \"Though I be absent in the flesh, yet am I with you in the spirit.\"",
+    originStory:
+      "Published in Charles Wesley's 1742 'Hymns and Sacred Poems' under the heading 'At Parting'. Treasured as a farewell fellowship hymn (CMS 494), it comforts departing friends and traveling saints with the assurance that physical distance can never sever two hearts united in Christ.",
+    spiritualTakeaway:
+      "Even when miles separate Christian brothers and sisters, those who walk with Jesus remain forever one in heart.",
+  },
+
   // K&S 529 (id: 575): Alafia ni fun ọkan na (Peace and Celestial Love in the Holy Band)
   575: {
     hymnId: 575,
@@ -3697,6 +4805,22 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "The true mark of celestial fellowship on earth is authentic Christian love; without mutual love, all external liturgy is vain.",
   },
+
+  // K&S 530 (id: 576): Ẹnikan mbẹ t'o fẹran wa (One There Is Above All Others — O How He Loves!)
+  576: {
+    hymnId: 576,
+    hymnNumber: "K&S 530",
+    category: "general_classic",
+    title: "Ẹnikan mbẹ t'o fẹran wa (One There Is Above All Others — O How He Loves!)",
+    author: "John Newton (1779) / Adapted by Marianne Nunn (1817)",
+    year: "1779 / 1817",
+    scriptureReference: "Proverbs 18:24 — \"There is a friend that sticketh closer than a brother.\"",
+    originStory:
+      "Originated in John Newton's 1779 'Olney Hymns' ('One there is, above all others, well deserves the name of Friend') and adapted in 1817 by English writer Marianne Nunn with the tender refrain 'O how He loves!'. Preserved via CMS 343, it celebrates a Friend who never deceives or forsakes His own.",
+    spiritualTakeaway:
+      "Earthly friendships may shift with seasons, but Jesus remains a Friend who sticks closer than a brother.",
+  },
+
   // K&S 531 (id: 577): Ẹ jẹ k'a bu s'ayọ: Àsè Ìfẹ́ (The Love Feast & Orimolade Memorial Hymn)
   577: {
     hymnId: 577,
@@ -3710,6 +4834,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The historic Cherubim & Seraphim Love Feast (Àsè Ìfẹ́) and memorial hymn. Composed following the glorious transition of the founder, Baba Aladura Saint Moses Orimolade Tunolase, who entered into rest at Ojokoro on October 19, 1933. Stanza 9 triumphantly proclaims: 'A dupẹ f'Ọlọrun, Baba wa lọ sinmi, O sinmi laya Jesu Olugbala' ('We thank God, our Father has gone to rest in the bosom of Jesus the Saviour'), while the chorus welcomes all into the banquet of love.",
     spiritualTakeaway:
       "Celebrate the faithful departures of the saints with resurrection joy; their legacy continues as we abide in mutual love and service.",
+  },
+
+  // K&S 535 (id: 581): Ko tun s'ọrẹ ti o dabi Jesu (There's Not a Friend Like the Lowly Jesus)
+  581: {
+    hymnId: 581,
+    hymnNumber: "K&S 535",
+    category: "general_classic",
+    title: "Ko tun s'ọrẹ ti o dabi Jesu (There's Not a Friend Like the Lowly Jesus)",
+    author: "Johnson Oatman Jr. (1856–1922) & George C. Hugg (1895)",
+    year: "1895",
+    scriptureReference: "Hebrews 13:5 — \"I will never leave thee, nor forsake thee.\"",
+    originStory:
+      "Written by prolific American Methodist layman Johnson Oatman Jr. (author of 'Count Your Blessings' and 'Higher Ground') in 1894–1895, set to music by George Crawford Hugg. Known across continents in call-and-response revival worship (CMS 349): 'No, not one! No, not one! Jesus knows all about our struggles!'",
+    spiritualTakeaway:
+      "When loneliness or dark nights weigh heavily, remember that Jesus knows every struggle and guides till the day is done.",
+  },
+
+  // K&S 537 (id: 583): Fun mi n'iwa mimọ (More Holiness Give Me)
+  583: {
+    hymnId: 583,
+    hymnNumber: "K&S 537",
+    category: "general_classic",
+    title: "Fun mi n'iwa mimọ (More Holiness Give Me)",
+    author: "Philip Paul Bliss (1838–1876)",
+    year: "1873",
+    scriptureReference: "1 Peter 1:16 — \"Be ye holy; for I am holy.\"",
+    originStory:
+      "Composed—both words and music—by American gospel singer and evangelist Philip P. Bliss in 1873 ('Sunshine for Sunday Schools', later printed in SS&S 894). Shaped as an intimate spiritual inventory of desires (CMS 351), each short phrase pleads for deeper holiness, patience in suffering, meekness in trial, and fitness for heaven.",
+    spiritualTakeaway:
+      "True Christian growth does not ask first for ease or applause, but for more likeness to the meekness and purity of Jesus.",
   },
 
   // K&S 539 (id: 585): Ore Ofe bi o ti dun to (Amazing Grace! How Sweet the Sound)
@@ -3757,6 +4911,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Even when a stony grief is our pillow, God transforms our affliction into Bethel—a staircase to His heavenly presence.",
   },
 
+  // K&S 543 (id: 589): Iwọ l'Ọna: - ọdọ Rẹ ni (Thou Art the Way: to Thee Alone)
+  589: {
+    hymnId: 589,
+    hymnNumber: "K&S 543",
+    category: "general_classic",
+    title: "Iwọ l'Ọna: - ọdọ Rẹ ni (Thou Art the Way: to Thee Alone)",
+    author: "Bishop George Washington Doane (1799–1859)",
+    year: "1824",
+    scriptureReference: "John 14:6 — \"Jesus saith unto him, I am the way, the truth, and the life.\"",
+    originStory:
+      "Written in 1824 by American Episcopal Bishop George Washington Doane in his volume 'Songs by the Way'. Building four jewel-like Common Meter stanzas directly on John 14:6 (CMS 123), it proclaims Christ as the Way to the Father, the Truth that enlightens the mind, the Life that conquers the grave, and all in all.",
+    spiritualTakeaway:
+      "Christ does not merely point to a way, teach a truth, or promise life—He Himself is the Way, the Truth, and the Life.",
+  },
+
   // K&S 544 (id: 590): Jesu pe wa lọsan loru (Jesus Calls Us; O'er the Tumult)
   590: {
     hymnId: 590,
@@ -3770,6 +4939,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Written in 1852 for St. Andrew's Day at the request of the Society for Promoting Christian Knowledge (SPCK). It depicts Christ calling the Galilean fishermen beside the troubled lake, challenging believers today to leave behind worldly ambitions and follow Him obediently.",
     spiritualTakeaway:
       "Above the loud clamor of worldly pursuits, the gentle voice of the Master calls: Christian, love Me more than these.",
+  },
+
+  // K&S 546 (id: 592): Gẹgẹ bi ọrọ ore Rẹ (According to Thy Gracious Word)
+  592: {
+    hymnId: 592,
+    hymnNumber: "K&S 546",
+    category: "general_classic",
+    title: "Gẹgẹ bi ọrọ ore Rẹ (According to Thy Gracious Word)",
+    author: "James Montgomery (1771–1854)",
+    year: "1825",
+    scriptureReference: "Luke 22:19 — \"This do in remembrance of me.\"",
+    originStory:
+      "Published in 1825 in James Montgomery's 'The Christian Psalmist' for Holy Communion meditation. Translated faithfully in CMS 433, every stanza echoes Christ's command at the Last Supper with the solemn vow: 'In meek humility, This will I do, my dying Lord, I will remember Thee.'",
+    spiritualTakeaway:
+      "To remember Christ's cross and agony in humility keeps love alive amidst earthly trials and till our dying hour.",
+  },
+
+  // K&S 547 (id: 593): Jesu, ayọ ọkan gbogbo (Jesus, Thou Joy of Loving Hearts)
+  593: {
+    hymnId: 593,
+    hymnNumber: "K&S 547",
+    category: "general_classic",
+    title: "Jesu, ayọ ọkan gbogbo (Jesus, Thou Joy of Loving Hearts)",
+    author: "Bernard of Clairvaux (1090–1153) / Trans. Ray Palmer (1858)",
+    year: "c. 1150 / 1858",
+    scriptureReference: "John 6:35 — \"I am the bread of life: he that cometh to me shall never hunger.\"",
+    originStory:
+      "Selected stanzas from the monumental medieval Latin poem 'Jesu dulcis memoria' associated with Bernard of Clairvaux, translated into exquisite English verse in 1858 by American pastor Ray Palmer (author of 'My Faith Looks Up to Thee'). Preserved in CMS 435, it confesses that earthly bliss leaves the soul unfilled until it feeds on Jesus, the Living Bread.",
+    spiritualTakeaway:
+      "The richest joys of earth leave an aching void; only Jesus, the Living Bread and Fountain of Life, truly satisfies.",
   },
 
   // K&S 552 (id: 598): Baba jọwọ gba adura wa (Almighty Father, Hear Our Cry)
@@ -3802,6 +5001,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Keeping our eyes fixed upon the banner of Christ gives us steadfast courage when worldly opposition surrounds us.",
   },
 
+  // K&S 554 (id: 600): Jesu, ma tọ wa (Jesus, Still Lead On)
+  600: {
+    hymnId: 600,
+    hymnNumber: "K&S 554",
+    category: "general_classic",
+    title: "Jesu, ma tọ wa (Jesus, Still Lead On)",
+    author: "Count Nikolaus Ludwig von Zinzendorf (1700–1760) / Trans. Jane Borthwick (1846)",
+    year: "1721 / 1846",
+    scriptureReference: "Psalm 31:3 — \"For thy name's sake lead me, and guide me.\"",
+    originStory:
+      "Compiled from two German hymns written in 1721 by Count Nikolaus Ludwig von Zinzendorf, pioneer leader of the Moravian Brethren at Herrnhut, and translated in 1846 by Scottish poetess Jane Laurie Borthwick ('Hymns from the Land of Luther'). Known in CMS 359, it guides pilgrims calmly across cheerless paths home to the Fatherland.",
+    spiritualTakeaway:
+      "When the road ahead looks dark or treacherous, hold firmly to Christ's guiding hand and walk without fear.",
+  },
+
   // K&S 555 (id: 601): Jesu ni Balogun ọkọ (Jesus Is the Supreme Captain of the Salvation Ship)
   601: {
     hymnId: 601,
@@ -3830,6 +5044,51 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Written in Welsh by William Williams of Pantycelyn, the \"Sweet Singer of Wales\", who rode an estimated 100,000 miles on horseback preaching the gospel across rugged valleys for forty years. It portrays the Christian life as a journey through the wilderness of mortality, pleading for the Bread of Heaven to feed the pilgrim and the Pillar of Fire to lead the way across the River Jordan.",
     spiritualTakeaway:
       "We are pilgrims in a weary land, but Jehovah our Guide provides daily manna and leads us safely to the promised land.",
+  },
+
+  // K&S 559 (id: 605): Kristian, ma ti wa 'sinmi (Christian, Seek Not Yet Repose)
+  605: {
+    hymnId: 605,
+    hymnNumber: "K&S 559",
+    category: "general_classic",
+    title: "Kristian, ma ti wa 'sinmi (Christian, Seek Not Yet Repose)",
+    author: "Charlotte Elliott (1789–1871)",
+    year: "1836",
+    scriptureReference: "Matthew 26:41 — \"Watch and pray, that ye enter not into temptation.\"",
+    originStory:
+      "Published in 1836 by Charlotte Elliott ('Morning and Evening Hymns for a Week'), framed as a continuous military sentry warning to the soul amidst unseen spiritual enemies (CMS 360). Set famously to William H. Monk's urgent tune 'Vigilate', it counsels constant spiritual alertness—ending every stanza with 'Watch and pray!' ('Ma sọra').",
+    spiritualTakeaway:
+      "This life is a battlefield, not yet the victory parade; stay spiritually alert and never lay down the weapon of prayer.",
+  },
+
+  // K&S 560 (id: 606): Nihin mo j' alejo (I'm But a Stranger Here / Heaven Is My Home)
+  606: {
+    hymnId: 606,
+    hymnNumber: "K&S 560",
+    category: "general_classic",
+    title: "Nihin mo j' alejo (I'm But a Stranger Here / Heaven Is My Home)",
+    author: "Thomas Rawson Taylor (1807–1835)",
+    year: "1836",
+    scriptureReference: "Hebrews 11:13 — \"And confessed that they were strangers and pilgrims on the earth.\"",
+    originStory:
+      "Written shortly before his untimely death at age 27 from tuberculosis by young English Congregationalist minister Thomas Rawson Taylor, and published posthumously in 1836. Repeating the serene refrain 'Ọrun n'ile' ('Heaven is my home', CMS 362), it gave generations of pilgrims courage to endure brief earthly storms.",
+    spiritualTakeaway:
+      "Earthly trials are brief because we are merely travelers passing through; heaven is our permanent home.",
+  },
+
+  // K&S 561 (id: 607): Ma tọju wa Baba Ọrun (Lead Us, Heavenly Father, Lead Us)
+  607: {
+    hymnId: 607,
+    hymnNumber: "K&S 561",
+    category: "general_classic",
+    title: "Ma tọju wa Baba Ọrun (Lead Us, Heavenly Father, Lead Us)",
+    author: "James Edmeston (1791–1867)",
+    year: "1821",
+    scriptureReference: "Psalm 23:3 — \"He leadeth me in the paths of righteousness for his name's sake.\"",
+    originStory:
+      "Composed in 1821 by London architect and devout lay philanthropist James Edmeston specifically for the orphans at the London Orphan Asylum. Structured gently in three Trinitarian stanzas addressing Father, Saviour, and Spirit of God (CMS 365), it reassures vulnerable believers across the world that having God as Father leaves nothing truly lacking.",
+    spiritualTakeaway:
+      "If the Almighty God is your Father and Christ knows every earthly pain, you possess every blessing needed for the voyage.",
   },
 
   // K&S 562 (id: 608): Larin ewu ati osi (Oft in Danger, Oft in Woe)
@@ -3877,6 +5136,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Though the storm is violent and the ship is small, Christ is at the helm and you will never sink.",
   },
 
+  // K&S 568 (id: 614): Emi 'ba le f'iwa pẹlẹ (Oh! for a Closer Walk with God)
+  614: {
+    hymnId: 614,
+    hymnNumber: "K&S 568",
+    category: "general_classic",
+    title: "Emi 'ba le f'iwa pẹlẹ (Oh! for a Closer Walk with God)",
+    author: "William Cowper (1731–1800)",
+    year: "1772",
+    scriptureReference: "Genesis 5:24 — \"And Enoch walked with God.\"",
+    originStory:
+      "Written in December 1769 by William Cowper while nursing a beloved dying friend, first printed in 1772 and later in 'Olney Hymns'. Longing to recover the lost blessedness of first conversion (CMS 372), Cowper prays boldly to tear down every secret idol in his heart so Christ may reign undisturbed.",
+    spiritualTakeaway:
+      "Whenever intimacy with God feels distant, ask Him ruthlessly to remove any idol competing for the throne of your heart.",
+  },
+
   // K&S 575 (id: 621): Duro Duro fun Jesu (Stand Up, Stand Up for Jesus)
   621: {
     hymnId: 621,
@@ -3890,6 +5164,81 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Composed in Philadelphia during the great 1858 revival following the tragic death of 29-year-old fiery Presbyterian evangelist Dudley Atkins Tyng. Tyng was fatally mangled by a farm corn-shelling machine. On his deathbed, when asked what message he had for his fellow preachers, he whispered his dying words: \"Tell them to stand up for Jesus!\" George Duffield, so moved by Tyng's dying charge, penned these stanzas as the concluding poem for his memorial sermon.",
     spiritualTakeaway:
       "Stand up for Jesus, ye soldiers of the cross! The arm of flesh will fail you, but the strength of the Lord never falters.",
+  },
+
+  // K&S 576 (id: 622): Ọm'-ogun Krist, dide (Soldiers of Christ, Arise)
+  622: {
+    hymnId: 622,
+    hymnNumber: "K&S 576",
+    category: "general_classic",
+    title: "Ọm'-ogun Krist, dide (Soldiers of Christ, Arise)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1749",
+    scriptureReference: "Ephesians 6:10–18 — \"Put on the whole armour of God, that ye may be able to stand.\"",
+    originStory:
+      "Published in 1749 in 'Hymns and Sacred Poems' (originally 16 stanzas under the heading 'The Whole Armour of God, Eph. vi'). Condensed into its stirring anthem form (CMS 380), Charles Wesley clothes the Christian soldier piece by piece—girdle of truth, breastplate of righteousness, and all-prayer—to march forward in God's strength alone.",
+    spiritualTakeaway:
+      "Strength for spiritual battle never comes from self-confidence; put on the full armor of God and stand firm in His might.",
+  },
+
+  // K&S 577 (id: 623): Ọmọ Ọlọrun n lọ s'ogun (The Son of God Goes Forth to War)
+  623: {
+    hymnId: 623,
+    hymnNumber: "K&S 577",
+    category: "general_classic",
+    title: "Ọmọ Ọlọrun n lọ s'ogun (The Son of God Goes Forth to War)",
+    author: "Bishop Reginald Heber (1783–1826)",
+    year: "1812 / 1827",
+    scriptureReference: "Revelation 19:14 — \"And the armies which were in heaven followed him.\"",
+    originStory:
+      "Composed by Bishop Reginald Heber at Hodnet around 1812 for St. Stephen's Day (published posthumously in 1827). Recalling St. Stephen seeing heaven opened even beneath falling stones, along with the apostles and noble army of martyrs (CMS 381), Heber challenges modern Christians with the searching refrain: 'Who follows in their train?'",
+    spiritualTakeaway:
+      "True Christian courage belongs not only to ancient martyrs; God calls every believer today to carry the cross faithfully.",
+  },
+
+  // K&S 578 (id: 624): Baba mi 'gba mba n sako lọ (My God, My Father, While I Stray)
+  624: {
+    hymnId: 624,
+    hymnNumber: "K&S 578",
+    category: "general_classic",
+    title: "Baba mi 'gba mba n sako lọ (My God, My Father, While I Stray)",
+    author: "Charlotte Elliott (1789–1871)",
+    year: "1834",
+    scriptureReference: "Matthew 26:42 — \"Thy will be done.\"",
+    originStory:
+      "Written in 1834 by lifelong invalid Charlotte Elliott (author of 'Just As I Am') as a personal prayer of submission amidst chronic physical suffering. Featured in CMS 381, every stanza surrenders cherished dreams, bitter cups, and earthly tears beneath four simple words learned in Gethsemane: 'Se 'fẹ Tirẹ' ('Thy will be done!').",
+    spiritualTakeaway:
+      "Surrendering our stubborn desires to the Father's wiser love turns bitter trials into pathways of deep inward peace.",
+  },
+
+  // K&S 579 (id: 625): Ninu oru ibanujẹ (Through the Night of Doubt and Sorrow)
+  625: {
+    hymnId: 625,
+    hymnNumber: "K&S 579",
+    category: "general_classic",
+    title: "Ninu oru ibanujẹ (Through the Night of Doubt and Sorrow)",
+    author: "Bernhardt Severin Ingemann (1825) / Trans. Sabine Baring-Gould (1867)",
+    year: "1825 / 1867",
+    scriptureReference: "Exodus 13:21 — \"By night in a pillar of fire, to give them light.\"",
+    originStory:
+      "Originally written in Danish ('Igjennem Nat og Trængsel') in 1825 by poet Bernhardt Severin Ingemann, and translated into English in 1867 by Anglican rector Sabine Baring-Gould ('Onward, Christian Soldiers'). Depicting pilgrims marching shoulder to shoulder like Israel in the wilderness, it celebrates one faith, one light, and one joyous brotherhood.",
+    spiritualTakeaway:
+      "Though night surrounds the pilgrim band, shared faith and brotherly unity light the road until the eternal morning breaks.",
+  },
+
+  // K&S 583 (id: 629): Iransẹ Oluwa! (Ye Servants of the Lord)
+  629: {
+    hymnId: 629,
+    hymnNumber: "K&S 583",
+    category: "general_classic",
+    title: "Iransẹ Oluwa! (Ye Servants of the Lord)",
+    author: "Philip Doddridge (1702–1751)",
+    year: "1755",
+    scriptureReference: "Luke 12:35–37 — \"Let your loins be girded about, and your lights burning.\"",
+    originStory:
+      "Published posthumously in 1755 in 'Hymns Founded on Various Texts in the Holy Scriptures' under the heading 'The Active Christian'. Based on Christ's parable of the watchful servants (CMS 384), it exhorts every minister and believer to keep their loins girded and lamps burning ready to open immediately at the Master's knock.",
+    spiritualTakeaway:
+      "True discipleship stays diligently at its post—watching faithfully and serving ready for the Master's return.",
   },
 
   // K&S 584 (id: 630): Mo sinmi le Jesu (Jesus, I Rest on Thee)
@@ -3967,6 +5316,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "When we behold the magnitude of Christ's sacrifice, holding back anything from Him becomes impossible.",
   },
 
+  // K&S 590 (id: 636): Gb' agbelebu rẹ ni Kristi wi (Take Up Thy Cross, the Saviour Said)
+  636: {
+    hymnId: 636,
+    hymnNumber: "K&S 590",
+    category: "general_classic",
+    title: "Gb' agbelebu rẹ ni Kristi wi (Take Up Thy Cross, the Saviour Said)",
+    author: "Charles William Everest (1814–1877)",
+    year: "1833",
+    scriptureReference: "Mark 8:34 — \"Whosoever will come after me, let him deny himself, and take up his cross.\"",
+    originStory:
+      "Written in 1833 when Charles William Everest was a 19-year-old student at Trinity College, Hartford, Connecticut, published in 'Vision of Death and Other Poems'. Rendered into Yoruba (CMS 393), it strips away fear of suffering by reminding disciples that Christ's strength sustains every shoulder beneath the cross.",
+    spiritualTakeaway:
+      "Never shrink from the weight of Christian obedience; Christ never commands a cross without supplying the strength to bear it.",
+  },
+
+  // K&S 592 (id: 638): Wa, ma sisẹ (Come, Labour On!)
+  638: {
+    hymnId: 638,
+    hymnNumber: "K&S 592",
+    category: "general_classic",
+    title: "Wa, ma sisẹ (Come, Labour On!)",
+    author: "Jane Laurie Borthwick (1813–1897)",
+    year: "1859",
+    scriptureReference: "Matthew 20:6 — \"Why stand ye here all the day idle? Go ye also into the vineyard.\"",
+    originStory:
+      "Composed in 1859 by Scottish writer Jane Laurie Borthwick ('Thoughts for Thoughtful Hours')—honoring Christian workers while sunlit harvest hours remain. Featured in CMS 395, its urgent meter challenges comfortable believers not to stand idle while golden grain awaits gathering before nightfall.",
+    spiritualTakeaway:
+      "Time is swift and eternal rest is coming soon; spend today wholeheartedly laboring in God's harvest field.",
+  },
+
   // K&S 594 (id: 640): Ko mi Oluwa bi a ti... (Lord, Speak to Me, That I May Speak)
   640: {
     hymnId: 640,
@@ -3980,6 +5359,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Frances Ridley Havergal wrote this classic prayer of personal consecration for Christian workers at Winterdyne, England. Recognizing that human eloquence cannot heal a sin-sick soul, she prayed that Christ would first speak directly into her own spirit so that she might speak living words in season to the weary and wandering.",
     spiritualTakeaway:
       "We can only minister effectively to others when we first sit at Jesus' feet and let Him fill our own hearts.",
+  },
+
+  // K&S 595 (id: 641): Funrugbin lowurọ (Sow in the Morn Thy Seed)
+  641: {
+    hymnId: 641,
+    hymnNumber: "K&S 595",
+    category: "general_classic",
+    title: "Funrugbin lowurọ (Sow in the Morn Thy Seed)",
+    author: "James Montgomery (1771–1854)",
+    year: "1832",
+    scriptureReference: "Ecclesiastes 11:6 — \"In the morning sow thy seed, and in the evening withhold not thine hand.\"",
+    originStory:
+      "Written in 1832 by James Montgomery under the title 'The Field of the World', based on Ecclesiastes 11:6. Preserved in CMS 396, it encourages pastors, teachers, parents, and evangelists never to grow discouraged when results look slow—promising that the Lord of the harvest guards every faithful seed.",
+    spiritualTakeaway:
+      "Keep sowing kindness, prayer, and gospel truth consistently without despair; you cannot know which seed God will bring to harvest.",
   },
 
   // K&S 598 (id: 644): Ọkan arẹ ile kan mbẹ (O Weary Heart, There Is a Home)
@@ -3996,6 +5390,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "This present world is only the battlefield; our eternal rest and homecoming are prepared and waiting in heaven.",
   },
+
   // K&S 599 (id: 645): Sisẹ rẹ o ara mi o: Àná kì í ṣe tìrẹ (The Yoruba Pilgrim Philosophy of Time)
   645: {
     hymnId: 645,
@@ -4131,6 +5526,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Baptism is your enlistment into the army of Christ; stand firm in the armor of God through every test.",
   },
 
+  // K&S 615 (id: 661): Ijoye kan tọ Jesu lọ loru (Ye Must Be Born Again)
+  661: {
+    hymnId: 661,
+    hymnNumber: "K&S 615",
+    category: "general_classic",
+    title: "Ijoye kan tọ Jesu lọ loru (Ye Must Be Born Again)",
+    author: "William True Sleeper (1819–1904) & George C. Stebbins (1877)",
+    year: "1877",
+    scriptureReference: "John 3:3, 7 — \"Marvel not that I said unto thee, Ye must be born again.\"",
+    originStory:
+      "Written in 1877 by Congregationalist pastor Rev. William True Sleeper in Worcester, Massachusetts while preaching on Nicodemus's midnight visit in John 3, and set to music by George C. Stebbins. Featured in CMS 445, its unforgettable chorus sounds Jesus' non-negotiable truth: 'Ki a sa tun yin bi!' ('Ye must be born again!').",
+    spiritualTakeaway:
+      "Religious status, pedigree, and good intentions cannot substitute for spiritual rebirth by the Spirit of God.",
+  },
+
   // K&S 623 (id: 669): Ọjo nla lo ọjọ ti mo yan (O Happy Day, That Fixed My Choice)
   669: {
     hymnId: 669,
@@ -4176,6 +5586,96 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The Christian journey is not a sluggish stroll but an energetic race that demands total focus, holy stamina, and eyes fixed firmly on Jesus.",
   },
 
+  // K&S 635 (id: 681): 'Gbati Samuel' ji (When Little Samuel Woke)
+  681: {
+    hymnId: 681,
+    hymnNumber: "K&S 635",
+    category: "general_classic",
+    title: "'Gbati Samuel' ji (When Little Samuel Woke)",
+    author: "Ann Taylor (Mrs. Ann Gilbert, 1782–1866)",
+    year: "1809",
+    scriptureReference: "1 Samuel 3:9–10 — \"Speak, LORD; for thy servant heareth.\"",
+    originStory:
+      "Written by English author Ann Taylor and published in 1809 in 'Hymns for Infant Minds' (co-authored with her sister Jane Taylor). Beloved in Sunday schools and youth devotions (CMS 502), it uses the boy Samuel listening in Shiloh's sanctuary to teach children and adults alike to say eagerly: 'Speak, Lord, for Thy servant heareth!'",
+    spiritualTakeaway:
+      "God speaks personally even to the youngest believer; cultivate a quiet, attentive heart ready to obey His gentle voice.",
+  },
+
+  // K&S 644 (id: 690): Mo ti ni Jesu l'ọrẹ (The Lily of the Valley / I Have Found a Friend in Jesus)
+  690: {
+    hymnId: 690,
+    hymnNumber: "K&S 644",
+    category: "general_classic",
+    title: "Mo ti ni Jesu l'ọrẹ (The Lily of the Valley / I Have Found a Friend in Jesus)",
+    author: "Charles William Fry (1837–1882) & William S. Hays (1881)",
+    year: "1881",
+    scriptureReference: "Song of Solomon 2:1 — \"I am the rose of Sharon, and the lily of the valleys.\"",
+    originStory:
+      "Composed in 1881 by British Salvation Army bandmaster Charles William Fry in Salisbury, England—adapted to an existing melody ('The Little Old Log Cabin in the Lane' by Will S. Hays)—and first printed in 'The War Cry'. Cherished globally across Christian fellowships (CMS 503), it proclaims Jesus as the Fairest of Ten Thousand and Bright and Morning Star.",
+    spiritualTakeaway:
+      "Though earth forsakes and temptation assails, having Jesus as your personal Friend gives complete safety and contentment.",
+  },
+
+  // K&S 645 (id: 691): 'Lẹkun kan mbẹ t'o sipaya (There Is a Gate That Stands Ajar / The Gate Ajar for Me)
+  691: {
+    hymnId: 691,
+    hymnNumber: "K&S 645",
+    category: "general_classic",
+    title: "'Lẹkun kan mbẹ t'o sipaya (There Is a Gate That Stands Ajar / The Gate Ajar for Me)",
+    author: "Lydia Baxter (1809–1874) & Silas J. Vail (1870)",
+    year: "1870",
+    scriptureReference: "Revelation 21:25 — \"And the gates of it shall not be shut at all by day.\"",
+    originStory:
+      "Written in 1870 by American Baptist poetess Lydia Baxter while largely bedridden in New York City, marveling at the radiance gleaming from Calvary's open portal. Set to music by Silas J. Vail and famously sung at Ira Sankey & D. L. Moody revivals, its deeply personal refrain wonders: 'Was that gate left ajar for me?'",
+    spiritualTakeaway:
+      "Mercy's gate stands wide open for rich and poor alike—step through by faith before time closes.",
+  },
+
+  // K&S 648 (id: 694): Sunmọhin, k'o gba Ara Oluwa (Draw Nigh and Take the Body of the Lord)
+  694: {
+    hymnId: 694,
+    hymnNumber: "K&S 648",
+    category: "general_classic",
+    title: "Sunmọhin, k'o gba Ara Oluwa (Draw Nigh and Take the Body of the Lord)",
+    author: "7th-Century Irish Latin ('Sancti, venite') / Trans. John Mason Neale (1851)",
+    year: "c. 690 / 1851",
+    scriptureReference: "1 Corinthians 10:16 — \"The cup of blessing which we bless, is it not the communion of the blood of Christ?\"",
+    originStory:
+      "Preserved in the 7th-century Bangor Antiphonary from County Down, Ireland ('Sancti, venite, Christi corpus sumite'), making it one of the oldest surviving Eucharistic hymns in Western Christianity. Translated magnificently into English by John Mason Neale in 1851 and rendered into Yoruba (CMS 438) for Holy Communion.",
+    spiritualTakeaway:
+      "Approach the Lord's Table with pure, humble faith, receiving spiritual nourishment from the Alpha and Omega who died for all.",
+  },
+
+  // K&S 650 (id: 696): Ki l'o le w'ẹsẹ mi nu (Nothing But the Blood of Jesus)
+  696: {
+    hymnId: 696,
+    hymnNumber: "K&S 650",
+    category: "general_classic",
+    title: "Ki l'o le w'ẹsẹ mi nu (Nothing But the Blood of Jesus)",
+    author: "Robert Lowry (1826–1899)",
+    year: "1876",
+    scriptureReference: "Hebrews 9:22 — \"And without shedding of blood is no remission.\"",
+    originStory:
+      "Both lyrics and melody were written in 1876 by Baptist pastor Robert Lowry for camp meetings at Ocean Grove, New Jersey (published in 'Gospel Music'). Answering every moral question with the same unshakeable confession (CMS 439): 'Ko si, lẹhin ẹjẹ Jesu' ('Nothing but the blood of Jesus!'), it stands among the greatest gospel hymns ever composed.",
+    spiritualTakeaway:
+      "Only the precious blood of Jesus can wash away sin's stain, restore peace with God, and make the broken soul whole again.",
+  },
+
+  // K&S 652 (id: 698): Ase ifẹ ọrun (Sweet Feast of Love Divine!)
+  698: {
+    hymnId: 698,
+    hymnNumber: "K&S 652",
+    category: "general_classic",
+    title: "Ase ifẹ ọrun (Sweet Feast of Love Divine!)",
+    author: "Sir Edward Denny (1796–1889)",
+    year: "1839",
+    scriptureReference: "Luke 22:19–20 — \"This cup is the new testament in my blood, which is shed for you.\"",
+    originStory:
+      "Written in 1839 by Irish baronet and Brethren hymnwriter Sir Edward Denny ('Hymns and Poems'). Treasured during Holy Communion services (C&S 652), it celebrates the quiet grace found at the Lord's Table where conscience ends its strife and believers anticipate seeing Jesus face to face.",
+    spiritualTakeaway:
+      "The Communion table is a sweet foretaste of heaven's marriage supper, silencing guilt and renewing assurance of Christ's love.",
+  },
+
   // K&S 654 (id: 700): Ni ibi ase Igbeyawo (At the Wedding Feast in Cana)
   700: {
     hymnId: 700,
@@ -4191,6 +5691,126 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "When Jesus is invited into a marriage, He transforms the water of ordinary domestic life into the rich wine of divine blessing.",
   },
 
+  // K&S 656 (id: 702): Ifẹ pipe t'o tayọ ero ẹda (O Perfect Love, All Human Thought Transcending)
+  702: {
+    hymnId: 702,
+    hymnNumber: "K&S 656",
+    category: "general_classic",
+    title: "Ifẹ pipe t'o tayọ ero ẹda (O Perfect Love, All Human Thought Transcending)",
+    author: "Dorothy Frances Bloomfield Gurney (1858–1932)",
+    year: "1883",
+    scriptureReference: "Colossians 3:14 — \"And above all these things put on charity, which is the bond of perfectness.\"",
+    originStory:
+      "Written in 1883 in just fifteen minutes by 25-year-old English poetess Dorothy Frances Bloomfield for her sister's wedding in the Lake District, crafted to fit the tune 'Strength and Stay'. Preserved in CMS 504 and sung worldwide at Christian weddings—including British royal weddings—it prays for patient, hopeful, lifelong marital love rooted in God.",
+    spiritualTakeaway:
+      "Lasting Christian marriage rests not merely on fleeting human emotion, but on the Perfect Love of God binding two hearts as one.",
+  },
+
+  // K&S 657 (id: 703): Ire ta su ni Eden (The Voice That Breathed O'er Eden)
+  703: {
+    hymnId: 703,
+    hymnNumber: "K&S 657",
+    category: "general_classic",
+    title: "Ire ta su ni Eden (The Voice That Breathed O'er Eden)",
+    author: "John Keble (1792–1866)",
+    year: "1857",
+    scriptureReference: "Genesis 2:24 / John 2:1–2 — \"And both Jesus was called, and his disciples, to the marriage.\"",
+    originStory:
+      "Written on July 10, 1857 by Tractarian poet John Keble for the Salisbury Hymn Book. Tracing marriage all the way from God's primal blessing over Adam and Eve in Eden to Christ's miracle at Cana of Galilee (CMS 505), it asks Father, Son, and Spirit to sanctify the union of bride and groom.",
+    spiritualTakeaway:
+      "Christian marriage carries an unbroken blessing descending from Eden's garden and honored by Christ Himself at Cana.",
+  },
+
+  // K&S 663 (id: 709): Wa ba wa jẹun, Oluwa (Be Present at Our Table, Lord — Grace Before Meals)
+  709: {
+    hymnId: 709,
+    hymnNumber: "K&S 663",
+    category: "general_classic",
+    title: "Wa ba wa jẹun, Oluwa (Be Present at Our Table, Lord — Grace Before Meals)",
+    author: "John Cennick (1718–1755)",
+    year: "1741",
+    scriptureReference: "1 Timothy 4:4–5 — \"Every creature of God is good, and nothing to be refused, if it be received with thanksgiving.\"",
+    originStory:
+      "Composed by early Methodist and Moravian evangelist John Cennick and published in 1741 ('Sacred Hymns for the Children of God in the Days of Their Pilgrimage'). Sung for nearly three centuries before Christian family meals and church feasts (CMS 484), inviting the Lord to bless daily food as a foretaste of heaven's banquet.",
+    spiritualTakeaway:
+      "Pause before every meal to recognize God as your unseen Guest and Giver, turning ordinary bread into gratitude.",
+  },
+
+  // K&S 663 (id: 710): A f'ọpẹ fun Ọ, Oluwa (We Thank Thee, Lord, for This Our Food — Grace After Meals)
+  710: {
+    hymnId: 710,
+    hymnNumber: "K&S 663",
+    category: "general_classic",
+    title: "A f'ọpẹ fun Ọ, Oluwa (We Thank Thee, Lord, for This Our Food — Grace After Meals)",
+    author: "John Cennick (1718–1755)",
+    year: "1741",
+    scriptureReference: "John 6:33 — \"For the bread of God is he which cometh down from heaven.\"",
+    originStory:
+      "The classic companion stanza to 'Be Present at Our Table, Lord', penned by John Cennick in 1741 and preserved in the Yoruba hymnal (CMS 484) for thanksgiving after meals. After thanking God for earthly nourishment, the prayer rises smoothly to ask for heavenly manna—the Bread of Life—to feed the immortal soul.",
+    spiritualTakeaway:
+      "As earthly bread sustains the body for a day, seek daily the Bread of Life that nourishes the soul forever.",
+  },
+
+  // K&S 670 (id: 717): Bi osun gbẹgẹ eti'do (By Cool Siloam's Shady Rill)
+  717: {
+    hymnId: 717,
+    hymnNumber: "K&S 670",
+    category: "general_classic",
+    title: "Bi osun gbẹgẹ eti'do (By Cool Siloam's Shady Rill)",
+    author: "Bishop Reginald Heber (1783–1826)",
+    year: "1812 / 1827",
+    scriptureReference: "Luke 2:52 — \"And Jesus increased in wisdom and stature, and in favour with God and man.\"",
+    originStory:
+      "Written around 1812 by Bishop Reginald Heber for Children's Sunday and published in 1827. Using the delicate imagery of a lily beside Jerusalem's Pool of Siloam and Sharon's dewy rose (CMS 484), it prays that young children may grow in early piety before life's burning storms strike.",
+    spiritualTakeaway:
+      "Youthful devotion planted early beside God's quiet streams grows resilient enough to endure adulthood's fiercest storms.",
+  },
+
+  // K&S 673 (id: 720): Gba t'o ba de gba t'o ba de (When He Cometh / Jewels)
+  720: {
+    hymnId: 720,
+    hymnNumber: "K&S 673",
+    category: "general_classic",
+    title: "Gba t'o ba de gba t'o ba de (When He Cometh / Jewels)",
+    author: "William Orcutt Cushing (1823–1902) & George F. Root (1856)",
+    year: "1856",
+    scriptureReference: "Malachi 3:17 — \"And they shall be mine, saith the LORD of hosts, in that day when I make up my jewels.\"",
+    originStory:
+      "Written in 1856 by New York pastor William Orcutt Cushing for his Sunday school class, inspired directly by Malachi 3:17, and set to a bright melody by George F. Root ('The Shining River'). Treasured across Nigerian Children's Harvests and Sunday schools (CMS 487), it assures every child who loves Jesus that they shine as His precious jewel.",
+    spiritualTakeaway:
+      "Every child and humble believer who loves the Redeemer is treasured by Him as a bright jewel for His eternal crown.",
+  },
+
+  // K&S 677 (id: 724): Ọrẹ kan mbẹ fun ọmọde (There's a Friend for Little Children)
+  724: {
+    hymnId: 724,
+    hymnNumber: "K&S 677",
+    category: "general_classic",
+    title: "Ọrẹ kan mbẹ fun ọmọde (There's a Friend for Little Children)",
+    author: "Albert Midlane (1825–1909)",
+    year: "1859",
+    scriptureReference: "Matthew 19:14 — \"Suffer little children, and forbid them not, to come unto me.\"",
+    originStory:
+      "Composed on February 7, 1859 on the Isle of Wight by Christian ironmonger Albert Midlane after his young children went to sleep ('Hymns for the Young', CMS 468). Repeating its radiant assurance of a Friend, a Rest, a Home, a Crown, and a Song for little children above the bright blue sky, it became one of the world's greatest children's hymns.",
+    spiritualTakeaway:
+      "Even the smallest child has an unchanging Friend in heaven whose love outlasts every earthly relationship.",
+  },
+
+  // K&S 680 (id: 727): Mase huwa ẹsẹ (Do No Sinful Action)
+  727: {
+    hymnId: 727,
+    hymnNumber: "K&S 680",
+    category: "general_classic",
+    title: "Mase huwa ẹsẹ (Do No Sinful Action)",
+    author: "Cecil Frances Alexander (1818–1895)",
+    year: "1848",
+    scriptureReference: "1 John 3:3 — \"And every man that hath this hope in him purifieth himself, even as he is pure.\"",
+    originStory:
+      "Published in 1848 in Irish poetess Cecil Frances Alexander's monumental collection 'Hymns for Little Children' (which also gave the world 'All Things Bright and Beautiful' and 'There Is a Green Hill Far Away'). Preserved in CMS 486, its plain, clear counsel guides young believers to shun anger, pride, and sin because Christ is holy.",
+    spiritualTakeaway:
+      "Holiness shows up in ordinary choices—guarding our actions, our temper, and our words because we belong to Jesus.",
+  },
+
   // K&S 686 (id: 733): Ọpo ikan omi (Little Drops of Water)
   733: {
     hymnId: 733,
@@ -4204,6 +5824,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Julia Carney composed this immortal poem in ten minutes while sitting in a Boston classroom during an exercise in phonography. With sublime simplicity, she illustrated how tiny, unnoticed drops of water make the mighty ocean and little grains of sand form the pleasant land, concluding that little deeds of kindness and little words of love make earth resemble heaven.",
     spiritualTakeaway:
       "Never despise small beginnings or small acts of mercy; in God's economy, small daily faithfulness yields monumental eternal fruit.",
+  },
+
+  // K&S 691 (id: 738): Kristi n'ipilẹ wa (Christ Is Our Cornerstone)
+  738: {
+    hymnId: 738,
+    hymnNumber: "K&S 691",
+    category: "general_classic",
+    title: "Kristi n'ipilẹ wa (Christ Is Our Cornerstone)",
+    author: "7th-Century Latin ('Angularis fundamentum') / Trans. John Chandler (1837)",
+    year: "c. 6th–7th c. / 1837",
+    scriptureReference: "Ephesians 2:20 — \"Jesus Christ himself being the chief corner stone.\"",
+    originStory:
+      "Adapted from the ancient 7th-century Latin church-dedication hymn 'Angularis fundamentum lapis Christus missus est', translated into English in 1837 by Anglican priest John Chandler ('Hymns of the Primitive Church'). Sung solemnly at C&S and CMS foundation-laying and sanctuary dedications (CMS 575), asking the Trinity to bless the consecrated temple.",
+    spiritualTakeaway:
+      "No church building stands spiritually secure unless Jesus Christ Himself is its chosen Cornerstone and living Lord.",
   },
 
   // K&S 698 (id: 745): Fun Awon eniyan Rẹ to lọ sinmi (For All the Saints Who from Their Labors Rest)
@@ -4250,6 +5885,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Above the clamor and sorrow of earth, faith hears the gentle songs of heaven reminding us that our true home awaits.",
   },
+
   // K&S 701 (id: 748): Aye, ẹ ba wa yọ: Captain Abiọdun (The Triumph over Occultism)
   748: {
     hymnId: 748,
@@ -4339,6 +5975,82 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Honoring one another in Christian love and mutual respect reflects the gentle and loving character of Jesus Christ.",
   },
+
+  // K&S 708 (id: 755): Baba Ọrun wa gb'ọpẹ wa (Jehovah Jireh: Anniversary Thanksgiving)
+  755: {
+    hymnId: 755,
+    hymnNumber: "K&S 708",
+    category: "cs_heritage",
+    title: "Baba Ọrun wa gb'ọpẹ wa (Jehovah Jireh: Anniversary Thanksgiving)",
+    author: "Early Seraphic Anniversary Tradition",
+    year: "c. 1929",
+    scriptureReference: "Psalm 124:7 — \"Our soul is escaped as a bird out of the snare of the fowlers.\"",
+    originStory:
+      "An indigenous Cherubim & Seraphim anniversary thanksgiving hymn thanking God as Jehovah Jireh for daily protection and victory over spiritual snares—specifically echoing Psalm 124 as Cherubim and Seraphim give thanks that He did not surrender His dove ('ẹmi adaba Rẹ') to the beasts of the field.",
+    spiritualTakeaway:
+      "Every milestone year survived in faith is a testimony that Jehovah Jireh preserves His people from hidden snares.",
+  },
+
+  // K&S 709 (id: 756): Edumare, Séráfù tun de o (In the Time of Orimolade)
+  756: {
+    hymnId: 756,
+    hymnNumber: "K&S 709",
+    category: "cs_heritage",
+    title: "Edumare, Séráfù tun de o (In the Time of Orimolade)",
+    author: "Early Disciples of Saint Moses Orimolade Tunolase",
+    year: "c. 1928",
+    scriptureReference: "Psalm 72:15 — \"Prayer also shall be made for him continually; and daily shall he be praised.\"",
+    originStory:
+      "A priceless early historical hymn of the Cherubim & Seraphim Society explicitly recounting the spiritual transformation witnessed during founder Moses Orimolade Tunolase's ministry: 'N'ile okunkun t'o di ti imọlẹ, Lasiko Orimolade, Ẹgbẹ Séráfù ti d'igbagbọ' ('In a dark land turned to light, during the time of Orimolade, the Seraphic Band became light of faith').",
+    spiritualTakeaway:
+      "Remember with gratitude the spiritual pioneers through whom God brought gospel light into dark places.",
+  },
+
+  // K&S 710 (id: 757): Ẹgbẹ Séráfù t'Kérúbù ti Oke Sioni (Mount Zion Jubilee Salutation)
+  757: {
+    hymnId: 757,
+    hymnNumber: "K&S 710",
+    category: "cs_heritage",
+    title: "Ẹgbẹ Séráfù t'Kérúbù ti Oke Sioni (Mount Zion Jubilee Salutation)",
+    author: "Early Seraphic Anniversary Choir",
+    year: "c. 1930",
+    scriptureReference: "Luke 7:16 — \"A great prophet is risen up among us; and, That God hath visited his people.\"",
+    originStory:
+      "Composed in joyful antiphonal solo-and-chorus style for Cherubim & Seraphim Mount Zion anniversary celebrations. Declaring 'Ebenezer lo n sin wa' ('Ebenezer leads us onward'), the church blesses its guests and well-wishers that divine blessing may abound in their homes like the sands of the seashore.",
+    spiritualTakeaway:
+      "True anniversary celebration overflows in hospitality, speaking prophetic blessing upon every friend and guest of the household of faith.",
+  },
+
+  // K&S 712 (id: 759): Ẹgbẹ Kérúbù to jade (Procession of Young and Old)
+  759: {
+    hymnId: 759,
+    hymnNumber: "K&S 712",
+    category: "cs_heritage",
+    title: "Ẹgbẹ Kérúbù to jade (Procession of Young and Old)",
+    author: "Early C&S Processional Band",
+    year: "c. 1929",
+    scriptureReference: "Jeremiah 10:7 — \"Who would not fear thee, O King of nations?\"",
+    originStory:
+      "Sung as the Cherubim Band marched in open-air anniversary procession, inviting heaven's armies to join both young and old ('T'ewe t'agba ko gbe 'rin') in shouting Hallelujah to the Saviour who rescued them from encircling foes and promised eternal reunion above.",
+    spiritualTakeaway:
+      "Christian worship unites all generations—children and elders alike—in thanking God for His delivering grace.",
+  },
+
+  // K&S 714 (id: 761): Isọdọmọ akọkọ, Jesu Olugbala (Mose Orimolade Adoption Anthem)
+  761: {
+    hymnId: 761,
+    hymnNumber: "K&S 714",
+    category: "cs_heritage",
+    title: "Isọdọmọ akọkọ, Jesu Olugbala (Mose Orimolade Adoption Anthem)",
+    author: "Early Cherubim & Seraphim Elders",
+    year: "c. 1928",
+    scriptureReference: "Revelation 7:9 — \"Clothed with white robes, and palms in their hands.\"",
+    originStory:
+      "An iconic historical Adoption/Anniversary hymn (*Ìsọdọmọ*) celebrating spiritual sonship in Christ and honoring Saint Moses Orimolade's founding leadership, calling members dressed in white robes ('asọ funfun') and carrying palm fronds ('imọpẹ ọwọ yin') to rejoice in God's salvation.",
+    spiritualTakeaway:
+      "Our white robes and palm branches signify purity of heart and victory through Jesus Christ the Lord.",
+  },
+
   // K&S 717 (id: 764): Kérúbù Séráfù ẹ ho (Jubilee of the Heavenly Order)
   764: {
     hymnId: 764,
@@ -4352,6 +6064,96 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "A joyful indigenous anniversary anthem sung across Cherubim & Seraphim parishes on annual founders' day and thanksgiving celebrations. It summons all members of the Cherubim and Seraphim band to clap their hands, lift their voices in triumphant praise, and give glory to the God of grace who preserved the society through perilous trials and brought them to another joyous year.",
     spiritualTakeaway:
       "Never let church anniversaries become empty routine; celebrate God's enduring covenant faithfulness with heartfelt jubilation and handclapping.",
+  },
+
+  // K&S 718 (id: 765): Kérúbù Séráfù fi yin fun Oluwa (Soaring on Eagles' Wings)
+  765: {
+    hymnId: 765,
+    hymnNumber: "K&S 718",
+    category: "cs_heritage",
+    title: "Kérúbù Séráfù fi yin fun Oluwa (Soaring on Eagles' Wings)",
+    author: "Early Seraphic Choir & Praying Band",
+    year: "c. 1929",
+    scriptureReference: "Isaiah 40:31 — \"They shall mount up with wings as eagles; they shall run, and not be weary.\"",
+    originStory:
+      "Drawing its vibrant chorus from Isaiah 40:31 ('A o f'iyẹ fo b'idi, L'agbara Mẹtalọkan'), this anniversary hymn summons both the Choir ('Ẹgbẹ akọrin') and the Intercessory Prayer Workers ('ẹgbẹ t'o n sisẹ adura') to thank the Triune God for renewing their spiritual strength.",
+    spiritualTakeaway:
+      "Those who wait upon the Triune God in prayer and praise receive renewed strength to soar above weariness.",
+  },
+
+  // K&S 720 (id: 767): Ọjọ ayọ l'eyi jẹ (Behold This Wondrous Work of Faith)
+  767: {
+    hymnId: 767,
+    hymnNumber: "K&S 720",
+    category: "cs_heritage",
+    title: "Ọjọ ayọ l'eyi jẹ (Behold This Wondrous Work of Faith)",
+    author: "Early Seraphic Society",
+    year: "c. 1928",
+    scriptureReference: "Psalm 118:23 — \"This is the LORD's doing; it is marvellous in our eyes.\"",
+    originStory:
+      "Born in the wonder of the early 1920s–1930s expansion of the Cherubim & Seraphim movement, the stanzas marvel at what faith accomplished ('Ohun iyanu l'eyi, Nipa ti Ẹgbẹ na... A ko ri iru eyi ri'), urging the watchmen not to slumber because the time of this present world is short.",
+    spiritualTakeaway:
+      "Never grow complacent in the day of spiritual blessing; let God's past wonders awaken urgent watchfulness for Christ's return.",
+  },
+
+  // K&S 721 (id: 768): Ọjọ nla l'eyi jẹ (Sun and Moon Rejoice at the Jubilee)
+  768: {
+    hymnId: 768,
+    hymnNumber: "K&S 721",
+    category: "cs_heritage",
+    title: "Ọjọ nla l'eyi jẹ (Sun and Moon Rejoice at the Jubilee)",
+    author: "Early Cherubim & Seraphim Elders",
+    year: "c. 1929",
+    scriptureReference: "Psalm 116:12 — \"What shall I render unto the LORD for all his benefits toward me?\"",
+    originStory:
+      "An anniversary jubilation chant inviting the sun and moon ('Orun pẹl' Osupa') to celebrate alongside the Cherubim & Seraphim fold that God preserved their lives to witness another year, ending in a humble prayer that they may never suffer spiritual destitution at life's close.",
+    spiritualTakeaway:
+      "Every added year of life is an undeserved gift from God; ask Him to crown your journey with faithfulness to the end.",
+  },
+
+  // K&S 723 (id: 770): T'Ọba la ma se ni tiwa (We Will Serve the King Alone)
+  770: {
+    hymnId: 770,
+    hymnNumber: "K&S 723",
+    category: "cs_heritage",
+    title: "T'Ọba la ma se ni tiwa (We Will Serve the King Alone)",
+    author: "Early Seraphic Moral & Revival Preachers",
+    year: "c. 1929",
+    scriptureReference: "Isaiah 38:19 — \"The living, the living, he shall praise thee, as I do this day.\"",
+    originStory:
+      "A richly idiomatic Yoruba anniversary admonition contrasting transient worldly pride with wholehearted devotion to the Heavenly King ('T'Ọba la ma se ni tiwa'). Stanzas 2 and 3 challenge leaders ('asiwaju'), prayer warriors ('Aladura'), and members alike not to lean on human strength but strictly upon divine grace before the final trumpet sounds.",
+    spiritualTakeaway:
+      "Earthly honors fade quickly; anchor your loyalty in the King of Kings and rely solely on His grace.",
+  },
+
+  // K&S 725 (id: 772): Ẹyin Ẹgbẹ Séráfù o, Ẹ ma foya (The Promise-Keeping Father)
+  772: {
+    hymnId: 772,
+    hymnNumber: "K&S 725",
+    category: "cs_heritage",
+    title: "Ẹyin Ẹgbẹ Séráfù o, Ẹ ma foya (The Promise-Keeping Father)",
+    author: "Early Seraphic Choir Guild",
+    year: "c. 1929",
+    scriptureReference: "Psalm 150:4 / Isaiah 41:10 — \"Fear thou not; for I am with thee.\"",
+    originStory:
+      "An uplifting chorus of reassurance sung to encourage the Seraphic fold amidst early opposition and economic hardship. Its refrain proclaims God's Yoruba covenant attribute: 'Awi mayẹhun ni Baba' ('Our Father speaks and never breaks His word'), assuring the anxious that He already knows every sorrow.",
+    spiritualTakeaway:
+      "God's promises are never broken; do not fear tomorrow when you belong to the Father who knows every burden.",
+  },
+
+  // K&S 726 (id: 773): Ẹ ku ọdun, ẹ ku 'yedun (Psalm 23 Shepherd Anniversary Blessing)
+  773: {
+    hymnId: 773,
+    hymnNumber: "K&S 726",
+    category: "cs_heritage",
+    title: "Ẹ ku ọdun, ẹ ku 'yedun (Psalm 23 Shepherd Anniversary Blessing)",
+    author: "Early Seraphic Elders",
+    year: "c. 1930",
+    scriptureReference: "Psalm 23:4 — \"Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me.\"",
+    originStory:
+      "Combining joyful anniversary greetings with tender intercession for the unemployed ('awọn ti ko ri se') and the sick ('awọn alaisan'), this hymn culminates in the calm assurance of Psalm 23:4—that even in the valley of the shadow of death, Christ's presence drives away all fear.",
+    spiritualTakeaway:
+      "Celebration in the church always remembers the struggling and sick, commending the entire flock to the Good Shepherd's care.",
   },
 
   // K&S 727 (id: 774): Okunkun su imọlẹ kan si n tan (Amidst Dense Darkness, Light Shines: Michaelmas Victory)
@@ -4579,6 +6381,36 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "God's spoken Word carries creative, unstoppable power to shatter spiritual darkness and illuminate the darkest corners of the human heart.",
   },
 
+  // K&S 742 (id: 789): Kérúbù ati Séráfù (Jehovah Jireh, Nissi, Rapha)
+  789: {
+    hymnId: 789,
+    hymnNumber: "K&S 742",
+    category: "cs_heritage",
+    title: "Kérúbù ati Séráfù (Jehovah Jireh, Nissi, Rapha)",
+    author: "Early Cherubim & Seraphim Elders",
+    year: "c. 1927",
+    scriptureReference: "Matthew 2:2 — \"For we have seen his star in the east, and are come to worship him.\"",
+    originStory:
+      "One of the core foundational hymns of the *Orin Kérúbù ati Séráfù* section. In three concise stanzas, it depicts the earthly Cherubim and Seraphim joining heavenly hosts in praise, proclaims Jesus as Head of the Band ('Jesu Olori Ẹgbẹ wa'), and invokes the great covenant names of God—Jehovah Jireh, Jehovah Nissi, and Jehovah Rapha.",
+    spiritualTakeaway:
+      "Jesus is our Head, and in Him God reveals Himself as our Provider, our Banner of victory, and our Healer.",
+  },
+
+  // K&S 743 (id: 790): Kérúbù ati Séráfù (Watch Your Conduct in Earthly & Heavenly Fellowship)
+  790: {
+    hymnId: 790,
+    hymnNumber: "K&S 743",
+    category: "cs_heritage",
+    title: "Kérúbù ati Séráfù (Watch Your Conduct in Earthly & Heavenly Fellowship)",
+    author: "Early Seraphic Moral Teachers",
+    year: "c. 1928",
+    scriptureReference: "Genesis 1:3 / 1 Peter 1:15 — \"Be ye holy in all manner of conversation.\"",
+    originStory:
+      "Connecting earth's praying society directly to the celestial hosts encircling the throne of God, this hymn issues a solemn moral charge twice over: 'Ẹ tọju iwa yin' ('Guard your character and conduct!'), reminding both Cherubim and Seraphim that true communion with heaven requires upright living on earth.",
+    spiritualTakeaway:
+      "To worship like the angels in heaven demands holy character and integrity in our daily conduct on earth.",
+  },
+
   // K&S 744 (id: 791): Lo wasu ihinrere Mi (Go and Preach My Gospel)
   791: {
     hymnId: 791,
@@ -4607,6 +6439,66 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Composed as a historic covenant memorial commemorating the ministry and teachings of Saint Moses Orimolade Tunolase. It reviews the foundational tenets of the order—total prayer, reliance on Jesus without idolatrous compromise, fasting, and charity—reminding worshippers of the consecrated roots of the Seraphic fold.",
     spiritualTakeaway:
       "Remembering the sacrificial faithfulness of our spiritual forebears inspires us to run our own race with unwavering integrity.",
+  },
+
+  // K&S 746 (id: 793): Ọjọ nla l'ọjọ t'Oluwa Da Ẹgbẹ Séráfù silẹ (The Founding Day in Lagos)
+  793: {
+    hymnId: 793,
+    hymnNumber: "K&S 746",
+    category: "cs_heritage",
+    title: "Ọjọ nla l'ọjọ t'Oluwa Da Ẹgbẹ Séráfù silẹ (The Founding Day in Lagos)",
+    author: "Saint Moses Orimolade Tunolase & Early Elders",
+    year: "c. 1926",
+    scriptureReference: "Matthew 28:19 — \"Go ye therefore, and teach all nations.\"",
+    originStory:
+      "A monumental historical commemoration of September 9, 1925—the founding of the Cherubim & Seraphim Society in Lagos ('Eko'). The second stanza proudly celebrates 'Ohun rere t'Eko jade' ('the good thing that came forth out of Lagos'), while the chorus states the Society's twin charter: 'O n ko wa ka ma gbadura, K'a n'ifẹ si ẹnikẹni' ('Teaching us to pray continually and to love everyone').",
+    spiritualTakeaway:
+      "The heart of Cherubim & Seraphim spirituality rests on two unchanging pillars: earnest prayer and universal Christian love.",
+  },
+
+  // K&S 747 (id: 794): 'Ransẹ Ọlọrun, ẹ ma kede Rẹ (Ye Servants of God, Your Master Proclaim)
+  794: {
+    hymnId: 794,
+    hymnNumber: "K&S 747",
+    category: "general_classic",
+    title: "'Ransẹ Ọlọrun, ẹ ma kede Rẹ (Ye Servants of God, Your Master Proclaim)",
+    author: "Charles Wesley (1707–1788)",
+    year: "1744",
+    scriptureReference: "Revelation 7:10–12 — \"Salvation to our God which sitteth upon the throne, and unto the Lamb.\"",
+    originStory:
+      "Written by Charles Wesley and published in 1744 in 'Hymns for Times of Trouble and Persecution' during fierce mob violence against early Methodists. Sung joyfully in the Cherubim & Seraphim section (CMS 519), its triumphant stanzas echo the angelic hosts casting themselves down to adore the Lamb upon the throne.",
+    spiritualTakeaway:
+      "Persecution cannot silence the church; even amidst opposition, God rules on high and calls His servants to proclaim Jesus' victory.",
+  },
+
+  // K&S 748 (id: 795): Wi jade larin keferi (Tell It Out Among the Heathen That the Lord Is King)
+  795: {
+    hymnId: 795,
+    hymnNumber: "K&S 748",
+    category: "general_classic",
+    title: "Wi jade larin keferi (Tell It Out Among the Heathen That the Lord Is King)",
+    author: "Frances Ridley Havergal (1836–1879)",
+    year: "1872",
+    scriptureReference: "Psalm 96:10 — \"Say among the heathen that the LORD reigneth.\"",
+    originStory:
+      "Composed on Sunday morning, April 21, 1872 by Frances Ridley Havergal while ill and unable to attend church, sparked as her eyes fell upon Psalm 96:10 in the Prayer Book ('Tell it out among the heathen that the Lord is King'). Sung to her own energetic melody (CMS 519), it commands believers to shout gospel freedom to weeping, weary, and dying souls everywhere.",
+    spiritualTakeaway:
+      "Even when confined by weakness, prayer and praise can launch a worldwide missionary cry: 'The Lord is King!'",
+  },
+
+  // K&S 749 (id: 796): 'Ransẹ Ọlọrun seun (Servant of God, Well Done!)
+  796: {
+    hymnId: 796,
+    hymnNumber: "K&S 749",
+    category: "general_classic",
+    title: "'Ransẹ Ọlọrun seun (Servant of God, Well Done!)",
+    author: "James Montgomery (1771–1854)",
+    year: "1825",
+    scriptureReference: "Matthew 25:21 — \"Well done, thou good and faithful servant... enter thou into the joy of thy lord.\"",
+    originStory:
+      "Published in 1825 in 'The Christian Psalmist' by James Montgomery in tribute to veteran Methodist minister Rev. Thomas Taylor ('The voice at midnight came, He started up to hear...'). Treasured across Nigerian funeral liturgies (CMS 495), it salutes faithful departed elders whose long spiritual warfare has closed in victory and peace.",
+    spiritualTakeaway:
+      "Faithful service unto life's midnight call turns death itself into an honorable promotion: 'Well done, enter thy Master's joy!'",
   },
 
   // K&S 750 (id: 797): O sun ni Jesu wi ('Asleep in Jesus!' Blessed Sleep)
@@ -4729,6 +6621,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Distance cannot sever the fellowship of the saints; the wings of God shelter us until we meet again.",
   },
 
+  // K&S 773 (id: 820): Ọlọrun, awa fẹ (We Love the Place, O God)
+  820: {
+    hymnId: 820,
+    hymnNumber: "K&S 773",
+    category: "general_classic",
+    title: "Ọlọrun, awa fẹ (We Love the Place, O God)",
+    author: "William Bullock (1797–1874) & Sir Henry W. Baker (1861)",
+    year: "1827 / 1861",
+    scriptureReference: "Psalm 26:8 — \"LORD, I have loved the habitation of thy house, and the place where thine honour dwelleth.\"",
+    originStory:
+      "Originally penned in 1827 by Dean William Bullock for a church consecration in Trinity Bay, Newfoundland, and enlarged in 1861 by Sir Henry Williams Baker for 'Hymns Ancient and Modern'. Sung as an opening sanctuary hymn (CMS 10), it celebrates the house of prayer, the Word of life, the Table of grace, and the joy of meeting God.",
+    spiritualTakeaway:
+      "Love for the physical sanctuary flows from loving the God whose glory, Word, and grace dwell within His gathered people.",
+  },
+
   // K&S 774 (id: 821): A mi rele o sin wa jade (We Are Going Home, Escort Us Forth)
   821: {
     hymnId: 821,
@@ -4789,6 +6696,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "True worship does not end at church doors; it sends believers into the world carrying God's peace as a shield against every conflict.",
   },
 
+  // K&S 785 (id: 832): Iyin f'Ẹni Mimọ julọ (Praise to the Holiest in the Height)
+  832: {
+    hymnId: 832,
+    hymnNumber: "K&S 785",
+    category: "general_classic",
+    title: "Iyin f'Ẹni Mimọ julọ (Praise to the Holiest in the Height)",
+    author: "Cardinal John Henry Newman (1801–1890)",
+    year: "1865",
+    scriptureReference: "1 Corinthians 15:45 / Philippians 2:8 — \"He humbled himself, and became obedient unto death.\"",
+    originStory:
+      "Extracted from Cardinal John Henry Newman's dramatic 1865 poem 'The Dream of Gerontius', later set famously by Sir Edward Elgar. Rendered in CMS 139, its profound theology traces how the Second Adam came to rescue fallen humanity—sharing flesh and blood so that human nature itself might fight and win.",
+    spiritualTakeaway:
+      "God's wisdom shines brightest in redemption: Christ became what we are so He could lift us up to eternal glory.",
+  },
+
   // K&S 788 (id: 835): Ogo Ọba wa ti pọ to (How Great the Glory of Our King)
   835: {
     hymnId: 835,
@@ -4802,6 +6724,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "A triumphant hymn of praise and adoration sung during the feasts of Saint Michael and the Holy Gabriel. It extols the matchless grandeur of God the Creator who commands the myriad legions of angels that stand before His throne and minister to the saints on earth.",
     spiritualTakeaway:
       "The heavenly host serves at the command of our God; let our worship on earth mirror the unceasing devotion of the celestial courts.",
+  },
+
+  // K&S 791 (id: 838): Ọlọrun lat'oorọ d'alẹ (My God, Is Any Hour So Sweet)
+  838: {
+    hymnId: 838,
+    hymnNumber: "K&S 791",
+    category: "general_classic",
+    title: "Ọlọrun lat'oorọ d'alẹ (My God, Is Any Hour So Sweet)",
+    author: "Charlotte Elliott (1789–1871)",
+    year: "1834",
+    scriptureReference: "Psalm 55:17 — \"Evening, and morning, and at noon, will I pray.\"",
+    originStory:
+      "Written in 1834 by Charlotte Elliott ('The Invalid's Hymn Book') as an intimate reflection on the blessings of quiet communion from morning to evening star (CMS 533). When the soul ascends to God's feet in 'the hour of prayer', earthly tumult quiets down and every sigh rises as a prayer.",
+    spiritualTakeaway:
+      "No hour from dawn to dusk compares with sacred time spent at God's feet in quiet, unhurried prayer.",
   },
 
   // K&S 792 (id: 839): Emi o ha lọ lọwọ ofo (Must I Go, and Empty-Handed?)
@@ -4819,6 +6756,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "While salvation is God's free gift, our days on earth are a precious opportunity to labor and win souls for Christ's eternal kingdom.",
   },
 
+  // K&S 794 (id: 841): Yika or'itẹ Ọlọrun (Around the Throne of God in Heaven)
+  841: {
+    hymnId: 841,
+    hymnNumber: "K&S 794",
+    category: "general_classic",
+    title: "Yika or'itẹ Ọlọrun (Around the Throne of God in Heaven)",
+    author: "Anne Houlditch Shepherd (1809–1857)",
+    year: "1838",
+    scriptureReference: "Revelation 7:9, 14 — \"These are they which... have washed their robes, and made them white in the blood of the Lamb.\"",
+    originStory:
+      "Written in 1838 by English author Anne Houlditch Shepherd for Sunday school children in Bath ('Hymns Adapted to the Comprehension of Young Minds', CMS 235). With joyful antiphonal singing—'N kọrin Ogo, ogo, ogo!' ('Singing, Glory, glory, glory!')—it explains simply how forgiven children stand in spotless white robes around God's throne.",
+    spiritualTakeaway:
+      "Heaven welcomes children whose sins are washed away by Christ's precious blood, robed in spotless white forever.",
+  },
+
   // K&S 796 (id: 843): Ọjo imọlẹ leyi (This Is the Day of Light)
   843: {
     hymnId: 843,
@@ -4833,6 +6785,7 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
     spiritualTakeaway:
       "Every Sunday is an opportunity to let the radiant light of Christ dispel the gloom of worldly weariness and doubt.",
   },
+
   // K&S 801 (id: 848): Ẹ jẹ k'a s'ohun t'Oluwa palasẹ (Prophetic Warning Against Disobedience)
   848: {
     hymnId: 848,
@@ -4848,6 +6801,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "God demands sincere, wholehearted obedience; turn away from hidden sins and follow the divine commandments in spirit and truth.",
   },
 
+  // K&S 809 (id: 857): Arẹ mu ọ, ọkan rẹ poruru! (Tell It to Jesus Alone)
+  857: {
+    hymnId: 857,
+    hymnNumber: "K&S 809",
+    category: "general_classic",
+    title: "Arẹ mu ọ, ọkan rẹ poruru! (Tell It to Jesus Alone)",
+    author: "Jeremiah Eames Rankin (1828–1904) & Edmund S. Lorenz (1869)",
+    year: "1869",
+    scriptureReference: "Matthew 14:12 — \"And went and told Jesus.\"",
+    originStory:
+      "Written by American clergyman and Howard University president Jeremiah Eames Rankin in 1869 (set to music by Edmund S. Lorenz), inspired by the bereaved disciples of John the Baptist who 'went and told Jesus' (CMS 415). Whatever grief, secret sin, or tearful sorrow burdens your soul today, it counsels simply: 'Sọ fun Jesu nikan' ('Tell it to Jesus alone!').",
+    spiritualTakeaway:
+      "Human sympathy has limits, but Jesus is a Friend who understands every hidden burden—take every sorrow directly to Him.",
+  },
+
   // K&S 818 (id: 866): Alafia ni fun ẹgbẹ mimọ (Peace, Perfect Peace to Cherub & Seraph)
   866: {
     hymnId: 866,
@@ -4861,6 +6829,81 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "A beloved Seraphic adaptation of Edward Bickersteth's classic, specially contextualized for the Cherubim & Seraphim fellowship. It comforted members enduring persecution, family rejection, and earthly misunderstandings in the early years of the movement, reminding them that heavenly peace belongs to every faithful Seraph.",
     spiritualTakeaway:
       "Though the world offers trouble and misunderstanding, Christ guarantees enduring inner serenity to His faithful children.",
+  },
+
+  // K&S 825 (id: 873): Nigba ti'gbi ayé yi ba mbu lu ọ (Count Your Blessings)
+  873: {
+    hymnId: 873,
+    hymnNumber: "K&S 825",
+    category: "general_classic",
+    title: "Nigba ti'gbi ayé yi ba mbu lu ọ (Count Your Blessings)",
+    author: "Johnson Oatman Jr. (1856–1922) & Edwin O. Excell (1897)",
+    year: "1897",
+    scriptureReference: "Psalm 103:2 — \"Bless the LORD, O my soul, and forget not all his benefits.\"",
+    originStory:
+      "Written in 1897 by Methodist local preacher Johnson Oatman Jr. and composed by music publisher Edwin O. Excell ('Songs for Young People'). Becoming an instant global anthem of resilience whenever life's billows roll, it urges discouraged souls: 'Siro ibukun rẹ, ka wọn l'ọkọkan' ('Count your many blessings, name them one by one!')—watching doubt vanish in praise.",
+    spiritualTakeaway:
+      "Gratitude is the antidote to anxiety; deliberately naming God's daily blessings turns discouragement into astonishment at His faithfulness.",
+  },
+
+  // K&S 827 (id: 875): Mose Orimọlade, Ni Olukọ wa (Tribute to Our Founder & Teacher)
+  875: {
+    hymnId: 875,
+    hymnNumber: "K&S 827",
+    category: "cs_heritage",
+    title: "Mose Orimọlade, Ni Olukọ wa (Tribute to Our Founder & Teacher)",
+    author: "Early Disciples of Saint Moses Orimolade Tunolase",
+    year: "c. 1930",
+    scriptureReference: "Matthew 5:48 — \"Be ye therefore perfect, even as your Father which is in heaven is perfect.\"",
+    originStory:
+      "One of the most explicit biographical hymns in the hymnal dedicated to Saint Moses Orimolade Tunolase (calling him 'Olukọ wa'—our Teacher—whom God sent to establish the Cherubim & Seraphim society). Praying to 'Ọlọrun Tunọlase' ('the God of Tunolase'), believers ask that they may never become a reproach to his sacred legacy and pray for the Sword of the Spirit ('ida Ẹmi') from the Trinity.",
+    spiritualTakeaway:
+      "Honor spiritual pioneers not merely with words, but by praying to walk in the same purity, answerable faith, and power of the Spirit.",
+  },
+
+  // K&S 834 (id: 882): A n sọrọ ilẹ 'bukun ni (We Speak of the Realms of the Blest)
+  882: {
+    hymnId: 882,
+    hymnNumber: "K&S 834",
+    category: "general_classic",
+    title: "A n sọrọ ilẹ 'bukun ni (We Speak of the Realms of the Blest)",
+    author: "Elizabeth King Mills (1805–1829)",
+    year: "1829",
+    scriptureReference: "1 Corinthians 2:9 — \"Eye hath not seen, nor ear heard... the things which God hath prepared for them that love him.\"",
+    originStory:
+      "Composed in spring 1829 by 24-year-old English writer Elizabeth Mills just weeks before her death from tuberculosis—inspired while reading about heaven's beauty in Thomas Bridges' exposition of Psalm 119. Preserved in CMS 465, each stanza marvels at golden streets and white robes, sighing in joyful expectation: 'Y'o ti dun to lati de 'bẹ!' ('But what must it be to be there!').",
+    spiritualTakeaway:
+      "Whatever words or paintings try to describe heaven fall short of the glory awaiting those who love Jesus.",
+  },
+
+  // K&S 837 (id: 885): Jesu fẹ mi, mo mọ bẹ (Jesus Loves Me! This I Know)
+  885: {
+    hymnId: 885,
+    hymnNumber: "K&S 837",
+    category: "general_classic",
+    title: "Jesu fẹ mi, mo mọ bẹ (Jesus Loves Me! This I Know)",
+    author: "Anna Bartlett Warner (1827–1915) & William B. Bradbury (1860)",
+    year: "1860",
+    scriptureReference: "1 John 4:19 — \"We love him, because he first loved us.\"",
+    originStory:
+      "Penned in 1860 by Anna Bartlett Warner inside her sister Susan's bestselling novel 'Say and Seal' to comfort a dying child, and set to its timeless pentatonic melody by William B. Bradbury in 1862. Translated across hundreds of languages worldwide (CMS 463 / SS&S 38), its childlike confession—'For the Bible tells me so'—is treasured by scholars and children alike.",
+    spiritualTakeaway:
+      "The deepest theological truth in the entire universe fits inside five simple words: 'Jesus loves me, this I know!'",
+  },
+
+  // K&S 838 (id: 886): Jesu Onirẹlẹ (Jesus, Meek and Gentle)
+  886: {
+    hymnId: 886,
+    hymnNumber: "K&S 838",
+    category: "general_classic",
+    title: "Jesu Onirẹlẹ (Jesus, Meek and Gentle)",
+    author: "George Rundle Prynne (1818–1903)",
+    year: "1856",
+    scriptureReference: "Matthew 11:29 — \"Take my yoke upon you, and learn of me; for I am meek and lowly in heart.\"",
+    originStory:
+      "Composed in 1856 by English Anglo-Catholic priest George Rundle Prynne of St. Peter's, Plymouth ('Hymnal'). Written especially for children and young communicants (CMS 545), its gentle trochaic verses ask the meek and loving Saviour to pardon sin, smash hidden idols in the heart, and lead us through life's stormy waves home.",
+    spiritualTakeaway:
+      "Christ's gentleness never excuses sin, yet tenderly frees our hearts from every idol so we may walk safely home.",
   },
 
   // K&S 840 (id: 888): O dun mọ mi pe Baba wa Ọrun (I Am So Glad That Our Father in Heav'n)
@@ -4891,6 +6934,21 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Rev. Sabine Baring-Gould composed this tender evening hymn for the children of his parish school at Horbury Bridge in Yorkshire. With gentle pastoral imagery of twilight, birds returning to their nests, and heavenly angels standing watch through the shadows of the night, it has become one of the most beloved bedtime prayers in the world.",
     spiritualTakeaway:
       "God never slumbers; when darkness falls, His angel watchers surround our beds in sweet, undisturbed peace.",
+  },
+
+  // K&S 847 (id: 895): Awọn mimọ, lala pari (The Saints of God! Their Conflict Past)
+  895: {
+    hymnId: 895,
+    hymnNumber: "K&S 847",
+    category: "general_classic",
+    title: "Awọn mimọ, lala pari (The Saints of God! Their Conflict Past)",
+    author: "Archbishop William Dalrymple Maclagan (1826–1910)",
+    year: "1869",
+    scriptureReference: "Revelation 14:13 — \"Blessed are the dead which die in the Lord... that they may rest from their labours.\"",
+    originStory:
+      "Written in 1869 by William Dalrymple Maclagan (former British Army officer in India who later became Archbishop of York) for All Saints' Day and memorial worship (CMS 478). Depicting departed believers casting down shield and sword at Jesus' feet and anchored safely beyond stormy seas, it concludes with serene assurance: 'At Jesus' feet how safe their rest!'",
+    spiritualTakeaway:
+      "Every battle of this earthly pilgrimage ends in victory for the faithful; at the feet of Jesus, rest is complete and eternal.",
   },
 
   // K&S 865 (id: 913): Mo n tẹsiwaju lọna na (I'm Pressing on the Upward Way - Higher Ground)
@@ -5178,6 +7236,186 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Girding our loins spiritually means keeping our minds sober, our lives holy, and our hearts prepared for active service.",
   },
 
+  // Isoji 19 (id: 932): Gbogbo Isẹ Oluwa, f'ibukun f'Oluwa (Seraphic Benedicite Revival Chant)
+  932: {
+    hymnId: 932,
+    hymnNumber: "Isoji 19",
+    category: "cs_heritage",
+    title: "Gbogbo Isẹ Oluwa, f'ibukun f'Oluwa (Seraphic Benedicite Revival Chant)",
+    author: "Ancient Canticle / Early Seraphic Revival Adaptation",
+    year: "c. 1930",
+    scriptureReference: "Psalm 148:1–3 — \"Praise ye the LORD from the heavens: praise him in the heights.\"",
+    originStory:
+      "A lively Yoruba revival adaptation of the ancient Christian canticle 'Benedicite, Omnia Opera Domini' (Song of the Three Holy Children). After calling sun, moon, hills, and earth to bless the Lord, stanza 2 distinctively summons 'Ẹyin Ẹgbẹ Kérúbù' and 'Ẹyin Séráfù', while stanza 3 unites the Council ('Igbimọ') and Elders ('Alagba') in unbroken praise.",
+    spiritualTakeaway:
+      "All creation and every rank within the church exist to join together in magnifying the Creator forever.",
+  },
+
+  // Isoji 20 (id: 933): Ẹ fo s'oke fun Baba (Leap for Joy unto the Holy Trinity)
+  933: {
+    hymnId: 933,
+    hymnNumber: "Isoji 20",
+    category: "cs_heritage",
+    title: "Ẹ fo s'oke fun Baba (Leap for Joy unto the Holy Trinity)",
+    author: "Early Seraphic Revival Band",
+    year: "c. 1930",
+    scriptureReference: "Psalm 47:1 / Luke 6:23 — \"Rejoice ye in that day, and leap for joy.\"",
+    originStory:
+      "An exuberant indigenous Yoruba revival chorus (*Ìdárayá Ẹ̀mí*) celebrating physical and spiritual expressiveness in Aladura worship. The song sequentially instructs worshippers to leap for joy, clap their hands, prostrate ('dọbalẹ'), and sing loudly to Father, Son, and Holy Spirit—embodying holistic African Christian praise.",
+    spiritualTakeaway:
+      "Worship of the Triune God engages the entire being—body, voice, and spirit—in unrestrained holy joy.",
+  },
+
+  // Isoji 21 (id: 934): Abọ re o Jesu (Welcome Home from Evangelistic Mission)
+  934: {
+    hymnId: 934,
+    hymnNumber: "Isoji 21",
+    category: "cs_heritage",
+    title: "Abọ re o Jesu (Welcome Home from Evangelistic Mission)",
+    author: "Early Aladura Evangelists",
+    year: "c. 1929",
+    scriptureReference: "Luke 10:17 — \"And the seventy returned again with joy, saying, Lord, even the devils are subject unto us through thy name.\"",
+    originStory:
+      "A brief, joyous processional chorus traditionally sung by praying bands returning to the sanctuary after street preaching or rural evangelism ('A jisẹ t'O ran wa'). Just as Jesus welcomed back the seventy disciples, the chorus greets the Saviour upon the safe completion of a gospel errand.",
+    spiritualTakeaway:
+      "Every act of gospel service begins with Christ's sending and ends by returning in gratitude to report to Him.",
+  },
+
+  // Isoji 22 (id: 935): Igi Eleso jingbinni (Fruitful Tree of Covenant Grace)
+  935: {
+    hymnId: 935,
+    hymnNumber: "Isoji 22",
+    category: "cs_heritage",
+    title: "Igi Eleso jingbinni (Fruitful Tree of Covenant Grace)",
+    author: "Early Seraphic Revivalists",
+    year: "c. 1930",
+    scriptureReference: "Psalm 1:3 — \"And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season.\"",
+    originStory:
+      "Employing vivid Yoruba agrarian imagery ('Igi eleso jingbinni' — a tree weighed down heavily with abundant fruit), this indigenous revival chorus proclaims that the fellowship of Cherubim and Seraphim flourishes like a well-watered fruit tree, bringing honor and spiritual blessing to all who abide in it.",
+    spiritualTakeaway:
+      "A church rooted beside the river of the Spirit naturally bears abundant, visible fruit for God's glory.",
+  },
+
+  // Isoji 23 (id: 936): Ma b'Oluwa sowo pọ (Trading Wisely with the Master)
+  936: {
+    hymnId: 936,
+    hymnNumber: "Isoji 23",
+    category: "cs_heritage",
+    title: "Ma b'Oluwa sowo pọ (Trading Wisely with the Master)",
+    author: "Early Aladura Evangelistic Band",
+    year: "c. 1930",
+    scriptureReference: "Luke 19:13 — \"Occupy till I come.\"",
+    originStory:
+      "Inspired by Jesus' Parable of the Talents and Minas, this Yoruba revival song translates spiritual stewardship into familiar market-trading imagery ('Ma b'Oluwa sowo pọ, N ko ni padanu'). It assures believers that whoever invests their time, substance, and labor in partnership with Jesus will never suffer ultimate loss.",
+    spiritualTakeaway:
+      "Nothing invested in the service of Christ is ever wasted; trading faithfully with the Master brings eternal reward.",
+  },
+
+  // Isoji 24 (id: 937): Michaeli ba wa l'esu lọ (Archangelic Spiritual Warfare Chorus)
+  937: {
+    hymnId: 937,
+    hymnNumber: "Isoji 24",
+    category: "cs_heritage",
+    title: "Michaeli ba wa l'esu lọ (Archangelic Spiritual Warfare Chorus)",
+    author: "Early Cherubim & Seraphim Prayer Band",
+    year: "c. 1928",
+    scriptureReference: "Hebrews 1:14 — \"Are they not all ministering spirits, sent forth to minister for them who shall be heirs of salvation?\"",
+    originStory:
+      "A signature early Seraphic spiritual warfare chorus reflecting Aladura angelology—invoking divine victory as Captain Michael drives away demonic powers while acknowledging the angelic ministry of Gabriel, Raphael, and Uriel in answer to the prayers of the saints.",
+    spiritualTakeaway:
+      "The God of hosts commands heavenly armies on behalf of His praying people; believers never stand alone against spiritual darkness.",
+  },
+
+  // Isoji 25 (id: 938): Séráfù yoo ma dun (Covenant Joy and Fruitfulness)
+  938: {
+    hymnId: 938,
+    hymnNumber: "Isoji 25",
+    category: "cs_heritage",
+    title: "Séráfù yoo ma dun (Covenant Joy and Fruitfulness)",
+    author: "Early Seraphic Revival Witnesses",
+    year: "c. 1930",
+    scriptureReference: "Psalm 126:5–6 — \"They that sow in tears shall reap in joy.\"",
+    originStory:
+      "Sung during joyous revival celebrations and naming ceremonies in early Seraphic assemblies. Countering cultural fears of barrenness and poverty, it proclaims covenant blessings over members—promising children to hold, garments of honor to wear, provision in abundance, and enduring joy within the fold.",
+    spiritualTakeaway:
+      "God cares tenderly for both the spiritual salvation and the daily household needs of His faithful children.",
+  },
+
+  // Isoji 26 (id: 939): Irẹwẹsi jade lọkan mi (Cast Out Discouragement, My Soul)
+  939: {
+    hymnId: 939,
+    hymnNumber: "Isoji 26",
+    category: "cs_heritage",
+    title: "Irẹwẹsi jade lọkan mi (Cast Out Discouragement, My Soul)",
+    author: "Early Aladura Revivalists",
+    year: "c. 1930",
+    scriptureReference: "Psalm 42:11 — \"Why art thou cast down, O my soul? and why art thou disquieted within me?\"",
+    originStory:
+      "A sharp, energetic spiritual declaration sung when weariness or heavy sorrow threatens to overwhelm a worship meeting. Commanding discouragement ('Irẹwẹsi') to depart from the heart, it rallies the believer's spirit back to victorious faith.",
+    spiritualTakeaway:
+      "Do not remain passive when heaviness strikes; speak the Word of faith to your own soul and reject spiritual despondency.",
+  },
+
+  // Isoji 27 (id: 940): Baba n gbe'nu mi (Indwelling of the Triune God)
+  940: {
+    hymnId: 940,
+    hymnNumber: "Isoji 27",
+    category: "cs_heritage",
+    title: "Baba n gbe'nu mi (Indwelling of the Triune God)",
+    author: "Early Seraphic Spiritual Revival",
+    year: "c. 1929",
+    scriptureReference: "John 14:23 — \"We will come unto him, and make our abode with him.\"",
+    originStory:
+      "A rhythmic charismatic prayer chant proclaiming the indwelling presence of the Father, Son, and descended Holy Spirit ('Baba n gbe'nu mi, Ọmọ n gbe'nu mi, Ẹmi Mimọ ti sọkalẹ'). It transitions immediately into urgent petitions to quench the fire of sin and Satan, uplift the weak, and grant victory.",
+    spiritualTakeaway:
+      "The indwelling Trinity empowers the believer to overcome temptation, poverty of spirit, and every adversary.",
+  },
+
+  // Isoji 28 (id: 941): Ki l'Orukọ Rẹ, Iyanu (His Name Is Wonderful)
+  941: {
+    hymnId: 941,
+    hymnNumber: "Isoji 28",
+    category: "cs_heritage",
+    title: "Ki l'Orukọ Rẹ, Iyanu (His Name Is Wonderful)",
+    author: "Early Yoruba Aladura Revivalists",
+    year: "c. 1930",
+    scriptureReference: "Isaiah 9:6 — \"And his name shall be called Wonderful, Counsellor, The mighty God.\"",
+    originStory:
+      "A classic call-and-response Yoruba revival litany celebrating the miracle-working power of Jesus Christ—answering 'Wonderful, Wonderful!' ('Iyanu, Iyanu') as each line recounts how He opens blind eyes, raises the dead, heals the lame and sick, provides for the needy, and shows mercy to the barren.",
+    spiritualTakeaway:
+      "The same Jesus who walked Galilee opening blind eyes and raising the dead remains 'Wonderful' in power today.",
+  },
+
+  // Isoji 29 (id: 942): Ti Oluwa nilẹ ati ẹkun rẹ (Psalm 24 Revival Recitation)
+  942: {
+    hymnId: 942,
+    hymnNumber: "Isoji 29",
+    category: "cs_heritage",
+    title: "Ti Oluwa nilẹ ati ẹkun rẹ (Psalm 24 Revival Recitation)",
+    author: "King David / Seraphic Revival Liturgy",
+    year: "c. 1000 B.C. / c. 1930",
+    scriptureReference: "Psalm 24:1, 3–4 — \"Who shall ascend into the hill of the LORD? He that hath clean hands, and a pure heart.\"",
+    originStory:
+      "Placed in the *Orin Ìsọjí* section for chanted recitation during open-air revivals and sanctuary consecrations. Recalling Psalm 24's triumphant vision of the earth belonging wholly to the Lord, it warns revival seekers that ascending God's holy hill requires clean hands and an undivided, pure heart.",
+    spiritualTakeaway:
+      "Spiritual revival demands ethical integrity—clean hands in conduct and a pure heart free from falsehood.",
+  },
+
+  // Isoji 30 (id: 943): Ẹ f'ọpẹ f'iyin fun Oluwa (Psalm 136: His Mercy Endureth Forever)
+  943: {
+    hymnId: 943,
+    hymnNumber: "Isoji 30",
+    category: "cs_heritage",
+    title: "Ẹ f'ọpẹ f'iyin fun Oluwa (Psalm 136: His Mercy Endureth Forever)",
+    author: "Hebrew Liturgical Tradition / Yoruba Revival Adaptation",
+    year: "c. 500 B.C. / c. 1930",
+    scriptureReference: "Psalm 136:1 — \"O give thanks unto the LORD; for he is good: for his mercy endureth for ever.\"",
+    originStory:
+      "A joyous Yoruba metrical paraphrase of Psalm 136 (the Great Hallel), designed for antiphonal revival singing where every proclamation of God's creative wisdom and redemptive power is answered by the refrain: 'Anu Rẹ duro lailai' ('For His mercy endureth forever').",
+    spiritualTakeaway:
+      "Though seasons and trials change, the steadfast covenant mercy of the Creator endures eternally.",
+  },
+
   // Isoji 31 (id: 944): YIN Ọlọrun, ibu ọrẹ (Praise God from Whom All Blessings Flow - The Common Doxology)
   944: {
     hymnId: 944,
@@ -5191,6 +7429,276 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Bishop Thomas Ken composed this four-line doxology as the concluding stanza for his Morning, Evening, and Midnight hymns for the students of Winchester College in England. Set to the Old 100th tune, it has become the most widely sung verse of praise in the history of the Christian Church, sung across every denomination to conclude worship in heavenly adoration.",
     spiritualTakeaway:
       "All blessings in heaven and earth flow from the triune God; giving Him our heartfelt praise is the highest purpose of human life.",
+  },
+
+  // Isoji 32 (id: 945): Fun Baba, Ọmọ, at'Ẹmi (Short Meter Doxology — Gloria Patri)
+  945: {
+    hymnId: 945,
+    hymnNumber: "Isoji 32",
+    category: "general_classic",
+    title: "Fun Baba, Ọmọ, at'Ẹmi (Short Meter Doxology — Gloria Patri)",
+    author: "Early Christian Liturgy / CMS Yoruba Doxology",
+    year: "4th Century / 19th Century",
+    scriptureReference: "Romans 11:36 — \"To whom be glory for ever. Amen.\"",
+    originStory:
+      "The classic Short Meter Yoruba rendering of the ancient 'Gloria Patri' ('Glory be to the Father, and to the Son, and to the Holy Ghost, as it was in the beginning...'). Included in the closing doxologies of the C&S hymnal so congregations can seal Short Meter hymns with Trinitarian praise.",
+    spiritualTakeaway:
+      "Let every prayer and song end where heaven's liturgy never ends: giving eternal glory to the Father, Son, and Spirit.",
+  },
+
+  // Isoji 33 (id: 946): Ẹ mu ẹbọ iyin wa fun (Common Meter Offering of Praise Doxology)
+  946: {
+    hymnId: 946,
+    hymnNumber: "Isoji 33",
+    category: "general_classic",
+    title: "Ẹ mu ẹbọ iyin wa fun (Common Meter Offering of Praise Doxology)",
+    author: "CMS Yoruba Liturgical Translators",
+    year: "19th Century",
+    scriptureReference: "Hebrews 13:15 — \"By him therefore let us offer the sacrifice of praise to God continually.\"",
+    originStory:
+      "A Yoruba metrical doxology uniting a humble acknowledgment of human limitation ('Ko to rara fun Ọba wa') with the timeless confession of the Gloria Patri ('Bi t'igbani, bẹ nisinyi, Bẹni titi lai'). Sung at the conclusion of Common Meter (8.6.8.6) hymns.",
+    spiritualTakeaway:
+      "Though human praise can never equal God's majesty, He delights in the sincere sacrifice of thankful lips.",
+  },
+
+  // Isoji 34 (id: 947): Si Baba, at'Ọmọ, at'Ẹmi ibukun (Short Meter Trinitarian Gloria)
+  947: {
+    hymnId: 947,
+    hymnNumber: "Isoji 34",
+    category: "general_classic",
+    title: "Si Baba, at'Ọmọ, at'Ẹmi ibukun (Short Meter Trinitarian Gloria)",
+    author: "CMS & Wesleyan Yoruba Liturgical Tradition",
+    year: "19th Century",
+    scriptureReference: "Jude 1:25 — \"To the only wise God our Saviour, be glory and majesty.\"",
+    originStory:
+      "A concise four-line Yoruba doxology ('To Father, Son, and Blessed Spirit, to the Triune One alone we sing eternal praise'), preserved in the hymnbook's doxology appendix for closing 6.6.8.6 / Short Meter hymns in worship services.",
+    spiritualTakeaway:
+      "Three distinct Persons in one eternal Godhead receive unified, endless adoration from the church.",
+  },
+
+  // Isoji 35 (id: 948): Iyin bi t'igbani (Double Short Meter Doxology)
+  948: {
+    hymnId: 948,
+    hymnNumber: "Isoji 35",
+    category: "general_classic",
+    title: "Iyin bi t'igbani (Double Short Meter Doxology)",
+    author: "CMS Yoruba Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "Psalm 106:48 — \"Blessed be the LORD God of Israel from everlasting to everlasting.\"",
+    originStory:
+      "An eight-line Yoruba metrical doxology ('Praise as of old, praise as of now, eternal endless praise...') aligning earthly believers with the heavenly hosts and all the saints in glorifying Father, Son, and Holy Spirit forever.",
+    spiritualTakeaway:
+      "Our praise today bridges yesterday's faithful witnesses and tomorrow's eternal Kingdom.",
+  },
+
+  // Isoji 36 (id: 949): Iyin at'ẹyẹ ailopin (Six-Line 8s Doxology)
+  949: {
+    hymnId: 949,
+    hymnNumber: "Isoji 36",
+    category: "general_classic",
+    title: "Iyin at'ẹyẹ ailopin (Six-Line 8s Doxology)",
+    author: "CMS Yoruba Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "2 Corinthians 13:14 — \"The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost.\"",
+    originStory:
+      "A majestic six-line Trinitarian doxology structured around the redemptive work of each divine Person: endless honor to the Almighty Father, glory to the Son who died for redemption, and equal praise to the Eternal Comforter.",
+    spiritualTakeaway:
+      "Salvation is the unified work of the Father who planned it, the Son who purchased it, and the Comforter who applies it.",
+  },
+
+  // Isoji 37 (id: 950): Yin Ọlọrun ni ogo (Praise God in His Glory — Doxology)
+  950: {
+    hymnId: 950,
+    hymnNumber: "Isoji 37",
+    category: "general_classic",
+    title: "Yin Ọlọrun ni ogo (Praise God in His Glory — Doxology)",
+    author: "Yoruba Hymnal Liturgical Tradition",
+    year: "19th Century",
+    scriptureReference: "Psalm 150:6 — \"Let every thing that hath breath praise the LORD.\"",
+    originStory:
+      "A brief, radiant four-line doxology inviting every creature beneath the heavens and all the hosts of heaven above to praise Father, Son, and Spirit in His glory.",
+    spiritualTakeaway:
+      "Earthly congregations and celestial hosts unite whenever God is glorified in true worship.",
+  },
+
+  // Isoji 38 (id: 951): Baba, Ọmọ, at' Ẹmi, Ọlọrun Mẹtalọkan (Will Be Done on Earth Doxology)
+  951: {
+    hymnId: 951,
+    hymnNumber: "Isoji 38",
+    category: "general_classic",
+    title: "Baba, Ọmọ, at' Ẹmi, Ọlọrun Mẹtalọkan (Will Be Done on Earth Doxology)",
+    author: "Yoruba CMS / Wesleyan Doxology Tradition",
+    year: "19th Century",
+    scriptureReference: "Matthew 6:10 — \"Thy will be done in earth, as it is in heaven.\"",
+    originStory:
+      "Blending the Lord's Prayer with Trinitarian praise, this six-line doxology prays that the Triune God would empower believers to do His will on earth just as the heavenly hosts obey in heaven, calling all creation to praise the King of heaven and earth.",
+    spiritualTakeaway:
+      "True praise moves beyond words into obedience—seeking God's will on earth just as it is performed in heaven.",
+  },
+
+  // Isoji 39 (id: 952): Baba, Orisun 'mọlẹ (Thrice-Holy Trinitarian Doxology)
+  952: {
+    hymnId: 952,
+    hymnNumber: "Isoji 39",
+    category: "general_classic",
+    title: "Baba, Orisun 'mọlẹ (Thrice-Holy Trinitarian Doxology)",
+    author: "Yoruba Liturgical Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "Revelation 4:8 — \"Holy, holy, holy, Lord God Almighty.\"",
+    originStory:
+      "An elevated 7s metrical doxology addressing the Father as Fountain of Light, the Son as Emmanuel who descended to dwell with humanity, and the Spirit as Heavenly Dove and Beloved Comforter, culminating in the angelic Sanctus: 'Mimọ, Mimọ, Mimọ lai!'",
+    spiritualTakeaway:
+      "Light, incarnation, and spiritual consolation flow together from the Holy, Holy, Holy God.",
+  },
+
+  // Isoji 40 (id: 953): Baba, Ọmọ, Ẹmi Mimọ (7s Quatrain Doxology)
+  953: {
+    hymnId: 953,
+    hymnNumber: "Isoji 40",
+    category: "general_classic",
+    title: "Baba, Ọmọ, Ẹmi Mimọ (7s Quatrain Doxology)",
+    author: "Yoruba Hymnal Liturgical Tradition",
+    year: "19th Century",
+    scriptureReference: "Ephesians 3:21 — \"Unto him be glory in the church by Christ Jesus throughout all ages, world without end.\"",
+    originStory:
+      "A succinct four-line Yoruba doxology ('Father, Son, Holy Spirit, Triune God; praise and honor unto Thee forever, world without end'), used in C&S and mission churches to close 7s/8.7s meter hymns.",
+    spiritualTakeaway:
+      "Worship of the Triune God stretches beyond the boundaries of time into a world without end.",
+  },
+
+  // Isoji 41 (id: 954): Yin Baba t'O gunwa lọrun! (Hallelujah Doxology)
+  954: {
+    hymnId: 954,
+    hymnNumber: "Isoji 41",
+    category: "general_classic",
+    title: "Yin Baba t'O gunwa lọrun! (Hallelujah Doxology)",
+    author: "Yoruba Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "Revelation 19:1 — \"Alleluia; Salvation, and glory, and honour, and power, unto the Lord our God.\"",
+    originStory:
+      "A soaring six-line doxology exalting the Father enthroned in heaven, the Eternal Son, and the Spirit freely given, closing with a resounding 'Halleluyah!' echoing through eternity.",
+    spiritualTakeaway:
+      "Rejoice that the Holy Spirit has been freely poured out upon believers through the Son to glorify the Father.",
+  },
+
+  // Isoji 42 (id: 955): Iyin at'ogo gbogbo fun Baba (Immutability Doxology)
+  955: {
+    hymnId: 955,
+    hymnNumber: "Isoji 42",
+    category: "general_classic",
+    title: "Iyin at'ogo gbogbo fun Baba (Immutability Doxology)",
+    author: "Yoruba Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "Hebrews 13:8 — \"Jesus Christ the same yesterday, and to day, and for ever.\"",
+    originStory:
+      "Set in 10s meter, this stately doxology combines eternal Trinitarian worship with the comforting biblical affirmation that God remains 'the same yesterday, today, and forever' ('Bakan na lana, loni, ati lai').",
+    spiritualTakeaway:
+      "In a shifting world, our eternal God never changes His faithfulness, character, or love.",
+  },
+
+  // Isoji 43 (id: 956): Baba, Ologo lailai (God of Our Salvation Doxology)
+  956: {
+    hymnId: 956,
+    hymnNumber: "Isoji 43",
+    category: "general_classic",
+    title: "Baba, Ologo lailai (God of Our Salvation Doxology)",
+    author: "Yoruba Hymnal Tradition",
+    year: "19th Century",
+    scriptureReference: "Psalm 68:19–20 — \"He that is our God is the God of salvation.\"",
+    originStory:
+      "An eight-line doxology praising the Glorious Father, Eternal Son, and All-Conquering Spirit—celebrating the Holy Trinity as the 'God of our salvation' adored alike by earth and heaven.",
+    spiritualTakeaway:
+      "Earthly trials cannot overcome those sheltered by the all-conquering Spirit of the God of salvation.",
+  },
+
+  // Isoji 44 (id: 957): Ẹ f'iyin fun Baba (6.6.4.6.6.6.4 Trinitarian Doxology)
+  957: {
+    hymnId: 957,
+    hymnNumber: "Isoji 44",
+    category: "general_classic",
+    title: "Ẹ f'iyin fun Baba (6.6.4.6.6.6.4 Trinitarian Doxology)",
+    author: "Yoruba Hymnal Tradition (tune: Moscow / Italian Hymn)",
+    year: "19th Century",
+    scriptureReference: "1 Chronicles 29:11 — \"Thine, O LORD, is the greatness, and the power, and the glory.\"",
+    originStory:
+      "Crafted in the distinctive 6.6.4.6.6.6.4 meter of 'Moscow' ('Come, Thou Almighty King'), this Yoruba doxology sums up the eternal continuity of Trinitarian glory: as He ever has been, so shall He ever be, honored on earth and in heaven.",
+    spiritualTakeaway:
+      "Because God's glory is unchanging across all ages, every generation owes Him fresh, joyful praise.",
+  },
+
+  // Isoji 45 (id: 958): Ogo, ọla, iyin, ipa (Worthy Is the Lamb Doxology)
+  958: {
+    hymnId: 958,
+    hymnNumber: "Isoji 45",
+    category: "general_classic",
+    title: "Ogo, ọla, iyin, ipa (Worthy Is the Lamb Doxology)",
+    author: "Scriptural Doxology (Revelation 5:12–13) / Yoruba Revival Tradition",
+    year: "c. 95 A.D. / c. 1930",
+    scriptureReference: "Revelation 5:12 — \"Worthy is the Lamb that was slain to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing.\"",
+    originStory:
+      "Inspired directly by the heavenly throneroom doxology of Revelation 5, this short revival chorus ascribes glory, honor, praise, and power forever to the Lamb—proclaiming Jesus Christ as our Redeemer with a joyful 'Halleluya, yin Oluwa!'",
+    spiritualTakeaway:
+      "Jesus Christ, the slain and risen Lamb, stands at the center of heaven's everlasting worship.",
+  },
+
+  // Isoji 46 (id: 959): Emi gbagbọ, em'o gbagbọ (I Do Believe, I Will Believe)
+  959: {
+    hymnId: 959,
+    hymnNumber: "Isoji 46",
+    category: "general_classic",
+    title: "Emi gbagbọ, em'o gbagbọ (I Do Believe, I Will Believe)",
+    author: "19th-Century Camp-Meeting Chorus (associated with Ralph E. Hudson)",
+    year: "c. 1885",
+    scriptureReference: "Galatians 2:20 — \"The Son of God, who loved me, and gave himself for me.\"",
+    originStory:
+      "The classic English revival refrain ('I do believe, I will believe, That Jesus died for me; And through His blood, His precious blood, I shall from sin be free') popularized during 19th-century camp meetings and often sung alongside Isaac Watts' 'Alas! and Did My Saviour Bleed' (associated with Ralph E. Hudson's revival era). Preserved in Yoruba as a foundational altar-call confession.",
+    spiritualTakeaway:
+      "Salvation becomes personal the moment faith says with quiet certainty: 'Jesus shed His blood on the cross for me.'",
+  },
+
+  // Isoji 47 (id: 960): Baba, a f'ara wa s'isọ Rẹ l'alẹ yi (Evening Revival Dismissal)
+  960: {
+    hymnId: 960,
+    hymnNumber: "Isoji 47",
+    category: "cs_heritage",
+    title: "Baba, a f'ara wa s'isọ Rẹ l'alẹ yi (Evening Revival Dismissal)",
+    author: "Early Yoruba Mission & Aladura Evening Liturgy",
+    year: "c. 1925",
+    scriptureReference: "Psalm 4:8 — \"I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.\"",
+    originStory:
+      "A gentle, trusting evening dismissal chorus sung at the close of night vigils and evening revival services. The congregation places their bodies and souls under the Father's watchful guardianship until daybreak ('Tit' ilẹ o fi mọ').",
+    spiritualTakeaway:
+      "End every day by entrusting your household and rest into the sleepless protection of your Heavenly Father.",
+  },
+
+  // Isoji 48 (id: 961): Jesu Olore O Olore (Gratitude Dance & Joyful Thanksgiving Chorus)
+  961: {
+    hymnId: 961,
+    hymnNumber: "Isoji 48",
+    category: "cs_heritage",
+    title: "Jesu Olore O Olore (Gratitude Dance & Joyful Thanksgiving Chorus)",
+    author: "Early Cherubim & Seraphim Revival Tradition",
+    year: "c. 1930",
+    scriptureReference: "Psalm 150:4 — \"Praise him with the timbrel and dance.\"",
+    originStory:
+      "One of the most jubilant indigenous Yoruba thanksgiving choruses in Aladura worship. Recalling God's unforgettable goodness ('Ore to semi n ó ni gbagbe'), worshippers vow to repay His kindness with joyful dancing, radiant smiles, clapping hands, and leaping before the Lord.",
+    spiritualTakeaway:
+      "True gratitude for God's unmerited kindness overflows naturally into radiant joy and uninhibited thanksgiving.",
+  },
+
+  // Isoji 49 (id: 962): Jerusalemu ibi ayọ (The Revival Song of Celestial Jerusalem)
+  962: {
+    hymnId: 962,
+    hymnNumber: "Isoji 49",
+    category: "cs_heritage",
+    title: "Jerusalemu ibi ayọ (The Revival Song of Celestial Jerusalem)",
+    author: "Early Seraphic Revival Evangelists",
+    year: "c. 1930",
+    scriptureReference: "Revelation 21:2 — \"And I John saw the holy city, new Jerusalem, coming down from God out of heaven.\"",
+    originStory:
+      "Concluding the entire *Orin Ìsọjí* collection, this soaring revival chorus paints the New Jerusalem surrounded by flying angels, seraphim, and cherubim—then turns in urgent evangelism to invite sinners, traditional worshippers, and idolaters ('Keferi ẹ wa, Abọgi ẹ wa') to come to Jesus where dark spiritual powers have no dominion.",
+    spiritualTakeaway:
+      "Every vision of heaven's glory fuels urgent evangelism on earth, inviting every soul out of darkness into Christ's freedom.",
   },
 
   // Saamu 24 (id: 963): Saamu 24: Ti Olúwa ni ilẹ ati ẹkun rẹ (The Earth Is the LORD's: Royal Entry Psalm)
@@ -5208,6 +7716,51 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "When the King of Glory enters a life or a church, every entrenched obstacle and demonic fortress must surrender.",
   },
 
+  // Saamu 32 (id: 964): Saamu 32: Ibukun ni fun ẹni ti a dari irekọja rẹ ji (Psalm 32)
+  964: {
+    hymnId: 964,
+    hymnNumber: "Saamu 32",
+    category: "general_classic",
+    title: "Saamu 32: Ibukun ni fun ẹni ti a dari irekọja rẹ ji (Psalm 32)",
+    author: "King David of Israel",
+    year: "c. 1000 B.C.",
+    scriptureReference: "Psalm 32:1–2 — \"Blessed is he whose transgression is forgiven, whose sin is covered.\"",
+    originStory:
+      "One of the seven classic Penitential Psalms (Maschil of David), cited prominently by St. Paul in Romans 4:6–8 to illustrate justification by grace. David testifies that when he kept silent about his sin, his bones waxed old; only when he confessed his transgression before the Lord did God forgive the iniquity and surround him with songs of deliverance.",
+    spiritualTakeaway:
+      "True spiritual relief comes not from hiding failure, but from honest confession before a merciful God who surrounds the penitent with grace.",
+  },
+
+  // Saamu 51 (id: 965): Saamu 51: Ọlọrun, saanu fun mi (Psalm 51 — Miserere Mei)
+  965: {
+    hymnId: 965,
+    hymnNumber: "Saamu 51",
+    category: "general_classic",
+    title: "Saamu 51: Ọlọrun, saanu fun mi (Psalm 51 — Miserere Mei)",
+    author: "King David of Israel",
+    year: "c. 990 B.C.",
+    scriptureReference: "Psalm 51:10 — \"Create in me a clean heart, O God; and renew a right spirit within me.\"",
+    originStory:
+      "Known across Christian history as the 'Miserere Mei', David's profound psalm of contrition composed after the prophet Nathan confronted him. Recited solemnly in Cherubim & Seraphim penitential, Lenten, and consecration prayers, it teaches that the sacrifices of God are a broken spirit and a contrite heart, pleading for inner cleansing with hyssop and renewal by the Holy Spirit.",
+    spiritualTakeaway:
+      "God does not despise a broken and contrite heart; genuine repentance asks not merely for escape from penalty, but for inner purity.",
+  },
+
+  // Saamu 84 (id: 966): Saamu 84: Ago rẹ wonni ti ni ẹwa pupọ (Psalm 84)
+  966: {
+    hymnId: 966,
+    hymnNumber: "Saamu 84",
+    category: "general_classic",
+    title: "Saamu 84: Ago rẹ wonni ti ni ẹwa pupọ (Psalm 84)",
+    author: "Sons of Korah (Hebrew Temple Levites)",
+    year: "c. 1000–500 B.C.",
+    scriptureReference: "Psalm 84:10 — \"For a day in thy courts is better than a thousand.\"",
+    originStory:
+      "Composed by the Levitical temple choir of the Sons of Korah, Psalm 84 expresses intense spiritual longing for the house of God, envying even the sparrow and swallow that build nests beside the altar. Treasured in C&S sanctuary devotion, it declares that pilgrims passing through dry valleys (Baca) turn them into springs of blessing, going from strength to strength until each appears before God in Zion.",
+    spiritualTakeaway:
+      "Even one day in heartfelt fellowship with God outweighs a thousand elsewhere; He gives grace, glory, and strength to every faithful pilgrim.",
+  },
+
   // Saamu 99 (id: 967): Saamu 99: Olúwa, jọba; jẹ ki awọn eniyan wariri (The LORD Reigneth: Seraphic Throneroom Psalm)
   967: {
     hymnId: 967,
@@ -5223,6 +7776,66 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "Our God is transcendent in holiness and undisputed in sovereign power; true worship approaches Him with trembling reverence.",
   },
 
+  // Saamu 116 (id: 968): Saamu 116: Emi fẹ Olúwa nitori ti o gbọ ohun mi (Psalm 116)
+  968: {
+    hymnId: 968,
+    hymnNumber: "Saamu 116",
+    category: "general_classic",
+    title: "Saamu 116: Emi fẹ Olúwa nitori ti o gbọ ohun mi (Psalm 116)",
+    author: "Hebrew Levitical Liturgy (Hallel)",
+    year: "c. 500 B.C.",
+    scriptureReference: "Psalm 116:12 — \"What shall I render unto the LORD for all his benefits toward me?\"",
+    originStory:
+      "Part of the traditional Jewish Egyptian Hallel (Psalms 113–118) chanted at Passover and likely sung by Jesus and His disciples after the Last Supper. Celebrated in Christian thanksgiving services, it answers personal deliverance from the snares of death with the immortal question: 'What shall I render unto the LORD?'—lifting the cup of salvation in public testimony.",
+    spiritualTakeaway:
+      "Answered prayer calls for public gratitude; pay your vows of faithfulness before the congregation of the Lord.",
+  },
+
+  // Saamu 128 (id: 969): Saamu 128: Ibukun ni fun gbogbo ẹni ti o bẹru Olúwa (Psalm 128)
+  969: {
+    hymnId: 969,
+    hymnNumber: "Saamu 128",
+    category: "general_classic",
+    title: "Saamu 128: Ibukun ni fun gbogbo ẹni ti o bẹru Olúwa (Psalm 128)",
+    author: "Hebrew Pilgrim Liturgy (Song of Ascents)",
+    year: "c. 500 B.C.",
+    scriptureReference: "Psalm 128:1 — \"Blessed is every one that feareth the LORD; that walketh in his ways.\"",
+    originStory:
+      "A Song of Degrees sung by pilgrims ascending to Jerusalem, celebrating the covenant blessings resting upon a godly household. Widely chanted at Christian weddings, baby namings, and family thanksgivings in the Cherubim & Seraphim Church, it promises fruitful labor, a thriving spouse like a fruitful vine, children like olive plants around the table, and peace upon Israel.",
+    spiritualTakeaway:
+      "Reverent awe of God and daily obedience are the true foundations of lasting domestic peace, joyful family life, and spiritual prosperity.",
+  },
+
+  // Saamu 130 (id: 970): Saamu 130: Lati inu ibu wa ni emi ke pe ọ (Psalm 130 — De Profundis)
+  970: {
+    hymnId: 970,
+    hymnNumber: "Saamu 130",
+    category: "general_classic",
+    title: "Saamu 130: Lati inu ibu wa ni emi ke pe ọ (Psalm 130 — De Profundis)",
+    author: "Hebrew Pilgrim Liturgy (Song of Ascents)",
+    year: "c. 500 B.C.",
+    scriptureReference: "Psalm 130:5 — \"I wait for the LORD, my soul doth wait, and in his word do I hope.\"",
+    originStory:
+      "Known historically as 'De Profundis' ('Out of the Depths'), one of the seven Penitential Psalms and a Song of Ascents. Cherished across Christian tradition—including inspiring Martin Luther and John Wesley's evangelical awakening—it acknowledges that none could stand if God marked iniquities, yet anchors the watching soul in His plenteous redemption.",
+    spiritualTakeaway:
+      "No valley is too deep for prayer to reach heaven; wait patiently upon the Lord, for with Him is abundant mercy and plenteous redemption.",
+  },
+
+  // Saamu 133 (id: 971): Saamu 133: Kiyesi, o ti dara o si ti dun to (Psalm 133)
+  971: {
+    hymnId: 971,
+    hymnNumber: "Saamu 133",
+    category: "general_classic",
+    title: "Saamu 133: Kiyesi, o ti dara o si ti dun to (Psalm 133)",
+    author: "King David of Israel",
+    year: "c. 1000 B.C.",
+    scriptureReference: "Psalm 133:1 — \"Behold, how good and how pleasant it is for brethren to dwell together in unity!\"",
+    originStory:
+      "David's brief, radiant Song of Ascents celebrating tribal and spiritual unity in Israel. Comparing fraternal harmony to the fragrant consecration oil poured upon Aaron's head and the refreshing dew descending upon Mount Hermon, it is read in C&S society meetings and peace assemblies as the foundation upon which the Lord commands His blessing of eternal life.",
+    spiritualTakeaway:
+      "Where believers lay aside division to walk in genuine unity, God Himself pours out refreshing grace and commands His blessing.",
+  },
+
   // Adura Oluwa (id: 972): Adura ti Oluwa kọ wa (The Lord's Prayer / Pater Noster)
   972: {
     hymnId: 972,
@@ -5236,6 +7849,126 @@ export const HYMN_STORIES: Record<number, HymnStory> = {
       "The divine model of prayer given directly by the Lord Jesus Christ to His disciples on the Mount of Beatitudes. In the Cherubim & Seraphim Church worldwide, this prayer is recited and chanted reverently at every liturgical gathering, service opening, and dismissal, uniting the saints on earth with the eternal order of heaven.",
     spiritualTakeaway:
       "True prayer balances reverent worship of the Father, surrender to His heavenly will, and childlike trust for daily bread and deliverance.",
+  },
+
+  // Igbagbo 1 (id: 973): Ìjẹ́wọ́ Ìgbàgbọ́ àwọn Àpọ́sítélì (The Apostles' Creed)
+  973: {
+    hymnId: 973,
+    hymnNumber: "Igbagbo 1",
+    category: "general_classic",
+    title: "Ìjẹ́wọ́ Ìgbàgbọ́ àwọn Àpọ́sítélì (The Apostles' Creed)",
+    author: "Early Christian Baptismal Tradition (Western Church)",
+    year: "c. 2nd–7th Century",
+    scriptureReference: "Jude 1:3 — \"Earnestly contend for the faith which was once delivered unto the saints.\"",
+    originStory:
+      "Growing out of the Old Roman Symbol used in 2nd-century baptismal confessions, the Apostles' Creed summarizes the core apostolic gospel taught since New Testament times. Recited congregationally in Yoruba ('Mo gba Ọlọrun Baba Olodumare gbọ...') during Cherubim & Seraphim worship services, it anchors the church firmly in orthodox Trinitarian Christianity.",
+    spiritualTakeaway:
+      "Our personal faith rests upon the historic, unchanging bedrock of apostolic truth concerning Father, Son, and Holy Spirit.",
+  },
+
+  // Igbagbo 2 (id: 974): Ìjẹ́wọ́ Ìgbàgbọ́ ti Nìkàíà (The Nicene Creed)
+  974: {
+    hymnId: 974,
+    hymnNumber: "Igbagbo 2",
+    category: "general_classic",
+    title: "Ìjẹ́wọ́ Ìgbàgbọ́ ti Nìkàíà (The Nicene Creed)",
+    author: "First Council of Nicaea (325) & Constantinople (381)",
+    year: "325 / 381 A.D.",
+    scriptureReference: "John 1:1, 14 — \"In the beginning was the Word, and the Word was with God, and the Word was God.\"",
+    originStory:
+      "Formulated at the First Ecumenical Council of Nicaea (325 AD) and completed at Constantinople (381 AD) to defend the full deity of Jesus Christ ('Ọlọrun lati inu Ọlọrun, Imọlẹ lati inu Imọlẹ') and the lordship of the Holy Spirit. Preserved faithfully in Yoruba liturgical worship, it unites believers worldwide in one universal Christian confession.",
+    spiritualTakeaway:
+      "Christ is not merely a prophet or creature, but true God from true God, who came down from heaven for our salvation.",
+  },
+
+  // Igbagbo 3 (id: 975): Kátíkísmù (Church Catechism of Christian Faith)
+  975: {
+    hymnId: 975,
+    hymnNumber: "Igbagbo 3",
+    category: "general_classic",
+    title: "Kátíkísmù (Church Catechism of Christian Faith)",
+    author: "Book of Common Prayer Tradition / Yoruba CMS Mission",
+    year: "1549 / 19th Century",
+    scriptureReference: "1 Peter 3:15 — \"Be ready always to give an answer to every man that asketh you a reason of the hope that is in you.\"",
+    originStory:
+      "Rooted in the historic English Catechism (1549/1604) and translated into Yoruba during the nineteenth-century Christian missions in Abeokuta and Lagos. Adopted into the Cherubim & Seraphim hymnal for instructing candidates in baptismal vows, the Apostles' Creed, the Ten Commandments, and the Lord's Prayer, it trains every member in clear doctrinal literacy.",
+    spiritualTakeaway:
+      "True spiritual maturity blends fervent prayer with sound biblical instruction, equipping every believer to understand and live the Christian covenant.",
+  },
+
+  // Igbagbo 4 (id: 976): Ìsìn Ìdàpọ̀ Mímọ́ & Òfin Mẹ́wàá (Order of Holy Communion & Decalogue)
+  976: {
+    hymnId: 976,
+    hymnNumber: "Igbagbo 4",
+    category: "general_classic",
+    title: "Ìsìn Ìdàpọ̀ Mímọ́ & Òfin Mẹ́wàá (Order of Holy Communion & Decalogue)",
+    author: "Liturgical Tradition (1662 BCP / Yoruba Ìwé Àdúrà Àjọ)",
+    year: "1662 / c. 1879",
+    scriptureReference: "Matthew 22:37–39 — \"Thou shalt love the Lord thy God with all thy heart... and thy neighbour as thyself.\"",
+    originStory:
+      "Opening the Order for the Administration of the Lord's Supper as preserved in the Yoruba Prayer Book and adapted for Cherubim & Seraphim church discipline. It features the ancient Collect for Purity ('Ọlọrun Olodumare, ẹni ti gbogbo ọkan wa sipaya fun') alongside Christ's summary of the Moral Law and the Ten Commandments, calling every communicant to inward holiness.",
+    spiritualTakeaway:
+      "Before approaching the Lord's Table, ask the Holy Spirit to cleanse the thoughts of your heart so you may perfectly love God and neighbor.",
+  },
+
+  // Igbagbo 5 (id: 977): Àdúrà fún gbogbo Ipò Ènìyàn (Liturgical Prayer for the Church & World)
+  977: {
+    hymnId: 977,
+    hymnNumber: "Igbagbo 5",
+    category: "general_classic",
+    title: "Àdúrà fún gbogbo Ipò Ènìyàn (Liturgical Prayer for the Church & World)",
+    author: "Yoruba Liturgical Tradition (BCP / C&S Adaptation)",
+    year: "1662 / c. 1925",
+    scriptureReference: "1 Timothy 2:1–2 — \"I exhort therefore, that, first of all, supplications, prayers, intercessions, and giving of thanks, be made for all men.\"",
+    originStory:
+      "Preserved within the C&S hymnal's liturgical appendix from the classic Yoruba Book of Common Prayer (*Ìwé Àdúrà Àjọ*). Grounded in St. Paul's apostolic charge in 1 Timothy 2, it leads the congregation in reverent intercession for the universal church, civil leaders, afflicted persons, and all conditions of humanity.",
+    spiritualTakeaway:
+      "Intercession lifts worship beyond self-centered petitions, uniting the sanctuary in compassionate prayer for the church and the world.",
+  },
+
+  // Igbagbo 6 (id: 978): Ọ̀rọ̀ Ìyànjú Ìdàpọ̀ Mímọ́ (Exhortation to Holy Communion)
+  978: {
+    hymnId: 978,
+    hymnNumber: "Igbagbo 6",
+    category: "general_classic",
+    title: "Ọ̀rọ̀ Ìyànjú Ìdàpọ̀ Mímọ́ (Exhortation to Holy Communion)",
+    author: "Liturgical Tradition (1662 BCP / Yoruba CMS Mission)",
+    year: "1549 / 1662",
+    scriptureReference: "1 Corinthians 11:28 — \"But let a man examine himself, and so let him eat of that bread, and drink of that cup.\"",
+    originStory:
+      "Contains the solemn pastoral exhortations inviting the faithful to approach the Sacrament of the Body and Blood of Christ with true penitence, charity, and gratitude. Adapted from Thomas Cranmer's Reformation Communion liturgy into idiomatic Yoruba, it urges reconciliation with neighbors and thankful remembrance of Christ's cross.",
+    spiritualTakeaway:
+      "The Lord's Supper is a joyful memorial of infinite love; come with a repentant heart, active forgiveness toward others, and deep gratitude.",
+  },
+
+  // Igbagbo 7 (id: 979): Ìjẹ́wọ́ àti Ìfìjì Ìdàpọ̀ Mímọ́ (Communion Confession & Absolution)
+  979: {
+    hymnId: 979,
+    hymnNumber: "Igbagbo 7",
+    category: "general_classic",
+    title: "Ìjẹ́wọ́ àti Ìfìjì Ìdàpọ̀ Mímọ́ (Communion Confession & Absolution)",
+    author: "Liturgical Tradition (1662 BCP / Yoruba Ìwé Àdúrà Àjọ)",
+    year: "1548 / 1662",
+    scriptureReference: "1 John 1:9 — \"If we confess our sins, he is faithful and just to forgive us our sins.\"",
+    originStory:
+      "Leads communicants through the General Confession ('Awa jẹwọ, awa si n pohunrere ẹkun ọpọlọpọ ẹsẹ...')—confessing sins committed in thought, word, and deed—followed immediately by the Elder's declarative Absolution grounded in God's merciful promises through Jesus Christ.",
+    spiritualTakeaway:
+      "Honest confession of sin in thought, word, and deed clears the conscience to receive the assurance of God's pardoning mercy.",
+  },
+
+  // Igbagbo 8 (id: 980): Àdúrà Ìbùkún àti Àṣẹ (Proper Prefaces of the Christian Year)
+  980: {
+    hymnId: 980,
+    hymnNumber: "Igbagbo 8",
+    category: "general_classic",
+    title: "Àdúrà Ìbùkún àti Àṣẹ (Proper Prefaces of the Christian Year)",
+    author: "Ancient Western Liturgy (Gelasian/Gregorian Sacramentaries & BCP)",
+    year: "c. 6th–17th Century",
+    scriptureReference: "Revelation 4:8 — \"Holy, holy, holy, Lord God Almighty, which was, and is, and is to come.\"",
+    originStory:
+      "Contains the ancient Proper Prefaces chanted during major Christian festivals—Christmas (Incarnation), Easter (Resurrection), Ascension, and Whitsunday (Pentecost descent of the Holy Spirit)—preserved in the Yoruba liturgical tradition and C&S service order to proclaim the redemptive acts of Christ across the seasons.",
+    spiritualTakeaway:
+      "Every festival of the Christian year proclaims Christ's saving work: His birth, His victorious resurrection, His ascension, and the outpouring of the Spirit.",
   },
 };
 
