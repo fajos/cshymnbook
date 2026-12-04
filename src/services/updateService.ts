@@ -50,7 +50,8 @@ export const updateService = {
       Platform.OS === 'web' ||
       !Updates.isEnabled ||
       __DEV__ ||
-      Updates.isEmergencyLaunch
+      Updates.isEmergencyLaunch ||
+      (Updates.launchDuration !== null && Updates.launchDuration >= 4500)
     ) {
       return false;
     }

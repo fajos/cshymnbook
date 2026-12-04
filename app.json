@@ -2,7 +2,7 @@
   "expo": {
     "name": "C&S Hymn Book",
     "slug": "cshymnbook",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
       "url": "https://u.expo.dev/18fcefc1-500c-4346-9799-a7b3162caba7",
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 5000
     },
     "ios": {
       "supportsTablet": true,
