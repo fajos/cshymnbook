@@ -469,7 +469,7 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
         if (c) output += `Egbe:\n${c}\n`;
         const eng = englishHymn.stanzas[idx];
         if (eng) {
-          output += `[English Translation]\n${cleanStanzaText(eng.text)}\n`;
+          output += `\n[English Translation]\n${cleanStanzaText(eng.text)}\n`;
           const engC = cleanChorusText(eng.chorus);
           if (engC) output += `Refrain:\n${engC}\n`;
         }
