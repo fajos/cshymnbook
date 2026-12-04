@@ -413,24 +413,56 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     );
   }
 
-  // Format hymn text for sharing / copying (aware of Yoruba, English, or Dual view)
-  const getShareableText = (isCopy: boolean = false) => {
-    let output = `${hymn.hymn_number}: ${hymn.title}`;
-    if (englishHymn && languageMode !== 'yoruba') {
-      output += ` (${englishHymn.englishTitle})`;
-    }
-    output += `\nCategory: ${hymn.category_name}\n`;
-    if (hymn.meter) output += `Tune/Meter: ${hymn.meter}\n`;
-    if (hymn.scripture) output += `Scripture: ${hymn.scripture}\n\n`;
-
+  const getShareHeaderTitle = () => {
     if (languageMode === 'english' && englishHymn) {
+      return `${hymn.hymn_number}: ${englishHymn.englishTitle}`;
+    }
+    if (languageMode === 'dual' && englishHymn) {
+      return `${hymn.hymn_number}: ${hymn.title} (${englishHymn.englishTitle})`;
+    }
+    return `${hymn.hymn_number}: ${hymn.title}`;
+  };
+
+  const formatHistoryForShare = (story: HymnStory) => {
+    const lines: string[] = [
+      '📜 History & Origin of this Hymn',
+      `By ${story.author}${story.year ? ` (${story.year})` : ''}`,
+    ];
+    if (story.scriptureReference) {
+      lines.push(`📖 ${story.scriptureReference}`);
+    }
+    lines.push('', story.originStory);
+    if (story.spiritualTakeaway) {
+      lines.push('', `💡 Spiritual Takeaway:\n${story.spiritualTakeaway}`);
+    }
+    return lines.join('\n');
+  };
+
+  // Format hymn text for sharing / copying (aware of Yoruba, English, or Dual view)
+  const getShareableText = (isCopy: boolean = false, includeHistory: boolean = true) => {
+    const isEnglishOnly = languageMode === 'english' && Boolean(englishHymn);
+    const isDual = languageMode === 'dual' && Boolean(englishHymn);
+
+    let output = `${getShareHeaderTitle()}\nCategory: ${hymn.category_name}\n`;
+    if (hymn.meter) output += `Tune/Meter: ${hymn.meter}\n`;
+    if (isEnglishOnly) {
+      if (englishHymn?.author) output += `Author: ${englishHymn.author}\n`;
+      if (!includeHistory && hymnStory?.scriptureReference) {
+        output += `Scripture: ${hymnStory.scriptureReference}\n`;
+      }
+    } else if (hymn.scripture) {
+      output += `Scripture: ${hymn.scripture}\n`;
+    }
+    output += '\n';
+
+    if (isEnglishOnly && englishHymn) {
       englishHymn.stanzas.forEach((s) => {
         output += `${s.number}\n${cleanStanzaText(s.text)}\n`;
         const c = cleanChorusText(s.chorus);
         if (c) output += `Refrain:\n${c}\n`;
         output += '\n';
       });
-    } else if (languageMode === 'dual' && englishHymn) {
+    } else if (isDual && englishHymn) {
       hymn.stanzas.forEach((s, idx) => {
         output += `${s.number} [Yorùbá]\n${cleanStanzaText(s.text)}\n`;
         const c = cleanChorusText(s.chorus);
@@ -455,8 +487,16 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     }
 
     if (hymn.amen) {
-      const cleanedAmen = cleanAmenText(hymn.amen);
-      if (cleanedAmen) output += `${cleanedAmen}\n`;
+      if (isEnglishOnly) {
+        output += 'Amen.\n';
+      } else {
+        const cleanedAmen = cleanAmenText(hymn.amen);
+        if (cleanedAmen) output += `${cleanedAmen}\n`;
+      }
+    }
+
+    if (includeHistory && hymnStory) {
+      output += `\n${formatHistoryForShare(hymnStory)}\n`;
     }
 
     output += `\n${getStoreShareFooter(isCopy)}`;
@@ -465,18 +505,18 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
 
   const handleShare = async () => {
     try {
-      const text = getShareableText(false);
+      const text = getShareableText(false, true);
       await Share.share(
         Platform.OS === 'ios'
           ? { message: text }
-          : { message: text, title: `${hymn.hymn_number}: ${hymn.title}` }
+          : { message: text, title: getShareHeaderTitle() }
       );
     } catch {}
   };
 
   const handleCopy = async () => {
     try {
-      const text = getShareableText(true);
+      const text = getShareableText(true, false);
       await Clipboard.setStringAsync(text);
       Alert.alert('Copied', 'Hymn lyrics copied to clipboard!');
     } catch {}
@@ -484,11 +524,7 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
 
   // Format single stanza for sharing / copying
   const getStanzaShareableText = (stanza: Stanza, isCopy: boolean = false, stanzaIdx?: number) => {
-    let output = `${hymn.hymn_number}: ${hymn.title}`;
-    if (englishHymn && languageMode !== 'yoruba') {
-      output += ` (${englishHymn.englishTitle})`;
-    }
-    output += `\nVerse ${stanza.number}\n\n`;
+    let output = `${getShareHeaderTitle()}\nVerse ${stanza.number}\n\n`;
 
     const engStanza = typeof stanzaIdx === 'number' && englishHymn ? englishHymn.stanzas[stanzaIdx] : undefined;
 
@@ -541,7 +577,7 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
       await Share.share(
         Platform.OS === 'ios'
           ? { message: text }
-          : { message: text, title: `${hymn.hymn_number} - Verse ${stanza.number}` }
+          : { message: text, title: `${getShareHeaderTitle()} - Verse ${stanza.number}` }
       );
     } catch {}
   };
