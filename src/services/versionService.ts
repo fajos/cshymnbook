@@ -70,9 +70,12 @@ export function openStoreUrl(customUrl?: string): void {
 async function fetchWithTimeout(url: string, timeoutMs: number = 3000): Promise<Response> {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
+  const separator = url.includes('?') ? '&' : '?';
+  const cacheBustedUrl = `${url}${separator}t=${Date.now()}`;
   try {
-    const response = await fetch(url, {
+    const response = await fetch(cacheBustedUrl, {
       signal: controller.signal,
+      cache: 'no-store',
       headers: {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         Pragma: 'no-cache',
