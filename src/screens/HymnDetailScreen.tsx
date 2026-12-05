@@ -438,6 +438,20 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     return lines.join('\n');
   };
 
+  const formatStanzaBlock = (
+    header: string | null,
+    text: string,
+    chorus: string | undefined,
+    chorusLabel: 'Egbe' | 'Refrain'
+  ) => {
+    let block = `${header ? `${header}\n` : ''}${cleanStanzaText(text)}\n`;
+    const c = cleanChorusText(chorus);
+    if (c) {
+      block += `\n${chorusLabel}:\n${c}\n`;
+    }
+    return block;
+  };
+
   // Format hymn text for sharing / copying (aware of Yoruba, English, or Dual view)
   const getShareableText = (isCopy: boolean = false, includeHistory: boolean = true) => {
     const isEnglishOnly = languageMode === 'english' && Boolean(englishHymn);
@@ -457,32 +471,20 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
 
     if (isEnglishOnly && englishHymn) {
       englishHymn.stanzas.forEach((s) => {
-        output += `${s.number}\n${cleanStanzaText(s.text)}\n`;
-        const c = cleanChorusText(s.chorus);
-        if (c) output += `Refrain:\n${c}\n`;
-        output += '\n';
+        output += `${formatStanzaBlock(s.number, s.text, s.chorus, 'Refrain')}\n`;
       });
     } else if (isDual && englishHymn) {
       hymn.stanzas.forEach((s, idx) => {
-        output += `${s.number} [Yorùbá]\n${cleanStanzaText(s.text)}\n`;
-        const c = cleanChorusText(s.chorus);
-        if (c) output += `Egbe:\n${c}\n`;
+        output += formatStanzaBlock(`${s.number} [Yorùbá]`, s.text, s.chorus, 'Egbe');
         const eng = englishHymn.stanzas[idx];
         if (eng) {
-          output += `\n[English Translation]\n${cleanStanzaText(eng.text)}\n`;
-          const engC = cleanChorusText(eng.chorus);
-          if (engC) output += `Refrain:\n${engC}\n`;
+          output += `\n${formatStanzaBlock('[English Translation]', eng.text, eng.chorus, 'Refrain')}`;
         }
         output += '\n';
       });
     } else {
       hymn.stanzas.forEach((s) => {
-        output += `${s.number}\n${cleanStanzaText(s.text)}\n`;
-        const c = cleanChorusText(s.chorus);
-        if (c) {
-          output += `Egbe:\n${c}\n`;
-        }
-        output += '\n';
+        output += `${formatStanzaBlock(s.number, s.text, s.chorus, 'Egbe')}\n`;
       });
     }
 
@@ -529,28 +531,12 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     const engStanza = typeof stanzaIdx === 'number' && englishHymn ? englishHymn.stanzas[stanzaIdx] : undefined;
 
     if (languageMode === 'english' && engStanza) {
-      output += `${cleanStanzaText(engStanza.text)}\n`;
-      const c = cleanChorusText(engStanza.chorus);
-      if (c) {
-        output += `\nRefrain:\n${c}\n`;
-      }
+      output += formatStanzaBlock(null, engStanza.text, engStanza.chorus, 'Refrain');
     } else if (languageMode === 'dual' && engStanza) {
-      output += `[Yorùbá]\n${cleanStanzaText(stanza.text)}\n`;
-      const c = cleanChorusText(stanza.chorus);
-      if (c) {
-        output += `\nEgbe:\n${c}\n`;
-      }
-      output += `\n[English Translation]\n${cleanStanzaText(engStanza.text)}\n`;
-      const engC = cleanChorusText(engStanza.chorus);
-      if (engC) {
-        output += `\nRefrain:\n${engC}\n`;
-      }
+      output += formatStanzaBlock('[Yorùbá]', stanza.text, stanza.chorus, 'Egbe');
+      output += `\n${formatStanzaBlock('[English Translation]', engStanza.text, engStanza.chorus, 'Refrain')}`;
     } else {
-      output += `${cleanStanzaText(stanza.text)}\n`;
-      const c = cleanChorusText(stanza.chorus);
-      if (c) {
-        output += `\nEgbe:\n${c}\n`;
-      }
+      output += formatStanzaBlock(null, stanza.text, stanza.chorus, 'Egbe');
     }
 
     output += `\n${getStoreShareFooter(isCopy)}`;
