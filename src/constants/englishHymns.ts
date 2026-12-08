@@ -103,8 +103,8 @@ const CURATED_METADATA_OVERRIDES: Record<number, Partial<EnglishHymn>> = {
     author: 'William Orcutt Cushing (1896)',
   },
   549: {
-    englishTitle: 'What a Friend We Have in Jesus',
-    author: 'Joseph M. Scriven (1855)',
+    englishTitle: 'All the Works That We Are Doing',
+    author: 'Cherubim & Seraphim Heritage',
   },
   585: {
     englishTitle: 'Amazing Grace, How Sweet the Sound',
