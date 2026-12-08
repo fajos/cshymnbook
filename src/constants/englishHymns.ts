@@ -67,8 +67,8 @@ const CURATED_METADATA_OVERRIDES: Record<number, Partial<EnglishHymn>> = {
     author: 'Wilbur A. Christy (1896)',
   },
   131: {
-    englishTitle: 'Blessed Assurance, Jesus Is Mine',
-    author: 'Fanny J. Crosby & Phoebe P. Knapp (1873)',
+    englishTitle: 'The Strain Upraise of Joy and Praise',
+    author: 'Notker Balbulus / Godescalcus (tr. John Mason Neale, 1854)',
   },
   143: {
     englishTitle: 'God Our Creator Who Created the Seraphic Band',

@@ -2402,22 +2402,67 @@
   },
   "131": {
     "hymnId": 131,
-    "englishTitle": "BLESSED assurance Jesus",
+    "englishTitle": "The Strain Upraise of Joy and Praise",
     "stanzas": [
       {
         "number": "1.",
-        "text": "BLESSED assurance, Jesus is mine!\nOh, what a fore-taste of glory divine\nHeir of salvation, purchase of God\nBorn of His Spirit, wash’d in His blood.",
-        "chorus": "This is my story, this is my song\nPraising my Saviour all the day long\nThis is my story, this is my song\nPraising my Saviour all the day long."
+        "text": "The strain upraise of joy and praise, Alleluia!\nTo the glory of their King\nShall the ransomed people sing\nAlleluia, alleluia!"
       },
       {
         "number": "2.",
-        "text": "Perfect submission, perfect delight\nVisions of rapture now burst on my sight\nAngels descending, bring from above\nEchoes of mercy, whispers of love",
-        "chorus": "This is my story..."
+        "text": "And the choirs that dwell on high\nShall re-echo through the sky\nAlleluia, alleluia!"
       },
       {
         "number": "3.",
-        "text": "Perfect submission, all is at rest\nI in my Saviour am happy and blest\nWatching and waiting, looking above\nFill’d with His goodness, lost in His love.",
-        "chorus": "This is my story..."
+        "text": "They through the fields of Paradise that roam,\nThe blessed ones, repeat through that bright home\nAlleluia, alleluia!"
+      },
+      {
+        "number": "4.",
+        "text": "The planets beaming on their heavenly way,\nThe shining constellations join, and say\nAlleluia, alleluia!"
+      },
+      {
+        "number": "5.",
+        "text": "Ye clouds that onward sweep,\nYe winds on pinions light,\nYe thunders, echoing loud and deep,\nYe lightnings wildly bright,\nIn sweet consent unite your Alleluia!"
+      },
+      {
+        "number": "6.",
+        "text": "Ye floods and ocean billows,\nYe storms and winter snow,\nYe days of cloudless beauty,\nHoar frost and summer glow,\nYe groves that wave in spring,\nAnd glorious forests, sing Alleluia!"
+      },
+      {
+        "number": "7.",
+        "text": "First let the birds, with painted plumage gay,\nExalt their great Creator's praise, and say\nAlleluia, alleluia!"
+      },
+      {
+        "number": "8.",
+        "text": "Then let the beasts of earth, with varying strain,\nJoin in creation's hymn, and cry again\nAlleluia, alleluia!"
+      },
+      {
+        "number": "9.",
+        "text": "Here let the mountains thunder forth sonorous Alleluia!\nThere let the valleys sing in gentler chorus Alleluia!"
+      },
+      {
+        "number": "10.",
+        "text": "Thou jubilant abyss of ocean, cry Alleluia!\nYe tracts of earth and continents, reply Alleluia!"
+      },
+      {
+        "number": "11.",
+        "text": "To God, who all creation made,\nThe frequent hymn be duly paid:\nAlleluia, alleluia!"
+      },
+      {
+        "number": "12.",
+        "text": "This is the strain, the eternal strain, the Lord Almighty loves: Alleluia!\nThis is the song, the heavenly song, that Christ the King approves: Alleluia!"
+      },
+      {
+        "number": "13.",
+        "text": "Wherefore we sing, both heart and voice awaking, Alleluia!\nAnd children's voices echo, answer making, Alleluia!"
+      },
+      {
+        "number": "14.",
+        "text": "Now from all men be outpoured\nAlleluia to the Lord;\nWith Alleluia evermore\nThe Son and Spirit we adore."
+      },
+      {
+        "number": "15.",
+        "text": "Praise be done to the Three in One,\nAlleluia! Alleluia! Alleluia!"
       }
     ]
   },
