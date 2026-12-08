@@ -1,4 +1,572 @@
 {
+  "1": {
+    "hymnId": 1,
+    "englishTitle": "God Is a Spirit",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "God is a Spirit, and those who worship Him\nMust kneel in spirit and in truth:\nO Thou who dwellest among the Cherubim,\nDraw near to us, as we draw near to Thee."
+      }
+    ]
+  },
+  "2": {
+    "hymnId": 2,
+    "englishTitle": "Spirit Is God to Those Who Worship Thee",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Spirit is God to those who worship Thee (2ce)\nIn spirit and in truth let them kneel down,\nThou who dwellest among the Cherubim,\nPlease draw near to us, Father."
+      }
+    ]
+  },
+  "3": {
+    "hymnId": 3,
+    "englishTitle": "I Will Pray to My King, Almighty God",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "I will pray to my King, Almighty Edumare,\nFather, come and receive me, O Lord (2ce)\nThe One and Only Mighty Elephant,\nCome and be with me in Thy house,\nI, Thy child, cry unto Thee, our good Father."
+      },
+      {
+        "number": "2.",
+        "text": "I will pray to my King, Almighty Edumare,\nFather, do not forsake me, O Lord (2ce)\nHelp me, O Blessed One,\nCome and cherish me in Thy house,\nI, Thy child, cry unto Thee, our good Father."
+      },
+      {
+        "number": "3.",
+        "text": "I will pray to my King, Almighty Edumare,\nLet me not suffer loss, O Lord,\nThou art the Immortal King,\nCome and meet with me in Thy house,\nI, Thy child, cry unto Thee, our good Father."
+      },
+      {
+        "number": "4.",
+        "text": "I will pray to my King, Almighty Edumare,\nFather, come and grant me Thy joy (2ce)\nThe One and Only Mighty Elephant,\nCome and bless me in Thy house,\nI, Thy child, cry unto Thee, our good Father."
+      }
+    ]
+  },
+  "4": {
+    "hymnId": 4,
+    "englishTitle": "Father, We Have Come Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father, we have come today! (2ce)\nCome and bless us before we depart,\nLord of Heaven, we beseech Thee!\nEdumare, Father, we have come today,\nCome and bless us before we depart.\nThe barren ones who are here,\nGrant that they may conceive and bear fruit;\nThose who have children,\nGrant them the means to nurture them;\nThose who have no work to do,\nProvide good work for them;\nThose whose homes are in turmoil,\nGrant peace and harmony to their homes;\nEdumare, we plead, we plead, we plead,\nHoly Father, Father, we have come today!\nCome and bless us before we depart."
+      }
+    ]
+  },
+  "5": {
+    "hymnId": 5,
+    "englishTitle": "Heavenly Father, Come and Abide with Us",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Heavenly Father, we beseech Thee -- Come and abide with us,\nSpirit of Heaven, we pay Thee homage -- Come and abide with us.\nWe bow in humility before the King who owns us,\nWe give thanks for all the goodness we have received,\nAccept our thanksgiving, accept our praise today,\nWe reverence Thee -- Come and abide with us,\nHeavenly Father, we beseech Thee -- Come and abide with us,\nSpirit of Heaven, descend and come abide with us.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "6": {
+    "hymnId": 6,
+    "englishTitle": "Father Almighty, We Have Come Again",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father Olodumare, we have come again,\nLord of Heaven, indeed we have come again (2ce)\nThe King who watches over all things,\nThe King who does all things,\nThe King who spared us from the year past,\nThe King who preserves us,\nThe King who provides for us,\nThe provision of peace that surpasses all things,\nKing of tender care and grace,\nWe bring our offering to Thee -- King Eledumare,\nCome and accept our offering,\nHoly Father.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "7": {
+    "hymnId": 7,
+    "englishTitle": "Bow Down in Humility Before the Immortal King",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Bow down in humility before the Lord, the Immortal King,\nThee alone will we serve all the days of our lives (2ce)\nLord, we earnestly pray, protect us all,\nWho have made Thee the Rock of our salvation;\nBless us today that we may carry joy to our homes!\nThat we may go home with joy (2ce)\nBless us today that we may carry joy to our homes."
+      }
+    ]
+  },
+  "8": {
+    "hymnId": 8,
+    "englishTitle": "Let Our Worship Today Be Acceptable",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Let our worship today be acceptable to Thee,\nBless our worship today,\nCome and fill us with joy.",
+        "chorus": "Chorus: Give us Thy Spirit (2ce)\n        Give us Thy Spirit, O Father,\n        That we may belong to Thee."
+      },
+      {
+        "number": "2.",
+        "text": "Forgive us our sins today, O Father,\nBless our worship today,\nCome and fill us with joy.",
+        "chorus": "Chorus: Give us Thy Spirit,"
+      },
+      {
+        "number": "3.",
+        "text": "Accept the praise and offering we bring to Thee,\nCome and breathe upon us, O Father --\nThat we may go home in joy.",
+        "chorus": "Chorus: Give us Thy Spirit,\n\nAMEN"
+      }
+    ]
+  },
+  "9": {
+    "hymnId": 9,
+    "englishTitle": "Edumare, We Bow Before Thee Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Edumare, we bow before Thee today,\nCome and abide with us -- Fearful in praises (2ce)\nGood Father,\nBless us, O Father -- come to our aid,\nSend the blessed Hosts of Heaven down,\nLet Thy Spirit abide with us,\nCome and justify us -- Fearful in praises,\nGood Father.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "10": {
+    "hymnId": 10,
+    "englishTitle": "Jehovah, Breathe Upon Us Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Jehovah, breathe upon us this very day, O Father,\nWe bow down before Thee! Come, come, come!\nSpirit of Heaven, we beseech Thee, breathe upon us today,\nPlease, O Lord, deliver us!\nFrom the wicked world, from the enemy, from sudden death,\nFrom the treachery and snares of mankind, deliver us!\nWe give Thee thanks, Edumare:\nJehovah, breathe upon us this very day, O Father,\nWe kneel down before Thee -- come, come, come!\nSpirit of Heaven, we beseech Thee, breathe upon us\nThis very day."
+      }
+    ]
+  },
+  "11": {
+    "hymnId": 11,
+    "englishTitle": "O Lord, We Have Arrived",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "O Lord, we have arrived (2ce)\nWe have come to praise Thee for this day.\nO Lord, we have arrived,\nWe have come to pay homage to Edumare, the King who created us.\nO Lord, we have arrived,\nForgive us, O our Father,\nLet us not stumble into error.\nO Lord, we have arrived,\nWe have come in the reverent heritage of Moses Orimolade,\nO Lord, we have arrived,\nWe have come, O our Father,\nWe, Thy children, have arrived,\nWe have come again to exalt Thy name;\nLet us never be put to shame.\nO Lord, we have arrived,\nWe have come to pay homage to Thee,\nThat this day may be glorious for us;\nWhen a child honors his father, life goes well with him,\nMake this day honorable and blessed for us,\nEdumare, the All-Sufficient Father.\n\n......INTERLUDE......\n\nThe cotton pod never meets a roadblock in its path,\nLet us encounter no hindrance or obstruction;\nNo matter how many musical instruments resound,\nThe voice of the bell rises above them all;\nMake this day honorable and blessed for us,\nEdumare, the All-Sufficient Father.\n\n......INTERLUDE......\n\nWhomever Thou dost favor will offer thanks to Thee,\nWhomever Thou dost favor will never know shame;\nMake this day honorable and blessed for us,\nEdumare, the All-Sufficient Father.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "12": {
+    "hymnId": 12,
+    "englishTitle": "Saviour, Hear Our Prayer",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Tune: Come, Ye Sinners, to Jesus -- 8.7\n\nSaviour, hear our prayer,\nAs we kneel in faith before Thee;\nOpen the windows of Thy mercy,\nAnd pour Thy blessing upon us.\nLet it come, O Lord, we pray Thee,\nLet the showers of blessing fall;\nWe are waiting, we are waiting,\nRevive every heart among us."
+      }
+    ]
+  },
+  "13": {
+    "hymnId": 13,
+    "englishTitle": "God Our Father",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Tune: My Faith Looks Up to Thee -- 6s. 4s.\n\nO God our Father,\nCome surely in our midst,\nReveal Thyself to us;\nThat we may serve Thee right,\nAnd worship Thee aright,\nOh, let our service be\nA hallowed hour."
+      }
+    ]
+  },
+  "14": {
+    "hymnId": 14,
+    "englishTitle": "Lord, We Have Come, Supreme King",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Lord, we have come, Kabiyesi our King,\nFearful in praises, forgive us,\nOur Father.\nWhom do we have to set our eyes upon,\nWhom do we have to lean upon,\nExcept Thee alone, our God?\nFearful in praises, forgive us, O Lord.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "15": {
+    "hymnId": 15,
+    "englishTitle": "Jah on High, We Have Come Again",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Jah on High, we have come, we have come again,\nWe have come again with our petitions,\nWe have come with deep reverence (2ce)\nMessiah, come and hear us!\nCome and abide with us in this hour,\nO King of Majesty;\nGreat Provider, Sovereign King, we beseech Thee,\nWe plead with Thee, O Lord.\nJah on High, we have come, we have come again\nWith our petitions,\nWe have come in holy awe and fear,\nO Unmovable Rock of Ages, come and hear us."
+      }
+    ]
+  },
+  "16": {
+    "hymnId": 16,
+    "englishTitle": "Come and Abide with Us",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Come! Come and abide with us (2ce)\nWithin Thy house, O Lord;\nWe worship Thee and offer thanks,\nThanks for Thy goodness.\nThou whose ears hear every plea, hear us,\nKing on High, breathe upon us (2ce)\nPreserve us from the wicked snares of this world,\nThat we may do the Lord's will like the saints of old;\nO King who heard the cry of Moses,\nCome and hear our cry, O Lord."
+      }
+    ]
+  },
+  "17": {
+    "hymnId": 17,
+    "englishTitle": "Come Ye Yourselves Apart and Rest Awhile",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Come ye yourselves apart and rest awhile,\nWeary, I know it, of the press and throng;\nWipe from your brow the sweat and dust of toil,\nAnd in My quiet strength again be strong."
+      },
+      {
+        "number": "2.",
+        "text": "Come ye aside from all the world holds dear,\nFor converse which the world has never known;\nAlone with Me and with My Father here,\nWith Me and with My Father not alone."
+      },
+      {
+        "number": "3.",
+        "text": "Come, tell Me all that ye have said and done,\nYour victories and failures, hopes and fears;\nI know how hardly souls are wooed and won,\nMy choicest wreaths are always wet with tears."
+      },
+      {
+        "number": "4.",
+        "text": "Come ye and rest: the journey is too great,\nAnd ye will faint beside the way and sink;\nThe Bread of Life is here for you to eat,\nAnd here for you the Water of Life to drink."
+      },
+      {
+        "number": "5.",
+        "text": "Then, fresh from converse with your Lord, return\nAnd work till daylight softens into eve;\nThe brief hours are not lost in which ye learn\nMore of your Master and His rest in Heaven."
+      }
+    ]
+  },
+  "18": {
+    "hymnId": 18,
+    "englishTitle": "Jesus, Stand Among Us",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Jesus, stand among us\nIn Thy risen power;\nLet this time of worship\nBe a hallowed hour."
+      },
+      {
+        "number": "2.",
+        "text": "Breathe the Holy Spirit\nInto every heart;\nBid the fears and sorrows\nFrom each soul depart."
+      },
+      {
+        "number": "3.",
+        "text": "Thus with quickened footsteps\nWe pursue our way,\nWatching for the dawning\nOf eternal day."
+      }
+    ]
+  },
+  "19": {
+    "hymnId": 19,
+    "englishTitle": "Father, Father, We Bow Before Thee",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father, Father, we bow before Thee,\nFather, Father, shine Thy light upon us,\nFather, Father, our souls thirst after Thee,\nSpirit of Heaven, descend into our midst.",
+        "chorus": "Chorus: Give us power\n        And joy in our spirit,\n        That we may be like the glorified ones\n        Who praise Thee with golden harps before Thee,\n        With Stephen in Abraham's bosom."
+      },
+      {
+        "number": "2.",
+        "text": "We behold the stream of Thy blood flowing forth,\nLike a golden flower crowned with glory,\nThe cleansing fountain for the remission of sins,\nFlowing from the side of Jesus the Saviour.",
+        "chorus": "Chorus: Give us power."
+      },
+      {
+        "number": "3.",
+        "text": "Spirit of Heaven, ray of the true light,\nBeam of blessing from the rising of the sun,\nShine in our midst as on the day of Pentecost,\nLet Thy sign be made manifest before us.",
+        "chorus": "Chorus: Give us power.\n\nAMEN"
+      }
+    ]
+  },
+  "20": {
+    "hymnId": 20,
+    "englishTitle": "Hearer of Prayers, Answer Us Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Hearer of prayers, hear us today, O good Father (2ce)\nMake our lives sweet that we may bear good fruit;\nLet us not know poverty nor beg for bread,\nLet us not fall sick nor be cast behind,\nGrant us abundance in season and multiply our children,\nIn our places of work let us find promotion;\nHearer of prayers, come and hear -- come and hear\nAll the supplications we bring today.\n\n............INTERLUDE..............\n\nOur prayers shall ascend on high -- we lift up our hands,\nAll the supplications we bring today;\nHearer of prayers, hear us today -- O good Father,\nMake our lives sweet that we may bear good fruit.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "21": {
+    "hymnId": 21,
+    "englishTitle": "Lord of Heaven, We Have Come",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Lord of Heaven, we have come,\nAs we bow in homage to Thee (2ce)\nSpirit of Heaven, we beseech Thee -- Come and hear our cry.\n\n.........INTERLUDE..........\n\nWith what shall we confess our sins, O brethren?\nWere every hair upon our heads a tongue, it would not suffice;\nLord of forgiveness -- forgive us, O Lord.\n\n..........INTERLUDE..........\n\nWhen we eat the pap, we spare the wrapping leaf;\nWhen we eat the meat, we spare the bone, O our God;\nLord of forgiveness -- forgive us, O Lord.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "22": {
+    "hymnId": 22,
+    "englishTitle": "Come and Hear Us, Holy Spirit",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Come and hear us -- Come and hear us,\nO Holy Spirit -- Come and hear us (2ce)\nThou art the One upon whom we set our eyes,\nThou art the One upon whom we rest our hearts,\nThe Seraphim Band cries out unto Thee,\nCome and hear us;\nCome and hear us -- Come and hear us,\nO Holy Spirit -- Come and hear us.\n\n.........INTERLUDE...........\n\nThat we may suffer no loss -- that we may meet no emptiness,\nThat we may never run aground in vain in this life;\nCome and hear us -- Come and hear us,\nO Holy Spirit -- Come and hear us.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "23": {
+    "hymnId": 23,
+    "englishTitle": "We Sinners Have Come to Pay Homage, Father",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "We sinners have come -- we bow in homage, Father (2ce)\nWhen the accused admits his guilt,\nHe does not remain long upon his knees;\nWe confess our sins, O Father -- acquit and justify us,\nFor we have surely sinned,\nFather, we plead, count us worthy today.\n\n..........INTERLUDE.........\n\nSOLO: Let death not strike us down,\nFULL: Let sickness not carry us away,\nProvide for all our needs, Father, we plead, count us worthy today.\n\nFULL: We confess our sins -- Father, acquit and justify us,\nFor we have surely sinned,\nFather, we plead, count us worthy today.",
+        "chorus": "AMEN"
+      }
+    ]
+  },
+  "24": {
+    "hymnId": 24,
+    "englishTitle": "We Have Come Again",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "We have come again — we have come again,\nWe pay homage to You, O Father,\nWe bow down upon our knees — O Olodumare,\nCome down — come and dwell with us,\nLet our worship today be acceptable unto You.\n\nSOLO: Grant us the blessing of thanksgiving,\nFULL: Let our homes know peace,\nLet all of us know comfort and ease,\nLet parents never suffer the loss of their children,\nLet the barren become joyful mothers of children —\nLet our worship today be acceptable unto You.\n\nFULL: We have come again — we have come again,\nWe bow down, O Father,\nWe bow down upon our knees, O Olodumare,\nLet our worship today be acceptable unto You.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "25": {
+    "hymnId": 25,
+    "englishTitle": "We Have a Father in the Court of Judgment",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "We have a Father in the court of judgment,\nOur cause is vindicated,\nFor Jesus' sake alone,\nForgive us, O Father,\nFor Jesus' sake alone,\nForgive us, we pray.\n\n......INTERLUDE...........\n\nSOLO: Sins of lying, sins of theft — Forgive us, O Father,\nSins of insult and corrupt speech — Forgive us, we pray,\nSins of slander and backbiting — Forgive us, O Father,\nWe beseech You, O Lord of Heaven — Forgive us, we pray.\n\nFULL: We have a Father in the court of judgment,\nOur cause is vindicated,\nFor Jesus' sake alone — Forgive us, O Father,\nFor Jesus' sake alone — Forgive us, we pray.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "26": {
+    "hymnId": 26,
+    "englishTitle": "God of Moses, We Bow Down, O Eledumare",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "God of Moses, we bow down, O Eledumare,\nMost High and Mighty One, come and bless us (twice).\nYou are the King we wake to cherish,\nYou are the King we wake to call upon (twice).\nYou who see within and without, Knower of the hearts of all creatures,\nWe lay all our supplications before You.\n\n..........INTERLUDE............\n\nSOLO: Amen, amen, let us declare:\nThat we may become prosperous, let us declare — Amen,\nThat we may attain honor and wealth, let us declare — Amen,\nThat we may become builders of homes, let us declare — Amen,\nThat we may be blessed with children, let us declare — Amen,\nThat the entire Fellowship may dwell in peace.\n\nFULL: You are the King we wake to cherish,\nYou are the King we wake to call upon,\nYou who see within and without, Knower of the hearts of all creatures,\nWe lay all our supplications before You,\nO Eledumare, Most High and Mighty One,\nCome and bless us.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "27": {
+    "hymnId": 27,
+    "englishTitle": "At Early Dawn We Have Come",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "At early dawn we have come — we have come,\nHe who wakes to draw water at the break of day\nNever draws muddy water;\nWe have come to knock at Your door, spreading forth our hands in prayer,\nFather, let it be well with us.\n\n........INTERLUDE..........\n\nThe bounty of the ocean greets the keeper of the sea,\nThe goodness of the lagoon meets the keeper of the waters (twice),\nO Edumare our Father — come and bless us.\n\n........INTERLUDE.........\n\nSOLO: The blessing of wealth we ask of You,\nO Eledumare, come and grant it to us.\n\nFULL: We have come to knock at Your door, spreading forth our hands in prayer,\nFather, let it be well with us.\nSOLO: The blessing of honor we ask of You — O Eledumare,\nThe blessing of honor we ask of You — O Eledumare,\nThe blessing of children we ask of You — O Eledumare,\nPeace we ask of You — O Eledumare,\nThe power of the Spirit we ask of You — O Eledumare.\n\nFULL: We have come to knock at Your door, spreading forth our hands in prayer,\nFather, let it be well with us;\nAt early dawn we have come — we have come,\nHe who wakes to draw water at the break of day\nNever draws muddy water;\nWe have come to knock at Your door, spreading forth our hands in prayer,\nFather, let it be well with us."
+      }
+    ]
+  },
+  "28": {
+    "hymnId": 28,
+    "englishTitle": "As the Elephant Wakes in the Forest to Pray",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "When the elephant wakes in the forest, it lifts its hands\nIn prayer on high to greet the Father;\nWhen the buffalo wakes on the plain, it lifts its hands\nIn prayer on high to greet the Father;\nWe spread forth our hands in prayer to the Lord of Heaven,\nO Eledumare, come and hear our cry.\n\n.........INTERLUDE..........\n\nThe world turns round and round in its course,\nLet it turn for our good;\nLet our hands hold abundance, let us bear child upon child,\nLet us build house upon house, let us prosper in peace,\nLet every good blessing go round among us all,\nLet the world never put us to shame, O Holy King,\nO Eledumare, come and hear our cry.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "29": {
+    "hymnId": 29,
+    "englishTitle": "We Spread Forth Our Hands in Prayer",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "We spread forth our hands in prayer — we spread forth our hands in prayer,\nIn the house of God, we spread forth our hands in prayer.\nConfess your sins — confess your sins,\nIt is the law of God that we confess our sins.\nWe bow down in prayer — we bow down in prayer,\nIn the house of God, we bow down in prayer.\n\nSOLO: May we never suffer emptiness in this world,\nMay life be gentle and easy for us,\nMay we bear child upon child,\n\nFULL: And may we prosper in peace — Amen.\n\nFULL: We spread forth our hands in prayer — we spread forth our hands in prayer,\nIn the house of God, we spread forth our hands in prayer.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "30": {
+    "hymnId": 30,
+    "englishTitle": "Awesome in Praise, We Come in Jesus' Name",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Awesome in praise, we have come in the name of Jesus,\nGod of the Seraphim, we bow down (twice).\nWe stoop low in humility, we bow our heads,\nWe lift up our eyes unto You for mercy\nOn this very day;\nAll the sins we have committed against You,\nForgive us, O Father.\n\n..........INTERLUDE.........\n\nSOLO: Whether sins of lying or deceit — forgive us,\n(a) Sins we have committed in word and in thought — forgive us,\n(b) Whether carelessness or cursing — forgive us,\n(c) Sins of uncleanness or fornication — forgive us,\n(d) Sins we have committed from our youth — forgive us,\n\nO Forgiver of all creatures — forgive us, Father.\n\nFULL: We stoop low in humility, we bow our heads,\nWe lift up our eyes unto You for mercy\nOn this very day;\nAll the sins we have committed against You,\nForgive us, O Father.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "31": {
+    "hymnId": 31,
+    "englishTitle": "Jesus, We Have Come Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Jesus, we have come on this day,\nToday's worship is in Your hands — O Heavenly Father;\nWe beseech You — O God of Moses,\nPlease do not let the adversary gather among us.",
+        "chorus": "CHORUS: Let Your blessing,\nLet Your blessing (twice)\nCome and rest upon our heads,\nToday's worship is in Your hands — O Heavenly Father.\n\nAmen"
+      }
+    ]
+  },
+  "32": {
+    "hymnId": 32,
+    "englishTitle": "All of Us Spread Forth Our Hands in Prayer",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "All of us spread forth our hands in prayer,\nO God, have mercy upon us,\nBoth young and old, we bow down, O Messiah our Father.\n\n..........INTERLUDE...........\n\nIf we say that we have not sinned,\nWe deceive ourselves (twice),\nThere is no truth in us — O our God,\nFor Jesus' sake — forgive us, O Father.\n\n..........INTERLUDE...........\n\nOur worship today is in Your hands — O Lord Messiah,\nOur supplication today is in Your hands — O Lord Messiah,\nLet it be acceptable — O God of Moses.\n\n..........INTERLUDE..........\n\nAll of us spread forth our hands in prayer,\nO God, have mercy upon us,\nBoth young and old, we bow down, O Messiah our Father.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "33": {
+    "hymnId": 33,
+    "englishTitle": "Forgive Us Our Sins",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Forgive us our sins,\nO God — our God,\nForgive us our sins (twice),\nMost High and Mighty One, our God.\n\nWe know ourselves to be sinners,\nUnworthy creatures who receive Your goodness ungratefully;\nLike filthy rags\nAre our sins before You.\nAt early dawn we entreat You, O Awesome in Praise,\nToday we bow down — have mercy upon us.\n\n.......INTERLUDE.......\n\nCHORUS: Father, Father,\nPlease come and accept our prayers — O Father.\nSOLO: (a) Let our lives be sweet as honey,\n(b) Let our matters turn to joy,\n\nCHORUS: (c) Let our homes be peaceful,\n(d) Let our paths be filled with joy,\n(e) Let expectant mothers deliver safely,\n(f) Let the barren rejoice with newborn children —\nFather, Father, hear our prayer.\n\nFULL: At early dawn we entreat You — O Awesome in Praise,\nToday we bow down — have mercy upon us.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "34": {
+    "hymnId": 34,
+    "englishTitle": "Father, Forgive Us",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father, forgive us (twice),\nWe sinners who receive Your goodness ungratefully,\nFather, forgive us.\nAs for holiness, we are not pure,\nAs for standing blameless, we have fallen short (twice).\nIf You should mark iniquities,\nNone among us could stand —\nHeavenly Father, please forgive us.\n\n......INTERLUDE..........\n\nSanctify us (twice),\nMake us useful for Your work,\nSanctify us.\nThe battles of the world, the battles of the devil (twice),\nDo not let them block our way;\nIn body and in spirit,\nLet our prayers suffer no hindrance,\nSanctify us.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "35": {
+    "hymnId": 35,
+    "englishTitle": "Today We Come to Pay Homage to You",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Today we have come to pay homage to You,\nYou alone will we worship and serve (twice).\nLowly we bow down in reverence\nTo lift up our voices unto You (twice),\nO Messiah.\nGlory be to You — praise be to You today,\nO Eledua, come down — come and dwell with us.\n\n.........INTERLUDE...........\n\nSOLO: Let this day be blessed and worthy for us,\nOwner of this day, we beseech You.\nFULL: Amen, amen, so let it be, O Father.\nSOLO: Let our lives be sweet as honey,\nOwner of this day, we beseech You.\nFULL: Amen, so let it be, O Father.\nSOLO: Let expectant mothers deliver safely in due season,\nLet the barren become mothers of children.\n\nFULL: Amen, amen, so let it be, O Father.\nSOLO: Let those seeking work find gainful labor,\nLet parents never suffer the loss of their children.\nFULL: Amen, amen, so let it be, O Father.\nLowly we bow down in reverence\nTo lift up our voices unto You (twice),\nO Messiah.\nGlory be to You — praise be to You today,\nO Eledua, come down — come and dwell with us."
+      }
+    ]
+  },
+  "36": {
+    "hymnId": 36,
+    "englishTitle": "Edumare, We Call Upon You Today",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Edumare, we call upon You on this day,\nFather — come and hear our cry (twice).\nWe called upon You in the past year, and You answered us;\nWhen the earthworm pays homage to the earth, the earth opens up for it;\nHomage to You on this day — we pay homage to You.\n\n.........INTERLUDE...........\n\nLet expectant mothers deliver safely, let the barren become mothers of children,\nLet parents never suffer loss;\nFather, come and hear our cry.\nLet the Spirit of Song rest upon us, the singers,\nLet the Spirit of the Drum rest upon us, the drummers,\nAnd upon the preacher of today — O Lord, accompany and guide him.\n\n.........INTERLUDE...........\n\nEdumare, we call upon You on this day,\nFather, come and hear our cry;\nAt the close of today's service,\nLet us return home with joy,\nLet us return home with joy (twice);\nAt the close of today's service,\nLet us return home with joy.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "37": {
+    "hymnId": 37,
+    "englishTitle": "Save Me, Father, I Beseech You",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Save me, Father, save me, I beseech You,\nSave me, Father, save me, I pray (twice),\nMighty Deliverer who saves all sinners (twice),\nAgainst You, You only, have I sinned, O Father;\nSave me, Father, save me, I beseech You,\nSave me, Father, save me, I pray."
+      },
+      {
+        "number": "2.",
+        "text": "I have come, Father, save me, I beseech You,\nI have come, Father, save me, I pray (twice),\nThe prodigal child has returned, I have come (twice),\nI have no one else to flee to, O Father,\nYou are the Rock of my salvation;\nI have come, Father, save me, I pray."
+      }
+    ]
+  },
+  "38": {
+    "hymnId": 38,
+    "englishTitle": "With Reverence We Bow to the God of Heaven",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "With deep reverence we bow down to the God of Heaven,\nWe know for a certainty that\nWhen the earthworm pays homage to the earth, the earth opens up;\nWhen a child honors his father, he labors and prospers until evening;\nGod of love, we pay homage to You — let our homage be accepted.\n\n..........INTERLUDE..........\n\nSOLO: We knock at the door of Blessing,\nFULL: We knock at the door of prosperity,\nWe knock at the door of childbearing,\nWe knock at the door of spiritual power,\nWe knock at the door of deep love,\nWe knock at the door of peace —\nCome and open unto us.\n\nFULL: God of love, we pay homage to You — let our homage be accepted.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "39": {
+    "hymnId": 39,
+    "englishTitle": "O Lord, We Have Come; Dwell With Us",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "O Lord, we have come; come and dwell with us (twice).\nYou have promised, O Lord,\nThat where two or three\nAre gathered together in Your name,\nYou will grant them their petitions;\nWe have come — come and grant us our petitions.\n\n..........INTERLUDE........\n\nSOLO: O King who heard Moses,\nFULL: O King who heard Daniel,\nO King who heard David —\nCome and grant us our petitions.\n\nFULL: You have promised, O Lord,\nThat where two or three\nAre gathered together in Your name,\nYou will grant them their petitions;\nWe have come — come and grant us our petitions.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "40": {
+    "hymnId": 40,
+    "englishTitle": "Father, We Meet Again in Jesus' Name",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father, we meet again in the name of Jesus,\nAnd we come to bow low beneath Your feet;\nAgain we lift up our voices unto You,\nTo seek Your mercy and to sing Your praise.",
+        "chorus": "CHORUS: Alas, we are unworthy of Your great love,\nWe have strayed far away from You;\nYet earnestly and tenderly You still call us,\nSo we have come — we return home, O Father."
+      },
+      {
+        "number": "2.",
+        "text": "We have strayed like sheep without a shepherd,\nWe are lost like a hound that cannot hear the hunter's voice;\nWe have wandered from Your side, O Father,\nForgive us, Father, and draw us close to Yourself.",
+        "chorus": "CHORUS: Alas, we are unworthy of Your great love."
+      },
+      {
+        "number": "3.",
+        "text": "SOLO: So we have come, we return home, O Father,\nFULL: So we have come, we return home, O Father.\nSOLO: Let our expectant mothers deliver safely,\nFULL: So we have come, we return home, O Father.\nSOLO: Let the barren rejoice with newborn children,\nFULL: So we have come, we return home, O Father.\nSOLO: Let our children live, that we may never bury them.",
+        "chorus": "CHORUS: Alas, we are unworthy of Your great love.\n\nAmen"
+      }
+    ]
+  },
+  "41": {
+    "hymnId": 41,
+    "englishTitle": "We Bow Down, O Father",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "We bow down, O Father,\nThe Seraphim Fellowship has come today (twice),\nO King of boundless bounty,\nUphold and strengthen us out of Zion;\nO Eledumare, send us help,\nAccept our burnt offering today,\nAnd fulfill all our petitions.\n\n......INTERLUDE.........\n\nNow we know that the Lord has saved us,\nHear us from Your holy habitation — O Eledumare.\n\n.......INTERLUDE........\n\nSOLO: Grant us the blessing of wealth,\nGrant us the blessing of children,\nGrant us peace.",
+        "chorus": "CHORUS: A nursing mother never hears the cry of her child\nWithout rushing in compassion;\nO Eledumare, good Father, come and grant it to us."
+      },
+      {
+        "number": "2.",
+        "text": "FULL: We bow down, O Father,\nThe Seraphim Fellowship has come today,\nO King of boundless bounty.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "42": {
+    "hymnId": 42,
+    "englishTitle": "Holy Father, We Have Come",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Holy Father, we beseech You, we have come\nInto Your Church, O Father (twice);\nO Savior, draw near to us — Awesome in Praise,\nO Savior, draw near to us — Awesome in Praise,\nO Savior, draw near to us — Awesome in Praise.\nGrant us wealth and grant us children\nWithin Your Church, O Father;\nO Savior, hear our voice — Awesome in Praise.\nGrant us wisdom and grant us understanding\nWithin Your Church, O Father;\nO Savior, hear our voice — Awesome in Praise,\nO Savior, hear our voice — Awesome in Praise,\nO Savior, hear our voice — Awesome in Praise.",
+        "chorus": "Amen"
+      }
+    ]
+  },
+  "43": {
+    "hymnId": 43,
+    "englishTitle": "Father, Your Children Bow as of Old",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "Father — we Your children bow down as in the past year,\nO Messiah, Deliverer and Father;\nWhen a child gives thanks for yesterday's kindness,\nHe receives yet another;\nWe render abundant thanksgiving,\nHeavenly Father, we thank You.\nAccept us, O Father who owns the earth — O Eledua,\nGod is our Father;\nWe pray You, breathe upon us, O Lord of Heaven,\nThat we may receive every blessing;\nCome and bless us — one by one, reaching every single soul."
+      }
+    ]
+  },
+  "44": {
+    "hymnId": 44,
+    "englishTitle": "All Sins in Secret and in Open",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "All sins committed in hidden places,\nAll sins committed in secret,\nWhich we have committed against You — O Lord of Heaven,\nMost High and Mighty One, forgive us.\n\n........INTERLUDE........\n\nWhen a garment becomes soiled,\nWe take it to the launderer;\nWhen a house becomes unclean,\nWe wash and cleanse our house.\nYours is the earth and the fullness thereof,\nFather, come and breathe upon us.\n\n.......INTERLUDE........\n\nFather, come and breathe upon us (twice),\nIn the prayers we shall offer unto You,\nFather, come and breathe upon us.\n\nSOLO: In our preaching today,\nFULL: Father, come and breathe upon us,\nSOLO: In the hymns we shall sing,\nFULL: Father, come and breathe upon us,\nSOLO: In our service of worship today,\nFULL: Father, come and breathe upon us,\nSOLO: Let us return home with joy,\nFULL: Father, come and breathe upon us.\n\nAll sins committed in hidden places,\nAll sins committed in secret,\nWhich we have committed against You — O Lord of Heaven,\nMost High and Mighty One — forgive us."
+      }
+    ]
+  },
+  "45": {
+    "hymnId": 45,
+    "englishTitle": "My God, Have Mercy Upon Me",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "ALL:\nMy God, have mercy upon me\nAccording to Your lovingkindness;\nAccording to the multitude of Your tender mercies,\nBlot out my transgressions.",
+        "chorus": "CHORUS: Forgive me, forgive me,\nThat I may do Your work unto the end. (twice)"
+      },
+      {
+        "number": "2.",
+        "text": "LEAD:\nWash me thoroughly and make me clean\nFrom all my iniquity;\nWash me in Your blood of Calvary,\nAnd I shall be whiter than snow-white cotton.",
+        "chorus": "CHORUS:\nForgive me, forgive me,\nThat I may do Your work unto the end. (twice)"
+      },
+      {
+        "number": "3.",
+        "text": "LEAD:\nCreate a new heart within me,\nClothe me with the power of the Spirit,\nThat I may sing the song of redemption,\nAnd my tongue may praise Your glory.",
+        "chorus": "CHORUS:\nForgive me, forgive me,\nThat I may do Your work unto the end. (twice)"
+      },
+      {
+        "number": "4.",
+        "text": "LEAD:\nYou do not desire a sin offering,\nBut a broken and contrite heart;\nIn humility I bow down before You —\nAt Your altar, accept my offering.",
+        "chorus": "CHORUS:\nForgive me, forgive me,\nThat I may do Your work unto the end. (twice)"
+      }
+    ]
+  },
   "46": {
     "hymnId": 46,
     "englishTitle": "AWAKE my soul and with the sun",
