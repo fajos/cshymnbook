@@ -16,76 +16,91 @@ export const DailyHymnCard: React.FC<DailyHymnCardProps> = React.memo(({ theme, 
   if (!daily || !daily.hymn) return null;
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.border }]}>
-      {/* Top Banner Row */}
-      <View style={styles.topRow}>
-        <View style={styles.titleRow}>
-          <Ionicons name="sunny" size={17} color={theme.accentGold} />
-          <Text style={[styles.badgeLabel, { color: theme.accentGold }]}>
-            HYMN OF THE DAY
-          </Text>
-          <Text style={[styles.dateText, { color: theme.textMuted }]}>
-            • {daily.dateString}
-          </Text>
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: theme.primaryDark,
+          borderColor: theme.accentGold + '99',
+        },
+      ]}
+    >
+      {/* Top Liturgical Gold Accent Strip */}
+      <View style={[styles.goldAccentBar, { backgroundColor: theme.accentGold }]} />
+
+      <View style={styles.cardInner}>
+        {/* Top Banner Row */}
+        <View style={styles.topRow}>
+          <View style={styles.titleRow}>
+            <View style={[styles.sunChip, { backgroundColor: theme.accentGold + '2A' }]}>
+              <Ionicons name="sunny" size={14} color="#FCD34D" />
+            </View>
+            <Text style={styles.badgeLabel}>HYMN OF THE DAY</Text>
+            <Text style={styles.dateText} numberOfLines={1}>
+              • {daily.dateString}
+            </Text>
+          </View>
+
+          <TouchableOpacity
+            onPress={() => setCollapsed(!collapsed)}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            style={styles.collapseBtn}
+          >
+            <Ionicons
+              name={collapsed ? 'chevron-down' : 'chevron-up'}
+              size={16}
+              color="rgba(255, 255, 255, 0.85)"
+            />
+          </TouchableOpacity>
         </View>
 
-        <TouchableOpacity
-          onPress={() => setCollapsed(!collapsed)}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          style={styles.collapseBtn}
-        >
-          <Ionicons
-            name={collapsed ? 'chevron-down' : 'chevron-up'}
-            size={16}
-            color={theme.textMuted}
-          />
-        </TouchableOpacity>
+        {!collapsed && (
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => onPressHymn(daily.hymn.id)}
+            style={styles.contentBox}
+          >
+            <View style={styles.hymnHeaderRow}>
+              <View style={styles.numberBadge}>
+                <Text style={styles.numberText}>
+                  {daily.hymn.hymn_number}
+                </Text>
+              </View>
+
+              <View style={[styles.themePill, { backgroundColor: theme.accentGold + '26' }]}>
+                <Text style={styles.themePillText} numberOfLines={1}>
+                  {daily.themeTitle}
+                </Text>
+              </View>
+            </View>
+
+            <Text style={styles.hymnTitle} numberOfLines={2}>
+              {daily.hymn.title}
+            </Text>
+
+            {daily.hymn.english_title ? (
+              <Text style={styles.englishTitle} numberOfLines={1}>
+                {daily.hymn.english_title}
+              </Text>
+            ) : null}
+
+            {daily.verseExcerpt ? (
+              <View style={[styles.excerptBox, { borderLeftColor: theme.accentGold }]}>
+                <Text style={styles.verseExcerpt} numberOfLines={2}>
+                  "{daily.verseExcerpt}"
+                </Text>
+              </View>
+            ) : null}
+
+            <View style={styles.actionFooter}>
+              <View style={[styles.actionButton, { backgroundColor: theme.accentGold }]}>
+                <Text style={styles.actionText}>Read & Sing Hymn</Text>
+                <Ionicons name="arrow-forward" size={14} color="#111827" />
+              </View>
+            </View>
+          </TouchableOpacity>
+        )}
       </View>
-
-      {!collapsed && (
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => onPressHymn(daily.hymn.id)}
-          style={styles.contentBox}
-        >
-          <View style={styles.hymnHeaderRow}>
-            <View style={[styles.numberBadge, { backgroundColor: theme.primary + '18' }]}>
-              <Text style={[styles.numberText, { color: theme.primary }]}>
-                {daily.hymn.hymn_number}
-              </Text>
-            </View>
-
-            <View style={[styles.themePill, { backgroundColor: theme.borderLight }]}>
-              <Text style={[styles.themePillText, { color: theme.textSecondary }]} numberOfLines={1}>
-                {daily.themeTitle}
-              </Text>
-            </View>
-          </View>
-
-          <Text style={[styles.hymnTitle, { color: theme.text }]} numberOfLines={1}>
-            {daily.hymn.title}
-          </Text>
-
-          {daily.hymn.english_title ? (
-            <Text style={[styles.englishTitle, { color: theme.accentGold }]} numberOfLines={1}>
-              {daily.hymn.english_title}
-            </Text>
-          ) : null}
-
-          {daily.verseExcerpt ? (
-            <Text style={[styles.verseExcerpt, { color: theme.textSecondary }]} numberOfLines={2}>
-              "{daily.verseExcerpt}"
-            </Text>
-          ) : null}
-
-          <View style={styles.actionRow}>
-            <Text style={[styles.actionText, { color: theme.primary }]}>
-              Read & Sing Hymn
-            </Text>
-            <Ionicons name="arrow-forward" size={14} color={theme.primary} />
-          </View>
-        </TouchableOpacity>
-      )}
     </View>
   );
 });
@@ -94,15 +109,22 @@ const styles = StyleSheet.create({
   card: {
     marginHorizontal: 16,
     marginTop: 10,
-    marginBottom: 6,
+    marginBottom: 8,
     borderRadius: 16,
-    borderWidth: 1,
-    padding: 14,
-    elevation: 2,
+    borderWidth: 1.5,
+    overflow: 'hidden',
+    elevation: 5,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+  },
+  goldAccentBar: {
+    height: 3.5,
+    width: '100%',
+  },
+  cardInner: {
+    padding: 15,
   },
   topRow: {
     flexDirection: 'row',
@@ -114,72 +136,107 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     flex: 1,
+    paddingRight: 8,
+  },
+  sunChip: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   badgeLabel: {
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '800',
-    letterSpacing: 0.6,
+    letterSpacing: 0.8,
+    color: '#FCD34D',
   },
   dateText: {
     fontSize: 11,
     fontWeight: '500',
+    color: 'rgba(255, 255, 255, 0.72)',
+    flexShrink: 1,
   },
   collapseBtn: {
-    padding: 2,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   contentBox: {
-    marginTop: 10,
+    marginTop: 12,
   },
   hymnHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   numberBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 3.5,
+    borderRadius: 7,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
   },
   numberText: {
     fontSize: 12,
     fontWeight: '800',
+    color: '#FFFFFF',
   },
   themePill: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-    maxWidth: 200,
+    paddingHorizontal: 9,
+    paddingVertical: 3.5,
+    borderRadius: 7,
+    maxWidth: 210,
   },
   themePillText: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: '700',
+    color: '#FDE68A',
   },
   hymnTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    lineHeight: 22,
-    marginBottom: 2,
+    fontSize: 17.5,
+    fontWeight: '800',
+    lineHeight: 23,
+    color: '#FFFFFF',
+    marginBottom: 3,
   },
   englishTitle: {
     fontSize: 13,
     fontWeight: '600',
     fontStyle: 'italic',
-    marginBottom: 6,
+    color: '#FDE68A',
+    marginBottom: 8,
+  },
+  excerptBox: {
+    borderLeftWidth: 2.5,
+    paddingLeft: 10,
+    marginTop: 2,
+    marginBottom: 12,
   },
   verseExcerpt: {
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 19,
     fontStyle: 'italic',
-    marginBottom: 10,
+    color: 'rgba(255, 255, 255, 0.86)',
   },
-  actionRow: {
+  actionFooter: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+  },
+  actionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+    borderRadius: 20,
   },
   actionText: {
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: '#111827',
   },
 });
