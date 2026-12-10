@@ -17,10 +17,99 @@ export interface HymnTuneInfo {
   arranger?: string;
   allTunes?: HymnTuneSubentry[];
   selectedFileName: string;
+  isMeterFallback?: boolean;
+  meterFallbackLabel?: string;
 }
 
-// Bundled mapping from assets/data/hymnTunes.json (385 C&S hymns)
+// Bundled mapping from assets/data/hymnTunes.json (385+ C&S hymns)
 const hymnTunesData: Record<string, HymnTuneInfo> = require('../../assets/data/hymnTunes.json');
+
+interface MeterTunePreset {
+  label: string;
+  tunes: HymnTuneSubentry[];
+}
+
+/**
+ * Curated standard church tunes ALREADY hosted on Cloudflare R2 (organ + piano MP3s),
+ * keyed by canonical poetic meter so hymns without a dedicated recording can still be
+ * sung with an exact-meter accompaniment.
+ */
+const COMPATIBLE_METER_TUNES: Record<string, MeterTunePreset> = {
+  LM: {
+    label: 'Compatible L.M. (8.8.8.8) Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'DUKE STREET', composer: 'John L. Hatton, 1793', fileName: 'tid0078ORJDBdhka5.mp3' },
+      { tuneOrder: 'ii', tuneName: 'QUEBEC', composer: 'Henry Baker, 1854', fileName: 'tid0300X6avJkyk0i.mp3' },
+      { tuneOrder: 'iii', tuneName: 'TRURO', composer: 'Charles Burney, 1769', fileName: 'tid0400tJwWSTKwl1.mp3' },
+    ],
+  },
+  CM: {
+    label: 'Compatible C.M. (8.6.8.6) Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'ST. ANNE', composer: 'attr. William Croft, 1708', fileName: 'tid0343MrT5xn6R7y.mp3' },
+      { tuneOrder: 'ii', tuneName: 'MARTYRDOM (Wilson)', composer: 'Hugh Wilson, 1824', fileName: 'tid0218K4ygysaXlb.mp3' },
+      { tuneOrder: 'iii', tuneName: 'ST. PETER (Reinagle)', composer: 'Alexander Robert Reinagle, 1836', fileName: 'tid0365XWqRjMsVxz.mp3' },
+    ],
+  },
+  SM: {
+    label: 'Compatible S.M. (6.6.8.6) Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'VENICE', composer: 'William Amps, 1853', fileName: 'tid0405y1zmfRBBwT.mp3' },
+      { tuneOrder: 'ii', tuneName: 'SILCHESTER', composer: 'Henri Abraham César Malan, 1787-1864', fileName: 'tid0326YqVxSCzU3s.mp3' },
+      { tuneOrder: 'iii', tuneName: 'TRENTHAM', composer: 'Robert Jackson, 1888', fileName: 'tid0399SjCcTxARFQ.mp3' },
+    ],
+  },
+  '7S': {
+    label: 'Compatible 7s (7.7.7.7) Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'INNOCENTS', composer: 'French melody, 13th cent.', fileName: 'tid0171NY9wHzZw4s.mp3' },
+      { tuneOrder: 'ii', tuneName: "PLEYEL'S HYMN", composer: 'Ignaz Joseph Pleyel, 1790', fileName: 'tid0295MAUxAtac1s.mp3' },
+      { tuneOrder: 'iii', tuneName: 'HENDON', composer: 'Henri Abraham César Malan, 1827', fileName: 'tid0152XDYHBDWQ35.mp3' },
+    ],
+  },
+  '8787': {
+    label: 'Compatible 8.7.8.7 Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'AUSTRIA', composer: 'Francis Joseph Haydn, 1797', fileName: 'tid0023azOqchDNxA.mp3' },
+      { tuneOrder: 'ii', tuneName: 'CONVERSE', composer: 'Charles C. Converse, 1868', fileName: 'tid0060mVIYgPUN8y.mp3' },
+      { tuneOrder: 'iii', tuneName: 'DISMISSAL (Viner)', composer: 'William Litton Viner, 1845', fileName: 'tid0073joS6W9mIjx.mp3' },
+    ],
+  },
+  '7676': {
+    label: 'Compatible 7.6.7.6 Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'AURELIA', composer: 'Samuel S. Wesley, 1864', fileName: 'tid0020f6pGmE9SXT.mp3' },
+      { tuneOrder: 'ii', tuneName: 'WEBB', composer: 'George James Webb, 1837', fileName: 'tid0414OUkGVXfk6p.mp3' },
+    ],
+  },
+  '10S': {
+    label: 'Compatible 10s (10.10.10.10) Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'EVENTIDE (Monk)', composer: 'William Henry Monk, 1861', fileName: 'tid0091otKx1x7jm8.mp3' },
+    ],
+  },
+  '6S8S': {
+    label: 'Compatible 6s & 8s Tune',
+    tunes: [
+      { tuneOrder: 'i', tuneName: 'LENOX (Edson)', composer: 'Lewis Edson, 1782', fileName: 'tid0201aFE8B9gM6d.mp3' },
+      { tuneOrder: 'ii', tuneName: 'HANOVER (Croft)', composer: 'attr. William Croft, 1708', fileName: 'tid0142gh9RlrrD2q.mp3' },
+    ],
+  },
+};
+
+function detectMeterKey(meter?: string): string | null {
+  if (!meter || !meter.trim()) return null;
+  const upper = meter.toUpperCase();
+  if (/\b(D\.?\s*L\.?\s*M\.?|L\.?\s*M\.?)\b/.test(upper) || /8\.8\.8\.8/.test(upper)) return 'LM';
+  if (/\b(D\.?\s*C\.?\s*M\.?|C\.?\s*M\.?)\b/.test(upper) || /8\.6\.8\.6/.test(upper)) return 'CM';
+  if (/\b(D\.?\s*S\.?\s*M\.?|S\.?\s*M\.?)\b/.test(upper) || /6\.6\.8\.6/.test(upper)) return 'SM';
+  if (/7\.6\.7\.6|7S\.?\s*6S/.test(upper)) return '7676';
+  if (/8\.7\.8\.7|8S\.?\s*7S/.test(upper)) return '8787';
+  if (/10\.10\.10\.10|\b10S\b/.test(upper)) return '10S';
+  if (/7\.7\.7\.7|\b7S\b/.test(upper)) return '7S';
+  if (/6\.6\.6\.6\.8\.8|6S\.?\s*8S|6\.8S/.test(upper)) return '6S8S';
+  return null;
+}
 
 /**
  * Base CDN endpoint for streaming hymn audio.
@@ -30,9 +119,36 @@ export const TUNE_CDN_BASE_URL = 'https://pub-b4f0c6d4ce79432b9b0d7d5417700a4b.r
 
 /**
  * Retrieves tune metadata for a given hymn ID if available.
+ * Falls back to a curated compatible-meter church tune already hosted on R2
+ * when `meter` matches a standard poetic meter.
  */
-export function getHymnTune(hymnId: number): HymnTuneInfo | null {
-  return hymnTunesData[String(hymnId)] || (hymnTunesData as any)[hymnId] || null;
+export function getHymnTune(
+  hymnId: number,
+  meter?: string,
+  hymnNumber?: string,
+  title?: string
+): HymnTuneInfo | null {
+  const direct = hymnTunesData[String(hymnId)] || (hymnTunesData as any)[hymnId];
+  if (direct) return direct;
+
+  const meterKey = detectMeterKey(meter);
+  if (!meterKey) return null;
+
+  const preset = COMPATIBLE_METER_TUNES[meterKey];
+  if (!preset || preset.tunes.length === 0) return null;
+
+  const primary = preset.tunes[0];
+  return {
+    hymnId,
+    hymnNumber: hymnNumber || '',
+    title: title || '',
+    tuneName: primary.tuneName,
+    composer: primary.composer,
+    allTunes: preset.tunes,
+    selectedFileName: primary.fileName,
+    isMeterFallback: true,
+    meterFallbackLabel: preset.label,
+  };
 }
 
 /**

@@ -871,9 +871,430 @@ export const HYMN_SOLFA_LIBRARY: Record<number, VerifiedHymnSolfa> = {
 };
 
 /**
- * Get verified Sol-fa for a hymn ID if available.
- * Returns null if no verified tune exists for this hymn.
+ * Verified classic church tune Tonic Sol-fa library keyed by normalized tune name.
+ * Shared automatically across all hymns whose dedicated or compatible-meter tune matches.
  */
-export function getVerifiedHymnSolfa(hymnId: number): VerifiedHymnSolfa | null {
-  return HYMN_SOLFA_LIBRARY[hymnId] || null;
+interface TuneSolfaEntry {
+  tuneTitle: string;
+  composerOrOrigin: string;
+  meterName: string;
+  keySignature: string;
+  timeSignature: string;
+  tempoGuidance: string;
+  scope: SolfaScope;
+  solfaNotation: string;
+  notes?: string;
+}
+
+const VERIFIED_TUNE_SOLFA: Record<string, TuneSolfaEntry> = {
+  'DUKE STREET': {
+    tuneTitle: 'DUKE STREET',
+    composerOrOrigin: 'John L. Hatton (1793)',
+    meterName: 'L.M. (8.8.8.8)',
+    keySignature: 'Key D / E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Bold, stately processional • 96 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| d : - | m : f | s : l | t : d\' | t : l | s : - |\n' +
+      '| s : - | s : s | l : s | f : m | r : - | - : - |\n' +
+      '| m : - | m : r | d : m | s : d\' | l : s | f : m | r : - |\n' +
+      '| s : - | l : t | d\' : f | m : - | r : - | d : - ||',
+    notes: 'Classic Long Meter tune widely sung to "Jesus Shall Reign" and L.M. praise hymns.',
+  },
+  QUEBEC: {
+    tuneTitle: 'QUEBEC (Hesperus)',
+    composerOrOrigin: 'Henry Baker (1854)',
+    meterName: 'L.M. (8.8.8.8)',
+    keySignature: 'Key F major',
+    timeSignature: '3/2 (Flowing Triple)',
+    tempoGuidance: 'Warm and devotional • 92 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| m : - | m : f | s : - | f : - | m : r | d : - |\n' +
+      '| r : - | m : f | m : - | r : - | - : - ||',
+    notes: 'Lyrical Long Meter tune suited to contemplative and prayerful L.M. hymns.',
+  },
+  TRURO: {
+    tuneTitle: 'TRURO',
+    composerOrOrigin: 'Charles Burney (1769)',
+    meterName: 'L.M. (8.8.8.8)',
+    keySignature: 'Key D / E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Triumphant and bright • 100 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| d : - | m : -.f | s : - | s : - | l : t | d\' : - | s : - |\n' +
+      '| d\' : - | t : l | s : f | m : - | r : - | d : - ||',
+    notes: 'Vigorous 18th-century Long Meter praise tune.',
+  },
+  ROCKINGHAM: {
+    tuneTitle: 'ROCKINGHAM (Miller)',
+    composerOrOrigin: 'Edward Miller (1790)',
+    meterName: 'L.M. (8.8.8.8)',
+    keySignature: 'Key E♭ major',
+    timeSignature: '3/4 (Solemn Triple)',
+    tempoGuidance: 'Reverent and expressive • 84 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| d | m : f : r | d : - : m | s : - : l | s : - : s |\n' +
+      '| d\' : - : t | l : - : s | s : f : m | m : r : r |\n' +
+      '| s : - : l | t : - : s | d\' : m : fe | s : - : d |\n' +
+      '| f : - : m | r : - : d | d.r : m : r | d : - ||',
+    notes: 'Classic Passiontide and communion Long Meter tune ("When I Survey the Wondrous Cross").',
+  },
+  'ST. ANNE': {
+    tuneTitle: 'ST. ANNE',
+    composerOrOrigin: 'attr. William Croft (1708)',
+    meterName: 'C.M. (8.6.8.6)',
+    keySignature: 'Key C major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Majestic and steady • 92 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s | m : l | s : d\' | d\' : t | d\' : s |\n' +
+      '| d\' : s | l : fe | s : - | - : t |\n' +
+      '| d\' : l | r\' : t | d\' : l | t : s |\n' +
+      '| l : d\' | r\' : t | d\' : - | - ||',
+    notes: 'Venerable Common Meter anthem tune ("O God, Our Help in Ages Past").',
+  },
+  MARTYRDOM: {
+    tuneTitle: 'MARTYRDOM (Wilson)',
+    composerOrOrigin: 'Hugh Wilson (1824)',
+    meterName: 'C.M. (8.6.8.6)',
+    keySignature: 'Key G / A♭ major',
+    timeSignature: '3/4 (Flowing Triple)',
+    tempoGuidance: 'Reflective and tender • 88 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s, | d : -.r | d : l, | s, : d | m : -.r | d : m | s : -.m | r : - |\n' +
+      '| m | s : -.m | d : m | r : -.d | l, : s, | d : -.r | m : r | d : - ||',
+    notes: 'Beloved Scottish Common Meter melody widely sung across Yoruba C&S and CMS hymnals.',
+  },
+  'ST. PETER': {
+    tuneTitle: 'ST. PETER (Reinagle)',
+    composerOrOrigin: 'Alexander Robert Reinagle (1836)',
+    meterName: 'C.M. (8.6.8.6)',
+    keySignature: 'Key D / E♭ major',
+    timeSignature: '3/4 (Moderate Triple)',
+    tempoGuidance: 'Joyful and warm • 94 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s | d\' : t | l : s | s : f | m : m | r : d | f : m | m : r |\n' +
+      '| r | f : m | l : s | s : fe | s : m | r : d | d : t, | d : - ||',
+    notes: 'Classic Common Meter tune paired with "How Sweet the Name of Jesus Sounds".',
+  },
+  'ST. AGNES': {
+    tuneTitle: 'ST. AGNES (Dykes)',
+    composerOrOrigin: 'John Bacchus Dykes (1866)',
+    meterName: 'C.M. (8.6.8.6)',
+    keySignature: 'Key G major',
+    timeSignature: '3/4 (Gentle Triple)',
+    tempoGuidance: 'Tender and devotional • 86 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m : m : m | r : - : m | f : - : t, | d : - : - |\n' +
+      '| s, : s, : s, | m : - : r | r : - : - | - : - : - |\n' +
+      '| f : f : m | r : - : d | t, : - : l, | s, : - : - |\n' +
+      '| s, : l, : d | m : - : r | d : - : - ||',
+    notes: 'Intimate devotional C.M. melody ("Jesus, the Very Thought of Thee").',
+  },
+  'NEW BRITAIN': {
+    tuneTitle: 'NEW BRITAIN (Amazing Grace)',
+    composerOrOrigin: 'Columbian Harmony (1829)',
+    meterName: 'C.M. (8.6.8.6)',
+    keySignature: 'Key G major',
+    timeSignature: '3/4 (Graceful Triple)',
+    tempoGuidance: 'Soulful and unhurried • 82 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s, | d : - : m.d | m : - : r | d : - : l, | s, : - : s, |\n' +
+      '| d : - : m.d | m : - : r | s : - : - | - : - : m |\n' +
+      '| s : -.m : s.m | d : - : s, | l, : -.d : d.l, | s, : - : s, |\n' +
+      '| d : - : m.d | m : - : r | d : - : - ||',
+    notes: 'Pentatonic Common Meter melody universally recognized from "Amazing Grace".',
+  },
+  VENICE: {
+    tuneTitle: 'VENICE',
+    composerOrOrigin: 'William Amps (1853)',
+    meterName: 'S.M. (6.6.8.6)',
+    keySignature: 'Key E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Dignified and measured • 90 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| m : - | m : f | s : - | s : - | l : s | f : m | r : - |\n' +
+      '| s : - | f : m | r : d | t, : - | d : - ||',
+    notes: 'Widely used Short Meter tune across the C&S and CMS hymnbooks.',
+  },
+  SILCHESTER: {
+    tuneTitle: 'SILCHESTER',
+    composerOrOrigin: 'Henri Abraham César Malan (1827)',
+    meterName: 'S.M. (6.6.8.6)',
+    keySignature: 'Key F major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Clear and joyful • 96 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| m : - | d : r | m : f | s : - | m : - | f : m | r : d | r : - ||',
+    notes: 'Bright Short Meter melody suited to praise and consecration hymns.',
+  },
+  TRENTHAM: {
+    tuneTitle: 'TRENTHAM',
+    composerOrOrigin: 'Robert Jackson (1888)',
+    meterName: 'S.M. (6.6.8.6)',
+    keySignature: 'Key F major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Prayerful and legato • 86 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m : - | m : r | d : - | d : - | r : - | m : f | m : - | r : - |\n' +
+      '| s : - | l : s | s : f | m : r | d : - | r : - | d : - ||',
+    notes: 'Devotional Short Meter tune ("Breathe on Me, Breath of God").',
+  },
+  INNOCENTS: {
+    tuneTitle: 'INNOCENTS',
+    composerOrOrigin: 'French Melody (13th cent.)',
+    meterName: '7.7.7.7 (7s)',
+    keySignature: 'Key E / D major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Crisp and celebratory • 100 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m : -.f | s : d\' | t : l | s : - |\n' +
+      '| d : -.r | m : s | f : m | r : - |\n' +
+      '| m : -.f | s : d\' | t : l | s : - |\n' +
+      '| l : s | f : m | r : r | d : - ||',
+    notes: 'Classic 7s hymn tune ("Songs of Praise the Angels Sang" / "Conquering Kings").',
+  },
+  "PLEYEL'S HYMN": {
+    tuneTitle: "PLEYEL'S HYMN",
+    composerOrOrigin: 'Ignaz Joseph Pleyel (1790)',
+    meterName: '7.7.7.7 (7s)',
+    keySignature: 'Key G major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Graceful and lyrical • 94 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m : s | r : -.m | f : r | m : - |\n' +
+      '| m : s | r : -.m | f : r | d : - |\n' +
+      '| r : m | f : r | m : f | s : - |\n' +
+      '| m : s | r : -.m | f : r | d : - ||',
+    notes: 'Elegant 18th-century 7s melody arranged from Pleyel\'s string quartet.',
+  },
+  HENDON: {
+    tuneTitle: 'HENDON',
+    composerOrOrigin: 'Henri Abraham César Malan (1827)',
+    meterName: '7.7.7.7 (7s)',
+    keySignature: 'Key G major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Earnest and flowing • 96 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| d : d | m : d | s : -.f | m : - |\n' +
+      '| m : m | s : m | r : -.d | r : - |\n' +
+      '| d : m | s : l | s : f | m : - |\n' +
+      '| f : m | r : d | m : r | d : - ||',
+    notes: 'Classic consecration tune ("Take My Life, and Let It Be").',
+  },
+  AUSTRIA: {
+    tuneTitle: 'AUSTRIA',
+    composerOrOrigin: 'Franz Joseph Haydn (1797)',
+    meterName: '8.7.8.7.D',
+    keySignature: 'Key F major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Grand and jubilant • 96 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| d : -.r | m : r | f : m | r.t, : d |\n' +
+      '| l : s | f : m | r : m.d | s : - ||',
+    notes: 'Triumphant 8.7.8.7.D tune ("Glorious Things of Thee Are Spoken").',
+  },
+  CONVERSE: {
+    tuneTitle: 'CONVERSE',
+    composerOrOrigin: 'Charles C. Converse (1868)',
+    meterName: '8.7.8.7.D',
+    keySignature: 'Key F major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Warm and reassuring • 92 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s : -.s | l : s | m : d | l, : - | s, : -.d | m : d | s : m | r : - |\n' +
+      '| s : -.s | l : s | m : d | l, : - | s, : -.d | m : r | d : - | - : - |\n' +
+      '| r : -.de | r : m | f : r | m : - | l : -.l | s : m | m : r | r : - |\n' +
+      '| s : -.s | l : s | m : d | l, : - | s, : -.d | m : r | d : - | - : - ||',
+    notes: 'Beloved gospel 8.7.8.7.D tune ("What a Friend We Have in Jesus").',
+  },
+  DISMISSAL: {
+    tuneTitle: 'DISMISSAL (Viner)',
+    composerOrOrigin: 'William Litton Viner (1845)',
+    meterName: '8.7.8.7.4.7',
+    keySignature: 'Key E♭ major',
+    timeSignature: '3/4 (Moderate Triple)',
+    tempoGuidance: 'Warm and steady • 92 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| d : m : s | d\' : - : s | l : s : f | m : - : - |\n' +
+      '| r : m : f | s : f : m | r : - : - ||',
+    notes: 'Classic benediction and closing hymn tune.',
+  },
+  AURELIA: {
+    tuneTitle: 'AURELIA',
+    composerOrOrigin: 'Samuel Sebastian Wesley (1864)',
+    meterName: '7.6.7.6.D',
+    keySignature: 'Key E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Processional majesty • 92 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m | m : m | f : m | m : - | r : d | d : l, | d : t, | d : - |\n' +
+      '| m | m : m | f : m | m : - | r : d | r : m | r : - | - : - |\n' +
+      '| s | s : s | l : s | s : - | f : m | l : s | f : m | r : - |\n' +
+      '| m | f : s | l : d\' | s : - | m : r | d : - | - ||',
+    notes: 'Iconic 7.6.7.6.D church processional tune ("The Church\'s One Foundation").',
+  },
+  WEBB: {
+    tuneTitle: 'WEBB',
+    composerOrOrigin: 'George James Webb (1837)',
+    meterName: '7.6.7.6.D',
+    keySignature: 'Key B♭ major',
+    timeSignature: '4/4 (March Time)',
+    tempoGuidance: 'Energetic and resolute • 104 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| s, | d : -.d | m : d | d : - | l, : d | s, : d | r : m | r : - |\n' +
+      '| s, | d : -.d | m : d | d : - | l, : d | s, : d | m : r | d : - |\n' +
+      '| s, | r : -.r | d : r | m : - | m : m | s : m | r : d | r : - |\n' +
+      '| s, | d : -.d | m : d | d : - | l, : d | s, : d | m : r | d : - ||',
+    notes: 'Marching 7.6.7.6.D melody ("Stand Up, Stand Up for Jesus").',
+  },
+  EVENTIDE: {
+    tuneTitle: 'EVENTIDE (Monk)',
+    composerOrOrigin: 'William Henry Monk (1861)',
+    meterName: '10.10.10.10 (10s)',
+    keySignature: 'Key E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Calm, evening reverence • 84 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| m : - | m : r | d : - | s : - | l : s | s : f | m : - | - : - |\n' +
+      '| m : - | f : s | l : - | s : - | f : r | m : fe | s : - | - : - |\n' +
+      '| m : - | m : r | d : - | s : - | s : f | f : m | r : - | - : - |\n' +
+      '| r : - | m : f | m : r | d : f | m : - | r : - | d : - | - : - ||',
+    notes: 'Beloved 10s evening hymn tune ("Abide With Me").',
+  },
+  LENOX: {
+    tuneTitle: 'LENOX (Edson)',
+    composerOrOrigin: 'Lewis Edson (1782)',
+    meterName: '6.6.6.6.8.8 (6s & 8s)',
+    keySignature: 'Key B♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Joyful and triumphant • 100 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| s, | d : d | r : r | m : - | - : m | f : m | r : d | r : - ||',
+    notes: 'Classic 6s & 8s tune ("Arise, My Soul, Arise").',
+  },
+  HANOVER: {
+    tuneTitle: 'HANOVER (Croft)',
+    composerOrOrigin: 'attr. William Croft (1708)',
+    meterName: '10.10.11.11',
+    keySignature: 'Key G / A major',
+    timeSignature: '3/4 (Majestic Triple)',
+    tempoGuidance: 'Regal and uplifting • 98 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| s, | d : d : r | m : - : s | d : r : t, | d : - : r |\n' +
+      '| m : r : d | t, : - : d | r : d.t, : l, | s, : - ||',
+    notes: 'Majestic praise melody ("O Worship the King").',
+  },
+  NICAEA: {
+    tuneTitle: 'NICAEA (Dykes)',
+    composerOrOrigin: 'John Bacchus Dykes (1861)',
+    meterName: '11.12.12.10',
+    keySignature: 'Key D / E♭ major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Reverent and majestic • 92 BPM',
+    scope: 'full_stanza',
+    solfaNotation:
+      '| d : d | m : m | s : - | s : - | l : - | l : l | s : - | m : - |\n' +
+      '| s : -.s | s : s | d\' : - | t : s | r : s | l : -.s | s : - | - : - |\n' +
+      '| d : d | m : m | s : - | s : - | l : -.l | l : l | s : - | s : - |\n' +
+      '| d\' : - | s : s | l : - | m : - | f : r | r : -.d | d : - | - : - ||',
+    notes: 'Iconic Trinity Sunday hymn tune ("Holy, Holy, Holy").',
+  },
+  'EASTER HYMN': {
+    tuneTitle: 'EASTER HYMN',
+    composerOrOrigin: 'Lyra Davidica (1708)',
+    meterName: '7.7.7.7 with Alleluia',
+    keySignature: 'Key C major',
+    timeSignature: '4/4 (Common Time)',
+    tempoGuidance: 'Triumphant Easter jubilation • 102 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| d : m | s : d | f : l | l : s |\n' +
+      '| m.f : s.d | f : m.f | m : r | d : - ||',
+    notes: 'Celebratory resurrection melody ("Jesus Christ Is Risen Today").',
+  },
+  'ST. GERTRUDE': {
+    tuneTitle: 'ST. GERTRUDE',
+    composerOrOrigin: 'Arthur Seymour Sullivan (1871)',
+    meterName: '6.5.6.5.D with Refrain',
+    keySignature: 'Key E♭ major',
+    timeSignature: '4/4 (Processional March)',
+    tempoGuidance: 'Bold marching tempo • 108 BPM',
+    scope: 'incipit',
+    solfaNotation:
+      '| s : s | s : s | s : -.l | s : - | r : r | d : r | m : - | - : - ||',
+    notes: 'Classic Christian warfare processional ("Onward, Christian Soldiers").',
+  },
+};
+
+function findVerifiedTuneSolfa(tuneName?: string): TuneSolfaEntry | null {
+  if (!tuneName) return null;
+  const upper = tuneName.toUpperCase().trim();
+  if (VERIFIED_TUNE_SOLFA[upper]) return VERIFIED_TUNE_SOLFA[upper];
+  // Match stripped parenthetical e.g. "MARTYRDOM (Wilson)" -> "MARTYRDOM"
+  const base = upper.replace(/\s*\([^)]*\)\s*/g, '').trim();
+  if (VERIFIED_TUNE_SOLFA[base]) return VERIFIED_TUNE_SOLFA[base];
+  return null;
+}
+
+/**
+ * Get verified Sol-fa for a hymn ID (or its active/compatible tune) if available.
+ * Returns null if no verified tune notation exists.
+ */
+export function getVerifiedHymnSolfa(
+  hymnId: number,
+  activeTuneName?: string,
+  hymnNumber?: string,
+  isMeterFallback?: boolean
+): VerifiedHymnSolfa | null {
+  // If user selected a specific tune with verified notation, prefer exact match when no dedicated hymn entry exists
+  const direct = HYMN_SOLFA_LIBRARY[hymnId];
+  if (direct && !isMeterFallback) return direct;
+
+  const tuneSolfa = findVerifiedTuneSolfa(activeTuneName);
+  if (tuneSolfa) {
+    return {
+      hymnId,
+      hymnNumber: hymnNumber || '',
+      tuneTitle: tuneSolfa.tuneTitle,
+      composerOrOrigin: tuneSolfa.composerOrOrigin,
+      meterName: tuneSolfa.meterName,
+      keySignature: tuneSolfa.keySignature,
+      timeSignature: tuneSolfa.timeSignature,
+      tempoGuidance: tuneSolfa.tempoGuidance,
+      scope: tuneSolfa.scope,
+      scopeLabel: isMeterFallback
+        ? 'Compatible Meter Tune Sol-fa'
+        : tuneSolfa.scope === 'full_stanza'
+        ? 'Full Stanza Melody'
+        : 'Opening Incipit',
+      solfaNotation: tuneSolfa.solfaNotation,
+      notes: tuneSolfa.notes,
+    };
+  }
+
+  return direct || null;
 }

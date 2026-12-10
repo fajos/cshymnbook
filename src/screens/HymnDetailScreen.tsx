@@ -132,7 +132,10 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
   }, [hymnId]);
 
   // Audio Player State & Setup (Modern expo-audio for New Architecture & iOS)
-  const hymnTune = React.useMemo(() => (hymn ? getHymnTune(hymn.id) : null), [hymn?.id]);
+  const hymnTune = React.useMemo(
+    () => (hymn ? getHymnTune(hymn.id, hymn.meter, hymn.hymn_number, hymn.title) : null),
+    [hymn?.id, hymn?.meter, hymn?.hymn_number, hymn?.title]
+  );
   const [showAudioPlayer, setShowAudioPlayer] = useState(false);
   const [selectedInstrument, setSelectedInstrument] = useState<'organ' | 'piano'>('organ');
   const [selectedTuneIdx, setSelectedTuneIdx] = useState<number>(0);
@@ -371,7 +374,22 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
   // Choir Mode & Musical Meter Analysis
   const [showChoirMode, setShowChoirMode] = useState(false);
   const meterInfo = React.useMemo(() => parseMeterString(hymn?.meter), [hymn?.meter]);
-  const verifiedSolfa = React.useMemo(() => (hymn ? getVerifiedHymnSolfa(hymn.id) : null), [hymn?.id]);
+  const activeTuneName =
+    hymnTune?.allTunes && hymnTune.allTunes[selectedTuneIdx]
+      ? hymnTune.allTunes[selectedTuneIdx].tuneName
+      : hymnTune?.tuneName;
+  const verifiedSolfa = React.useMemo(
+    () =>
+      hymn
+        ? getVerifiedHymnSolfa(
+            hymn.id,
+            activeTuneName,
+            hymn.hymn_number,
+            hymnTune?.isMeterFallback
+          )
+        : null,
+    [hymn?.id, activeTuneName, hymn?.hymn_number, hymnTune?.isMeterFallback]
+  );
 
   // Bilingual Language Mode ('yoruba' | 'english' | 'dual')
   const [languageMode, setLanguageMode] = useState<'yoruba' | 'english' | 'dual'>('yoruba');
@@ -832,6 +850,22 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
                             ? hymnTune.allTunes[selectedTuneIdx].tuneName
                             : hymnTune.tuneName}
                         </Text>
+                        {hymnTune.isMeterFallback ? (
+                          <View
+                            style={{
+                              paddingHorizontal: 6,
+                              paddingVertical: 1.5,
+                              borderRadius: 4,
+                              backgroundColor: theme.accentGold + '22',
+                              borderWidth: 1,
+                              borderColor: theme.accentGold + '60',
+                            }}
+                          >
+                            <Text style={{ fontSize: 9, fontWeight: '700', color: theme.accentGold }}>
+                              {hymnTune.meterFallbackLabel || 'Compatible Meter Tune'}
+                            </Text>
+                          </View>
+                        ) : null}
                       </View>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 }}>
                         <Text style={[styles.audioPlayerComposer, { color: theme.textSecondary }]} numberOfLines={1}>
