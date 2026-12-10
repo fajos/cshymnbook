@@ -58,18 +58,28 @@ export default function App() {
   const [dismissedSoftUpdate, setDismissedSoftUpdate] = useState(false);
 
   // Track background-downloaded Expo OTA updates so they apply cleanly without force-closing
-  const { isUpdatePending } = Updates.useUpdates();
+  const { isUpdatePending, downloadedUpdate, currentlyRunning } = Updates.useUpdates();
+  const hasUnappliedUpdate = Boolean(
+    isUpdatePending &&
+      downloadedUpdate &&
+      (downloadedUpdate.type === Updates.UpdateInfoType.ROLLBACK
+        ? !currentlyRunning.isEmbeddedLaunch
+        : Boolean(
+            downloadedUpdate.updateId &&
+              downloadedUpdate.updateId !== currentlyRunning.updateId
+          ))
+  );
   const [dismissedOtaBanner, setDismissedOtaBanner] = useState(false);
-  const isUpdatePendingRef = useRef(isUpdatePending);
+  const hasUnappliedUpdateRef = useRef(hasUnappliedUpdate);
   const appStateRef = useRef(AppState.currentState);
-  isUpdatePendingRef.current = isUpdatePending;
+  hasUnappliedUpdateRef.current = hasUnappliedUpdate;
 
   useEffect(() => {
     if (Platform.OS === 'web' || __DEV__ || !Updates.isEnabled) return;
     const subscription = AppState.addEventListener('change', (nextState) => {
       const wasBackground = appStateRef.current === 'background';
       appStateRef.current = nextState;
-      if (wasBackground && nextState === 'active' && isUpdatePendingRef.current) {
+      if (wasBackground && nextState === 'active' && hasUnappliedUpdateRef.current) {
         Updates.reloadAsync().catch(() => {});
       }
     });
@@ -302,8 +312,8 @@ export default function App() {
 
         {/* Screen Content - Fixed layout boundaries so child FlatLists never resize or lose scroll state */}
         <View style={styles.body}>
-          {/* Floating OTA Update Ready Banner (appears when a background download completes) */}
-          {isUpdatePending && !dismissedOtaBanner && !__DEV__ && Platform.OS !== 'web' && (
+          {/* Floating OTA Update Ready Banner (appears only when a newer unapplied update finishes downloading) */}
+          {hasUnappliedUpdate && !dismissedOtaBanner && !__DEV__ && Platform.OS !== 'web' && (
             <View
               style={[
                 styles.otaBanner,
