@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,9 +7,11 @@ import {
   Platform,
   BackHandler,
   Keyboard,
+  AppState,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Updates from 'expo-updates';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -53,6 +55,25 @@ export default function App() {
   // Minimum App Version / Force Update state
   const [versionCheck, setVersionCheck] = useState<VersionCheckResult | null>(null);
   const [dismissedSoftUpdate, setDismissedSoftUpdate] = useState(false);
+
+  // Track background-downloaded Expo OTA updates so they apply cleanly without force-closing
+  const { isUpdatePending } = Updates.useUpdates();
+  const [dismissedOtaBanner, setDismissedOtaBanner] = useState(false);
+  const isUpdatePendingRef = useRef(isUpdatePending);
+  const appStateRef = useRef(AppState.currentState);
+  isUpdatePendingRef.current = isUpdatePending;
+
+  useEffect(() => {
+    if (Platform.OS === 'web' || __DEV__ || !Updates.isEnabled) return;
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      const wasBackground = appStateRef.current === 'background';
+      appStateRef.current = nextState;
+      if (wasBackground && nextState === 'active' && isUpdatePendingRef.current) {
+        Updates.reloadAsync().catch(() => {});
+      }
+    });
+    return () => subscription.remove();
+  }, []);
 
   // Check remote minimum app version on launch
   useEffect(() => {
@@ -280,6 +301,39 @@ export default function App() {
 
         {/* Screen Content - Fixed layout boundaries so child FlatLists never resize or lose scroll state */}
         <View style={styles.body}>
+          {/* Floating OTA Update Ready Banner (appears when a background download completes) */}
+          {isUpdatePending && !dismissedOtaBanner && !__DEV__ && Platform.OS !== 'web' && (
+            <View
+              style={[
+                styles.otaBanner,
+                {
+                  backgroundColor: theme.primaryDark,
+                  borderColor: theme.accentGold,
+                },
+              ]}
+            >
+              <TouchableOpacity
+                style={styles.otaBannerMain}
+                activeOpacity={0.85}
+                onPress={() => {
+                  Updates.reloadAsync().catch(() => {});
+                }}
+              >
+                <Ionicons name="sparkles" size={16} color="#FCD34D" />
+                <Text style={styles.otaBannerText} numberOfLines={1}>
+                  New hymn update ready — tap to apply
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setDismissedOtaBanner(true)}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                style={styles.otaBannerClose}
+              >
+                <Ionicons name="close" size={16} color="rgba(255, 255, 255, 0.8)" />
+              </TouchableOpacity>
+            </View>
+          )}
+
           {/* Tab 1: Hymns */}
           <View
             pointerEvents={activeTab === 'hymns' ? 'auto' : 'none'}
@@ -601,5 +655,40 @@ const styles = StyleSheet.create({
   tabLabel: {
     fontSize: 11,
     fontWeight: '700',
+  },
+  otaBanner: {
+    position: 'absolute',
+    top: 10,
+    left: 16,
+    right: 16,
+    zIndex: 110,
+    elevation: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+  },
+  otaBannerMain: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingRight: 8,
+  },
+  otaBannerText: {
+    flex: 1,
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  otaBannerClose: {
+    padding: 2,
   },
 });
