@@ -24,6 +24,18 @@ export interface HymnTuneInfo {
 // Bundled mapping from assets/data/hymnTunes.json (385+ C&S hymns)
 const hymnTunesData: Record<string, HymnTuneInfo> = require('../../assets/data/hymnTunes.json');
 
+// Locally bundled audio assets (available 100% offline without R2 download)
+const BUNDLED_TUNE_ASSETS: Record<string, number> = {
+  'ks217b_lehin_ohun.mp4': require('../../assets/audio/ks217b_lehin_ohun.mp4'),
+};
+
+/**
+ * Returns the static Expo asset module ID if a tune file is bundled directly in the app.
+ */
+export function getBundledTuneAsset(fileName: string): number | null {
+  return BUNDLED_TUNE_ASSETS[fileName] ?? null;
+}
+
 interface MeterTunePreset {
   label: string;
   tunes: HymnTuneSubentry[];
@@ -272,7 +284,7 @@ export function getOfflineTuneCount(instrument: 'organ' | 'piano' = 'organ'): nu
   const tunes = getAllUniqueTuneFiles();
   let count = 0;
   for (const t of tunes) {
-    if (getLocalTuneUri(t.fileName, instrument)) {
+    if (getBundledTuneAsset(t.fileName) !== null || getLocalTuneUri(t.fileName, instrument)) {
       count++;
     }
   }
@@ -307,7 +319,9 @@ export async function downloadAllTunes(
     });
 
     try {
-      await downloadAndCacheTune(t.fileName, instrument);
+      if (getBundledTuneAsset(t.fileName) === null) {
+        await downloadAndCacheTune(t.fileName, instrument);
+      }
       completed++;
     } catch {
       errorCount++;

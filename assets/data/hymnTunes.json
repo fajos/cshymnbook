@@ -7484,5 +7484,21 @@
       }
     ],
     "selectedFileName": "tid0235pwVyUCHzln.mp3"
+  },
+  "981": {
+    "hymnId": 981,
+    "hymnNumber": "K&S 217b",
+    "title": "Lẹhin ohun kan wọnyi o",
+    "tuneName": "LẸHIN OHUN KAN WỌNYI",
+    "composer": "Cherubim & Seraphim Church",
+    "allTunes": [
+      {
+        "tuneOrder": "",
+        "tuneName": "LẸHIN OHUN KAN WỌNYI",
+        "composer": "Cherubim & Seraphim Church",
+        "fileName": "ks217b_lehin_ohun.mp4"
+      }
+    ],
+    "selectedFileName": "ks217b_lehin_ohun.mp4"
   }
 }

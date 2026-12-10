@@ -33,6 +33,7 @@ import {
 } from '../services/hymnService';
 import {
   getHymnTune,
+  getBundledTuneAsset,
   getAudioStreamUrl,
   getLocalTuneUri,
   downloadAndCacheTune,
@@ -150,38 +151,45 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
       : hymnTune.selectedFileName;
   }, [hymnTune, selectedTuneIdx]);
 
-  // Synchronously check if locally cached on device storage
+  const bundledTuneAsset = React.useMemo(
+    () => (currentTuneFile ? getBundledTuneAsset(currentTuneFile) : null),
+    [currentTuneFile]
+  );
+
+  // Synchronously check if locally cached on device storage or bundled in app
   const [isLocallySaved, setIsLocallySaved] = useState<boolean>(() => {
     if (!currentTuneFile) return false;
-    return !!getLocalTuneUri(currentTuneFile, selectedInstrument);
+    return bundledTuneAsset !== null || !!getLocalTuneUri(currentTuneFile, selectedInstrument);
   });
 
   // Keep isLocallySaved in sync when hymn, tune file or instrument changes
   useEffect(() => {
     if (currentTuneFile) {
-      setIsLocallySaved(!!getLocalTuneUri(currentTuneFile, selectedInstrument));
+      setIsLocallySaved(
+        bundledTuneAsset !== null || !!getLocalTuneUri(currentTuneFile, selectedInstrument)
+      );
     } else {
       setIsLocallySaved(false);
     }
-  }, [currentTuneFile, selectedInstrument]);
+  }, [currentTuneFile, selectedInstrument, bundledTuneAsset]);
 
-  // Active audio source URI (prioritizes local file://, falls back to Cloudflare R2 streaming URL)
-  // Stable for currentTuneFile + selectedInstrument to prevent recreating useAudioPlayer
-  const activeAudioUri = React.useMemo(() => {
+  // Active audio source (prioritizes bundled asset, then local file://, then Cloudflare R2)
+  const activeAudioSource = React.useMemo(() => {
     if (!currentTuneFile) return null;
+    if (bundledTuneAsset !== null) return bundledTuneAsset;
     const localUri = getLocalTuneUri(currentTuneFile, selectedInstrument);
-    if (localUri) return localUri;
-    return getAudioStreamUrl(currentTuneFile, selectedInstrument);
-  }, [currentTuneFile, selectedInstrument, isLocallySaved]);
+    if (localUri) return { uri: localUri };
+    return { uri: getAudioStreamUrl(currentTuneFile, selectedInstrument) };
+  }, [currentTuneFile, selectedInstrument, isLocallySaved, bundledTuneAsset]);
 
-  const player = useAudioPlayer(activeAudioUri ? { uri: activeAudioUri } : null, {
+  const player = useAudioPlayer(activeAudioSource, {
     updateInterval: 250,
   });
   const audioStatus = useAudioPlayerStatus(player);
 
   // Background pre-fetch: quietly download in background as soon as hymn is opened
   useEffect(() => {
-    if (!currentTuneFile || isLocallySaved) return;
+    if (!currentTuneFile || isLocallySaved || bundledTuneAsset !== null) return;
 
     let isMounted = true;
     downloadAndCacheTune(currentTuneFile, selectedInstrument)
@@ -284,12 +292,18 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
       }
     }
 
-    // If track was at end or needs fresh start, make sure local source is attached
+    // If track was at end or needs fresh start, make sure local/bundled source is attached
     if (currentTuneFile && isAtEnd) {
-      const localUri = getLocalTuneUri(currentTuneFile, selectedInstrument);
-      if (localUri) {
+      const replacement =
+        bundledTuneAsset !== null
+          ? bundledTuneAsset
+          : (() => {
+              const localUri = getLocalTuneUri(currentTuneFile, selectedInstrument);
+              return localUri ? { uri: localUri } : null;
+            })();
+      if (replacement) {
         try {
-          player.replace({ uri: localUri });
+          player.replace(replacement);
           if (playbackSpeed !== 1.0) {
             player.playbackRate = playbackSpeed;
           }
@@ -317,6 +331,9 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     const wasPlaying = audioStatus.playing;
     setSelectedInstrument(inst);
     if (currentTuneFile && player) {
+      if (bundledTuneAsset !== null) {
+        return;
+      }
       let local = getLocalTuneUri(currentTuneFile, inst);
       if (!local) {
         setIsPreparingAudio(true);
@@ -343,6 +360,18 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
     setSelectedTuneIdx(idx);
     if (hymnTune?.allTunes && hymnTune.allTunes[idx] && player) {
       const newFile = hymnTune.allTunes[idx].fileName;
+      const bundled = getBundledTuneAsset(newFile);
+      if (bundled !== null) {
+        setIsLocallySaved(true);
+        player.replace(bundled);
+        if (playbackSpeed !== 1.0) {
+          player.playbackRate = playbackSpeed;
+        }
+        if (wasPlaying) {
+          player.play();
+        }
+        return;
+      }
       let local = getLocalTuneUri(newFile, selectedInstrument);
       if (!local) {
         setIsPreparingAudio(true);
@@ -770,14 +799,14 @@ export const HymnDetailScreen: React.FC<HymnDetailScreenProps> = ({
             </Text>
           )}
 
-          {hymn.meter ? (
+          {(hymn.meter || hymnTune || verifiedSolfa) ? (
             <View style={[styles.meterCard, { backgroundColor: theme.background }]}>
               <View style={styles.meterCardRow}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1, marginRight: 6 }}>
                   <Ionicons name="musical-notes" size={15} color={theme.accentGold} />
                   <Text style={[styles.meterLabel, { color: theme.accentGold }]}>Tune / Meter:</Text>
                   <Text style={[styles.meterVal, { color: theme.textSecondary }]} numberOfLines={1}>
-                    {hymn.meter}
+                    {hymn.meter || hymnTune?.tuneName || 'Liturgical Air'}
                   </Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
