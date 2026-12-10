@@ -26009,5 +26009,46 @@
         "text": "Draw me up to the higher ground,\nWithout Thee I can never rise;\nDraw me up to the heights of heav'n,\nTo sing my song on higher ground."
       }
     ]
+  },
+  "981": {
+    "hymnId": 981,
+    "englishTitle": "After These Things I Looked",
+    "stanzas": [
+      {
+        "number": "1.",
+        "text": "After these things I looked and gazed,\nI watched and did behold;\nA door was opened up in heaven,\nThe first voice that I heard.",
+        "chorus": "Holy, Holy, Holy shall we sing,\nWith Jesus on the last great day."
+      },
+      {
+        "number": "2.",
+        "text": "And straightway in the Spirit I was,\nA throne was set in heaven;\nAnd One sat high upon the throne,\nLike jasper stone to look upon.",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      },
+      {
+        "number": "3.",
+        "text": "A voice was speaking unto me,\nAnd said, \"Come up right here;\nAnd I will show thee things to come,\nWhich must be hereafter.\"",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      },
+      {
+        "number": "4.",
+        "text": "They were arrayed in robes of white,\nWith crowns of gold upon their heads;\nAnd burning bright before the throne,\nWere seven lamps of fire.",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      },
+      {
+        "number": "5.",
+        "text": "The earth belongs unto the Lord,\nAnd all the fulness of the same;\nThe world and all the dwellers there,\nWho make their home therein.",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      },
+      {
+        "number": "6.",
+        "text": "Hark! Hear them singing up in heaven,\nA song of praise, Hallelujah!\nA song of praise, Hallelujah!\nWe too shall sing with Jesus there.",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      },
+      {
+        "number": "7.",
+        "text": "All glory to the Father above,\nAll glory to the Son as well;\nWe give all glory to the Spirit,\nTo the Trinity all praise is due.",
+        "chorus": "Holy, Holy, Holy shall we sing..."
+      }
+    ]
   }
 }

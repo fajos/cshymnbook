@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "C&S Hymn Book (Iwe Orin Mimo Cherubim & Seraphim)",
-    "total_hymns": 980,
+    "total_hymns": 981,
     "total_categories": 58
   },
   "categories": [
@@ -100,8 +100,8 @@
       "id": 13,
       "number": "14",
       "name": "Orin Ifihan",
-      "range": "K&S 214 - K&S 217",
-      "hymnCount": 4
+      "range": "K&S 214 - K&S 217b",
+      "hymnCount": 5
     },
     {
       "id": 14,
@@ -9943,6 +9943,53 @@
         }
       ],
       "amen": "Egbe:\tHa! Ko s'ariyanjiyan mọ,\n\nAMIN"
+    },
+    {
+      "id": 981,
+      "hymn_number": "K&S 217b",
+      "title": "Lẹhin ohun kan wọnyi o",
+      "category_id": 13,
+      "category_name": "Orin Ifihan",
+      "meter": "",
+      "scripture": "Lẹhin nkan wọnyi emi wo, si kiyesi i, ilẹkun kan si silẹ li ọrun. - Ifi. 4:1",
+      "stanzas": [
+        {
+          "number": "1.",
+          "text": "Lẹhin ohun kan wọnyi o;\nEmi wo si kiyesi o;\nIlẹkun si silẹ l'ọrun;\nOhun kinni ti mo kọ gbọ.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ,\n\t\t\t\t\tLọdọ Jesu, lọjọ ikẹhin."
+        },
+        {
+          "number": "2.",
+          "text": "Mo si wa ninu Ẹmi o;\nA tẹ itẹ kan li ọrun;\nẸnikan joko l'ori 'tẹ;\nDabi okuta Jasipi.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        },
+        {
+          "number": "3.",
+          "text": "Ẹni kan n ba mi sọrọ;\nO wipe goke wa nihin;\nEmi yoo fi ohun kan han;\nTi yio hu lẹhin ọla.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        },
+        {
+          "number": "4.",
+          "text": "A wọ wọn ni asọ ala;\nAde wura m bẹ lori wọn;\nAti ni ibi itẹ na;\nFitila ina meje n tan.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        },
+        {
+          "number": "5.",
+          "text": "T'Oluwa Ọlọrun nilẹ;\nAti gbogbo ẹkun 'nu rẹ;\nAyé at' awọn eniyan;\nTi o tẹdo si inu rẹ.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        },
+        {
+          "number": "6.",
+          "text": "Gbọ bi wọn ti n kọ lọrun;\nOrin iyin alleluyah;\nOrin iyin alleluyah;\nL'awa yo kọ lọdọ Jesu.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        },
+        {
+          "number": "7.",
+          "text": "Ogo ni fun Baba loke;\nOgo ni fun Ọmọ pẹlu;\nA f'ogo fun Ẹmi Mimọ;\nMẹtalọkan l'ọpẹ yẹ fun.",
+          "chorus": "Egbe:\tMimọ, Mimọ, Mimọ l'a o kọ..."
+        }
+      ],
+      "amen": "AMIN"
     },
     {
       "id": 264,

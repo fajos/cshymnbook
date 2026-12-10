@@ -13,7 +13,7 @@ export interface EnglishHymn {
   stanzas: EnglishStanza[];
 }
 
-// Bundled English Hymn Database (911 hymns)
+// Bundled English Hymn Database (912 hymns)
 const bundledEnglishHymns: Record<string, EnglishHymn> = require('../../assets/data/englishHymns.json');
 
 // Curated author & title metadata for classic Western & C&S pillars
