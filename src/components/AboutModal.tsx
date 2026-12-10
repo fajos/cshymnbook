@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemeColors } from '../constants/theme';
 import { updateService } from '../services/updateService';
 import { versionService } from '../services/versionService';
+import { hymns } from '../services/hymnService';
 import { DownloadAllTunesModal } from './DownloadAllTunesModal';
 
 const APP_VERSION: string = require('../../app.json').expo?.version || '1.0.1';
@@ -197,7 +198,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 <Text style={[styles.sectionHeading, { color: theme.text }]}>Features &amp; Content</Text>
                 <View style={styles.bulletList}>
                   <Text style={[styles.bulletItem, { color: theme.text }]}>
-                    &bull; <Text style={styles.boldText}>980 Total Hymns:</Text> 45 Kneeling prayers (Akúnlẹkọ), 865 General Hymns, 49 Revival songs (Ìsọjí), 9 Psalms &amp; Creeds.
+                    &bull; <Text style={styles.boldText}>{hymns.length} Total Hymns:</Text> 45 Kneeling prayers (Akúnlẹkọ), 866 General Hymns, 49 Revival songs (Ìsọjí), 9 Psalms &amp; Creeds.
                   </Text>
                   <Text style={[styles.bulletItem, { color: theme.text }]}>
                     &bull; <Text style={styles.boldText}>100% Offline:</Text> Complete data stored locally on your device.

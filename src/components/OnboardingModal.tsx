@@ -14,6 +14,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemeColors } from '../constants/theme';
+import { hymns } from '../services/hymnService';
 
 interface OnboardingModalProps {
   visible: boolean;
@@ -47,13 +48,13 @@ const SLIDES: OnboardingSlide[] = [
     icon: 'book',
     title: 'Welcome to C&S Hymn Book',
     subtitle:
-      'All 980 Cherubim & Seraphim hymns faithfully preserved for personal devotion, choir rehearsal, and congregational worship.',
+      `All ${hymns.length} Cherubim & Seraphim hymns faithfully preserved for personal devotion, choir rehearsal, and congregational worship.`,
     points: [
       {
         icon: 'library-outline',
-        title: '980 Complete Hymns',
+        title: `${hymns.length} Complete Hymns`,
         description:
-          'Includes 45 Akúnlẹkọ (Kneeling Prayers), 865 General Hymns (K&S 1–865), 49 Ìsọjí Revival Choruses, plus Psalms & Creeds.',
+          'Includes 45 Akúnlẹkọ (Kneeling Prayers), 866 General Hymns (K&S 1–865 + 217b), 49 Ìsọjí Revival Choruses, plus Psalms & Creeds.',
       },
       {
         icon: 'shield-checkmark-outline',

@@ -27,6 +27,7 @@ import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { SpecialLiturgyScreen } from './src/screens/SpecialLiturgyScreen';
 import { HymnHistoriesScreen } from './src/screens/HymnHistoriesScreen';
 import { getAllHymnStories } from './src/constants/hymnStories';
+import { hymns, categories } from './src/services/hymnService';
 import { AboutModal } from './src/components/AboutModal';
 import { OnboardingModal } from './src/components/OnboardingModal';
 import { ForceUpdateModal } from './src/components/ForceUpdateModal';
@@ -254,9 +255,9 @@ export default function App() {
   const getHeaderSubtitle = () => {
     switch (activeTab) {
       case 'hymns':
-        return 'Orin Mimo K&S (980 Hymns)';
+        return `Orin Mimo K&S (${hymns.length} Hymns)`;
       case 'categories':
-        return '58 Liturgical Sections';
+        return `${categories.length} Liturgical Sections`;
       case 'histories':
         return `${totalHymnStories} Stories & Seraphic Heritage`;
       case 'liturgy':
