@@ -49,34 +49,43 @@ interface SearchIndexEntry {
   searchBlob: string;
 }
 
-// Build pre-computed normalized search index once at load time (~50ms)
-const searchIndex: SearchIndexEntry[] = hymns.map((h) => {
-  const eng = getEnglishHymn(h.id);
-  const parts: string[] = [
-    h.hymn_number,
-    h.title,
-    h.scripture || '',
-    ...h.stanzas.map((s) => (s.text || '') + ' ' + (s.chorus || '')),
-  ];
+// Lazily-built normalized search index so cold start never blocks the JS thread
+// normalizing ~2.8MB of Yorùbá + English lyrics before the first frame renders.
+let cachedSearchIndex: SearchIndexEntry[] | null = null;
 
-  if (eng) {
-    if (eng.englishTitle) parts.push(eng.englishTitle);
-    if (eng.author) parts.push(eng.author);
-    if (eng.stanzas && eng.stanzas.length > 0) {
-      parts.push(...eng.stanzas.map((s) => (s.text || '') + ' ' + (s.chorus || '')));
+function getSearchIndex(): SearchIndexEntry[] {
+  if (cachedSearchIndex) return cachedSearchIndex;
+
+  cachedSearchIndex = hymns.map((h) => {
+    const eng = getEnglishHymn(h.id);
+    const parts: string[] = [
+      h.hymn_number,
+      h.title,
+      h.scripture || '',
+      ...h.stanzas.map((s) => (s.text || '') + ' ' + (s.chorus || '')),
+    ];
+
+    if (eng) {
+      if (eng.englishTitle) parts.push(eng.englishTitle);
+      if (eng.author) parts.push(eng.author);
+      if (eng.stanzas && eng.stanzas.length > 0) {
+        parts.push(...eng.stanzas.map((s) => (s.text || '') + ' ' + (s.chorus || '')));
+      }
     }
-  }
 
-  return {
-    hymn: h,
-    targetNum: extractNumber(h.hymn_number),
-    lowerHymnNum: h.hymn_number.toLowerCase(),
-    normTitle: normalizeText(h.title),
-    normEngTitle: normalizeText(eng?.englishTitle || ''),
-    normScripture: normalizeText(h.scripture || ''),
-    searchBlob: normalizeText(parts.join(' ')),
-  };
-});
+    return {
+      hymn: h,
+      targetNum: extractNumber(h.hymn_number),
+      lowerHymnNum: h.hymn_number.toLowerCase(),
+      normTitle: normalizeText(h.title),
+      normEngTitle: normalizeText(eng?.englishTitle || ''),
+      normScripture: normalizeText(h.scripture || ''),
+      searchBlob: normalizeText(parts.join(' ')),
+    };
+  });
+
+  return cachedSearchIndex;
+}
 
 /**
  * Search hymns by query string across number, title, scripture, stanzas, and English translation
@@ -99,6 +108,7 @@ export function searchHymns(query: string, categoryId?: number | null): Hymn[] {
   const targetNum = numMatch ? parseInt(numMatch[0], 10) : null;
   const lowerQuery = trimmed.toLowerCase();
 
+  const searchIndex = getSearchIndex();
   const scored: { hymn: Hymn; score: number }[] = [];
 
   for (let i = 0; i < searchIndex.length; i++) {

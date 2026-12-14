@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,7 +7,6 @@ import {
   Platform,
   BackHandler,
   Keyboard,
-  AppState,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -26,22 +25,61 @@ import { HymnDetailScreen } from './src/screens/HymnDetailScreen';
 import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { SpecialLiturgyScreen } from './src/screens/SpecialLiturgyScreen';
 import { HymnHistoriesScreen } from './src/screens/HymnHistoriesScreen';
-import { getAllHymnStories } from './src/constants/hymnStories';
+import { HYMN_STORIES } from './src/constants/hymnStories';
 import { hymns, categories } from './src/services/hymnService';
 import { AboutModal } from './src/components/AboutModal';
 import { OnboardingModal } from './src/components/OnboardingModal';
 import { ForceUpdateModal } from './src/components/ForceUpdateModal';
 import { versionService, VersionCheckResult } from './src/services/versionService';
-import { updateService } from './src/services/updateService';
 
-// Keep native splash screen visible until preferences load and any ready OTA update applies
+// Keep native splash screen visible only briefly while local preferences load
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+const TOTAL_HYMN_STORIES = Object.keys(HYMN_STORIES).length;
 
 type Tab = 'hymns' | 'categories' | 'histories' | 'liturgy' | 'favorites';
 
-export default function App() {
-  const totalHymnStories = getAllHymnStories().length;
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorTitle}>Something went wrong</Text>
+          <Text style={styles.errorSubtitle}>
+            Please tap below to reload C&amp;S Hymn Book.
+          </Text>
+          <TouchableOpacity
+            style={styles.errorButton}
+            onPress={() => this.setState({ hasError: false })}
+          >
+            <Text style={styles.errorButtonText}>Reload App</Text>
+          </TouchableOpacity>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function AppContent() {
   const [activeTab, setActiveTab] = useState<Tab>('hymns');
+  const [visitedTabs, setVisitedTabs] = useState<Record<Tab, boolean>>({
+    hymns: true,
+    categories: false,
+    histories: false,
+    liturgy: false,
+    favorites: false,
+  });
   const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [fontSize, setFontSize] = useState<number>(18);
   const [favorites, setFavorites] = useState<number[]>([]);
@@ -57,7 +95,7 @@ export default function App() {
   const [versionCheck, setVersionCheck] = useState<VersionCheckResult | null>(null);
   const [dismissedSoftUpdate, setDismissedSoftUpdate] = useState(false);
 
-  // Track background-downloaded Expo OTA updates so they apply cleanly without force-closing
+  // Track background-downloaded Expo OTA updates so the user can apply them safely with one tap
   const { isUpdatePending, downloadedUpdate, currentlyRunning } = Updates.useUpdates();
   const hasUnappliedUpdate = Boolean(
     isUpdatePending &&
@@ -70,20 +108,10 @@ export default function App() {
           ))
   );
   const [dismissedOtaBanner, setDismissedOtaBanner] = useState(false);
-  const hasUnappliedUpdateRef = useRef(hasUnappliedUpdate);
-  const appStateRef = useRef(AppState.currentState);
-  hasUnappliedUpdateRef.current = hasUnappliedUpdate;
 
-  useEffect(() => {
-    if (Platform.OS === 'web' || __DEV__ || !Updates.isEnabled) return;
-    const subscription = AppState.addEventListener('change', (nextState) => {
-      const wasBackground = appStateRef.current === 'background';
-      appStateRef.current = nextState;
-      if (wasBackground && nextState === 'active' && hasUnappliedUpdateRef.current) {
-        Updates.reloadAsync().catch(() => {});
-      }
-    });
-    return () => subscription.remove();
+  const handleSelectTab = useCallback((tab: Tab) => {
+    setActiveTab(tab);
+    setVisitedTabs((prev) => (prev[tab] ? prev : { ...prev, [tab]: true }));
   }, []);
 
   // Check remote minimum app version on launch
@@ -98,7 +126,7 @@ export default function App() {
     })();
   }, []);
 
-  // Load saved preferences and apply any ready OTA update before dismissing splash
+  // Load saved preferences quickly and dismiss splash immediately (never block splash on network)
   useEffect(() => {
     let splashHidden = false;
     const hideSplashOnce = () => {
@@ -107,33 +135,27 @@ export default function App() {
       SplashScreen.hideAsync().catch(() => {});
     };
 
-    const maxSplashTimer = setTimeout(hideSplashOnce, 11000);
+    const maxSplashTimer = setTimeout(hideSplashOnce, 1500);
 
     (async () => {
       try {
-        const prefsPromise = (async () => {
-          const [savedTheme, savedSize, savedFavs, savedSets, onboardingDone] =
-            await Promise.all([
-              storageService.getTheme(),
-              storageService.getFontSize(),
-              storageService.getFavorites(),
-              storageService.getSetlists(),
-              storageService.hasCompletedOnboarding(),
-            ]);
+        const [savedTheme, savedSize, savedFavs, savedSets, onboardingDone] =
+          await Promise.all([
+            storageService.getTheme(),
+            storageService.getFontSize(),
+            storageService.getFavorites(),
+            storageService.getSetlists(),
+            storageService.hasCompletedOnboarding(),
+          ]);
 
-          setThemeMode(savedTheme);
-          setFontSize(savedSize);
-          setFavorites(savedFavs);
-          setSetlists(savedSets);
-          if (!onboardingDone) {
-            setShowOnboarding(true);
-          }
-        })();
-
-        await Promise.allSettled([
-          prefsPromise,
-          updateService.applyUpdateOnLaunch(),
-        ]);
+        setThemeMode(savedTheme);
+        setFontSize(savedSize);
+        setFavorites(savedFavs);
+        setSetlists(savedSets);
+        if (!onboardingDone) {
+          setShowOnboarding(true);
+        }
+      } catch {
       } finally {
         clearTimeout(maxSplashTimer);
         hideSplashOnce();
@@ -269,7 +291,7 @@ export default function App() {
       case 'categories':
         return `${categories.length} Liturgical Sections`;
       case 'histories':
-        return `${totalHymnStories} Stories & Seraphic Heritage`;
+        return `${TOTAL_HYMN_STORIES} Stories & Seraphic Heritage`;
       case 'liturgy':
         return 'Akunleko, Isoji, Psalms & Creeds';
       case 'favorites':
@@ -310,43 +332,11 @@ export default function App() {
           ]}
         />
 
-        {/* Screen Content - Fixed layout boundaries so child FlatLists never resize or lose scroll state */}
-        <View style={styles.body}>
-          {/* Floating OTA Update Ready Banner (appears only when a newer unapplied update finishes downloading) */}
-          {hasUnappliedUpdate && !dismissedOtaBanner && !__DEV__ && Platform.OS !== 'web' && (
-            <View
-              style={[
-                styles.otaBanner,
-                {
-                  backgroundColor: theme.primaryDark,
-                  borderColor: theme.accentGold,
-                },
-              ]}
-            >
-              <TouchableOpacity
-                style={styles.otaBannerMain}
-                activeOpacity={0.85}
-                onPress={() => {
-                  Updates.reloadAsync().catch(() => {});
-                }}
-              >
-                <Ionicons name="sparkles" size={16} color="#FCD34D" />
-                <Text style={styles.otaBannerText} numberOfLines={1}>
-                  New hymn update ready — tap to apply
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setDismissedOtaBanner(true)}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                style={styles.otaBannerClose}
-              >
-                <Ionicons name="close" size={16} color="rgba(255, 255, 255, 0.8)" />
-              </TouchableOpacity>
-            </View>
-          )}
-
+        {/* Screen Content - Fixed child layout so ReactViewGroup never mutates sibling indices */}
+        <View style={styles.body} collapsable={false}>
           {/* Tab 1: Hymns */}
           <View
+            collapsable={false}
             pointerEvents={activeTab === 'hymns' ? 'auto' : 'none'}
             style={[
               styles.tabContainer,
@@ -362,72 +352,119 @@ export default function App() {
             />
           </View>
 
-          {/* Tab 2: Categories */}
+          {/* Tab 2: Categories (lazy-mounted on first visit to keep cold start fast) */}
           <View
+            collapsable={false}
             pointerEvents={activeTab === 'categories' ? 'auto' : 'none'}
             style={[
               styles.tabContainer,
               activeTab === 'categories' ? styles.visible : styles.hidden,
             ]}
           >
-            <CategoryListScreen
-              theme={theme}
-              onSelectCategory={(cat) => setSelectedCategory(cat)}
-            />
+            {visitedTabs.categories ? (
+              <CategoryListScreen
+                theme={theme}
+                onSelectCategory={(cat) => setSelectedCategory(cat)}
+              />
+            ) : null}
           </View>
 
-          {/* Tab 3: Hymn Histories */}
+          {/* Tab 3: Hymn Histories (lazy-mounted on first visit) */}
           <View
+            collapsable={false}
             pointerEvents={activeTab === 'histories' ? 'auto' : 'none'}
             style={[
               styles.tabContainer,
               activeTab === 'histories' ? styles.visible : styles.hidden,
             ]}
           >
-            <HymnHistoriesScreen
-              theme={theme}
-              favorites={favorites}
-              onSelectHymn={handleSelectHymn}
-              onToggleFavorite={handleToggleFavorite}
-            />
+            {visitedTabs.histories ? (
+              <HymnHistoriesScreen
+                theme={theme}
+                favorites={favorites}
+                onSelectHymn={handleSelectHymn}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            ) : null}
           </View>
 
-          {/* Tab 4: Liturgy */}
+          {/* Tab 4: Liturgy (lazy-mounted on first visit) */}
           <View
+            collapsable={false}
             pointerEvents={activeTab === 'liturgy' ? 'auto' : 'none'}
             style={[
               styles.tabContainer,
               activeTab === 'liturgy' ? styles.visible : styles.hidden,
             ]}
           >
-            <SpecialLiturgyScreen
-              theme={theme}
-              favorites={favorites}
-              onSelectHymn={handleSelectHymn}
-              onToggleFavorite={handleToggleFavorite}
-            />
+            {visitedTabs.liturgy ? (
+              <SpecialLiturgyScreen
+                theme={theme}
+                favorites={favorites}
+                onSelectHymn={handleSelectHymn}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            ) : null}
           </View>
 
-          {/* Tab 5: Favorites & Setlists */}
+          {/* Tab 5: Favorites & Setlists (lazy-mounted on first visit) */}
           <View
+            collapsable={false}
             pointerEvents={activeTab === 'favorites' ? 'auto' : 'none'}
             style={[
               styles.tabContainer,
               activeTab === 'favorites' ? styles.visible : styles.hidden,
             ]}
           >
-            <FavoritesScreen
-              theme={theme}
-              favorites={favorites}
-              setlists={setlists}
-              onSelectHymn={handleSelectHymn}
-              onToggleFavorite={handleToggleFavorite}
-              onCreateSetlist={handleCreateSetlist}
-              onDeleteSetlist={handleDeleteSetlist}
-              onAddHymnToSet={handleAddHymnToSet}
-              onRemoveHymnFromSet={handleRemoveHymnFromSet}
-              onCreateSetlistWithHymns={handleCreateSetlistWithHymns}
-            />
+            {visitedTabs.favorites ? (
+              <FavoritesScreen
+                theme={theme}
+                favorites={favorites}
+                setlists={setlists}
+                onSelectHymn={handleSelectHymn}
+                onToggleFavorite={handleToggleFavorite}
+                onCreateSetlist={handleCreateSetlist}
+                onDeleteSetlist={handleDeleteSetlist}
+                onAddHymnToSet={handleAddHymnToSet}
+                onRemoveHymnFromSet={handleRemoveHymnFromSet}
+                onCreateSetlistWithHymns={handleCreateSetlistWithHymns}
+              />
+            ) : null}
+          </View>
+
+          {/* Persistent overlay host at end of body so sibling indices never shift on Android */}
+          <View style={styles.otaBannerHost} pointerEvents="box-none" collapsable={false}>
+            {hasUnappliedUpdate && !dismissedOtaBanner && !__DEV__ && Platform.OS !== 'web' ? (
+              <View
+                style={[
+                  styles.otaBanner,
+                  {
+                    backgroundColor: theme.primaryDark,
+                    borderColor: theme.accentGold,
+                  },
+                ]}
+              >
+                <TouchableOpacity
+                  style={styles.otaBannerMain}
+                  activeOpacity={0.85}
+                  onPress={() => {
+                    Updates.reloadAsync().catch(() => {});
+                  }}
+                >
+                  <Ionicons name="sparkles" size={16} color="#FCD34D" />
+                  <Text style={styles.otaBannerText} numberOfLines={1}>
+                    New hymn update ready — tap to apply
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setDismissedOtaBanner(true)}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  style={styles.otaBannerClose}
+                >
+                  <Ionicons name="close" size={16} color="rgba(255, 255, 255, 0.8)" />
+                </TouchableOpacity>
+              </View>
+            ) : null}
           </View>
         </View>
 
@@ -435,7 +472,7 @@ export default function App() {
         <View style={[styles.bottomTabs, { backgroundColor: theme.surface, borderTopColor: theme.border }]}>
           <TouchableOpacity
             style={styles.tabItem}
-            onPress={() => setActiveTab('hymns')}
+            onPress={() => handleSelectTab('hymns')}
           >
             <Ionicons
               name={activeTab === 'hymns' ? 'book' : 'book-outline'}
@@ -454,7 +491,7 @@ export default function App() {
 
           <TouchableOpacity
             style={styles.tabItem}
-            onPress={() => setActiveTab('categories')}
+            onPress={() => handleSelectTab('categories')}
           >
             <Ionicons
               name={activeTab === 'categories' ? 'grid' : 'grid-outline'}
@@ -473,7 +510,7 @@ export default function App() {
 
           <TouchableOpacity
             style={styles.tabItem}
-            onPress={() => setActiveTab('histories')}
+            onPress={() => handleSelectTab('histories')}
           >
             <View style={{ position: 'relative' }}>
               <Ionicons
@@ -492,7 +529,7 @@ export default function App() {
                   borderRadius: 4,
                 }}
               >
-                <Text style={{ fontSize: 7.5, fontWeight: '900', color: '#000000' }}>{totalHymnStories}</Text>
+                <Text style={{ fontSize: 7.5, fontWeight: '900', color: '#000000' }}>{TOTAL_HYMN_STORIES}</Text>
               </View>
             </View>
             <Text
@@ -507,7 +544,7 @@ export default function App() {
 
           <TouchableOpacity
             style={styles.tabItem}
-            onPress={() => setActiveTab('liturgy')}
+            onPress={() => handleSelectTab('liturgy')}
           >
             <Ionicons
               name={activeTab === 'liturgy' ? 'flame' : 'flame-outline'}
@@ -526,7 +563,7 @@ export default function App() {
 
           <TouchableOpacity
             style={styles.tabItem}
-            onPress={() => setActiveTab('favorites')}
+            onPress={() => handleSelectTab('favorites')}
           >
             <Ionicons
               name={activeTab === 'favorites' ? 'heart' : 'heart-outline'}
@@ -544,41 +581,53 @@ export default function App() {
           </TouchableOpacity>
         </View>
 
-        {/* Category Detail Screen (Full-Screen Overlay over tabs) */}
-        {selectedCategory !== null && (
-          <View style={[StyleSheet.absoluteFill, { zIndex: 90, elevation: 90, backgroundColor: theme.background }]}>
-            <CategoryDetailScreen
-              category={selectedCategory}
-              theme={theme}
-              favorites={favorites}
-              isActive={selectedHymnId === null}
-              onBack={() => setSelectedCategory(null)}
-              onSelectHymn={handleSelectHymn}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          </View>
-        )}
+        {/* Category Detail Screen (Persistent overlay host so SafeAreaView child indices never shift) */}
+        <View
+          style={[StyleSheet.absoluteFill, { zIndex: 90, elevation: selectedCategory !== null ? 90 : 0 }]}
+          pointerEvents={selectedCategory !== null ? 'auto' : 'none'}
+          collapsable={false}
+        >
+          {selectedCategory !== null ? (
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.background }]}>
+              <CategoryDetailScreen
+                category={selectedCategory}
+                theme={theme}
+                favorites={favorites}
+                isActive={selectedHymnId === null}
+                onBack={() => setSelectedCategory(null)}
+                onSelectHymn={handleSelectHymn}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            </View>
+          ) : null}
+        </View>
 
-        {/* Hymn Detail Screen (Full-Screen Overlay over everything) */}
-        {selectedHymnId !== null && (
-          <View style={[StyleSheet.absoluteFill, { zIndex: 100, elevation: 100, backgroundColor: theme.background }]}>
-            <HymnDetailScreen
-              hymnId={selectedHymnId}
-              theme={theme}
-              themeMode={themeMode}
-              fontSize={fontSize}
-              isFavorite={favorites.includes(selectedHymnId)}
-              setlists={setlists}
-              onBack={() => setSelectedHymnId(null)}
-              onSelectHymn={handleSelectHymn}
-              onToggleFavorite={handleToggleFavorite}
-              onChangeTheme={handleChangeTheme}
-              onChangeFontSize={handleChangeFontSize}
-              onAddToSetlist={handleAddHymnToSet}
-              onCreateAndAddSetlist={handleCreateAndAddSetlist}
-            />
-          </View>
-        )}
+        {/* Hymn Detail Screen (Persistent overlay host over everything) */}
+        <View
+          style={[StyleSheet.absoluteFill, { zIndex: 100, elevation: selectedHymnId !== null ? 100 : 0 }]}
+          pointerEvents={selectedHymnId !== null ? 'auto' : 'none'}
+          collapsable={false}
+        >
+          {selectedHymnId !== null ? (
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.background }]}>
+              <HymnDetailScreen
+                hymnId={selectedHymnId}
+                theme={theme}
+                themeMode={themeMode}
+                fontSize={fontSize}
+                isFavorite={favorites.includes(selectedHymnId)}
+                setlists={setlists}
+                onBack={() => setSelectedHymnId(null)}
+                onSelectHymn={handleSelectHymn}
+                onToggleFavorite={handleToggleFavorite}
+                onChangeTheme={handleChangeTheme}
+                onChangeFontSize={handleChangeFontSize}
+                onAddToSetlist={handleAddHymnToSet}
+                onCreateAndAddSetlist={handleCreateAndAddSetlist}
+              />
+            </View>
+          ) : null}
+        </View>
 
         {/* In-App About, Privacy Policy & Terms Modal */}
         <AboutModal
@@ -617,6 +666,14 @@ export default function App() {
         )}
       </SafeAreaView>
     </SafeAreaProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <AppErrorBoundary>
+      <AppContent />
+    </AppErrorBoundary>
   );
 }
 
@@ -667,13 +724,15 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
   },
-  otaBanner: {
+  otaBannerHost: {
     position: 'absolute',
     top: 10,
     left: 16,
     right: 16,
     zIndex: 110,
     elevation: 10,
+  },
+  otaBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -701,5 +760,37 @@ const styles = StyleSheet.create({
   },
   otaBannerClose: {
     padding: 2,
+  },
+  errorContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#0F172A',
+  },
+  errorTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#F8FAFC',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  errorSubtitle: {
+    fontSize: 14,
+    color: '#CBD5E1',
+    marginBottom: 20,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  errorButton: {
+    backgroundColor: '#D4AF37',
+    paddingHorizontal: 22,
+    paddingVertical: 12,
+    borderRadius: 10,
+  },
+  errorButtonText: {
+    color: '#0F172A',
+    fontSize: 15,
+    fontWeight: '700',
   },
 });
